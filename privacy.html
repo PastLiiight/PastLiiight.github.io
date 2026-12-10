@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Past Light</title>
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --ink: #1B1A18;
+    --muted: #5A554D;
+    --line: rgba(27, 26, 24, 0.13);
+    --accent: #A63228;
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16171A;
+      --ink: #D6D2C9;
+      --muted: #98948B;
+      --line: rgba(255, 255, 255, 0.10);
+      --accent: #E68B7B;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 48px 24px 72px; }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  h1 { font-size: 24px; margin: 16px 0 8px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 16px; margin: 24px 0 8px; }
+  p, li { color: var(--muted); font-size: 14.5px; }
+  ul { padding-left: 18px; display: grid; gap: 6px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./index.html">&larr; Past Light</a>
+    <h1>Privacy Policy</h1>
+    <div class="meta">Applies to Past Light JetBrains plugins (LogSieve, CycleCut) and bundled local MCP servers.</div>
+
+    <h2>1. Zero Data Collection &amp; Zero Telemetry</h2>
+    <p>Past Light plugins run 100% locally inside your JetBrains IDE and local JVM. We do not collect, transmit, store, or sell your source code, log files, dependency graphs, IP addresses, usage analytics, or crash telemetry.</p>
+
+    <h2>2. Local MCP Server &amp; Redaction</h2>
+    <ul>
+      <li>Bundled MCP servers (<code>logsieve-mcp.jar</code>, <code>cyclecut-mcp.jar</code>) run exclusively over local <code>stdio</code> JSON-RPC 2.0 with no background HTTP ports and no local token files.</li>
+      <li>LogSieve applies mandatory local 24-class secret and PII redaction before returning excerpts to external AI agents or exporting reports.</li>
+      <li>When you choose to connect an external AI client (such as Claude Code, Codex, Cursor, or Junie), data flow between that client and its model provider is governed by your AI client's privacy policy.</li>
+    </ul>
+
+    <h2>3. Licensing &amp; Payments</h2>
+    <p>Pro licenses and 30-day trials are processed and verified exclusively by JetBrains Marketplace via the official IntelliJ Platform Licensing API. Past Light does not receive or store your payment card details.</p>
+
+    <h2>4. Contact</h2>
+    <p>Questions or privacy requests: <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Past Light — Local-First JetBrains IDE Tools & Agent MCP Servers
+
+> Past Light builds 100% offline, zero-telemetry IntelliJ Platform plugins paired with free, zero-port stdio MCP servers for AI coding agents (Claude Code, Codex, Cursor, Junie).
+> Site: https://pastliiight.github.io/
+> Vendor: https://plugins.jetbrains.com/vendor/past-light
+> Contact: he2619522@gmail.com
+
+## Products
+
+### 1. LogSieve — Large Log, Error Triage & MCP
+- **Host IDEs**: IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, CLion, RustRover, DataGrip (IntelliJ Platform 2025.1+, JCEF-enabled).
+- **Problem Solved**: Opens 100MB–2GB `.log`, `.jsonl`, `.ndjson`, and `.log.gz` files directly inside JetBrains IDEs via read-only `FileChannel` streaming (bypasses the 20MB editor limit, never locks rolling files on Windows, enforces a 64KB single-line memory guard).
+- **Practitioner UI Highlights**:
+  - Preserves surrounding `INFO`/`DEBUG`/SQL context lines (`-B 15 / -A 35`) around every error.
+  - Auto-folds framework stack frames (`java.*`, `org.springframework.*`, `io.netty.*`, etc.) so your own application code line appears first with 1-click source jump.
+  - Compact clickable error-spike density jump bar, inline `traceId` click-to-isolate (`Esc` returns to exact line), reversible noise mute (`m`), inline JSON/`\n` expand (`Shift+P`), and `e`/`E` error jump.
+- **Free Agent Log MCP (All 7 Tools Always Free, Zero HTTP Ports, Zero Token Files)**:
+  - Transport: Bundled standalone JDK 17 stdio JSON-RPC 2.0 JAR (`logsieve-mcp.jar`).
+  - Tools: `list_log_files`, `incident_briefing`, `summarize_log_overview`, `query_log_window` (`around_line` / `context_lines` / `regex`), `cluster_log_errors` (`first_seen` Patient-Zero sorting), `trace_request_logs`, `diff_log_errors`.
+  - Safety Boundaries: Workspace `canonicalPath` jail, mandatory default 24-class local secret/PII redaction (cannot be bypassed by LLM arguments), recoverable JSON errors on truncated/corrupt `.log.gz`, `format="json"` + pagination cursors (`has_more`, `next_offset`).
+- **Pricing**: Free core + all 7 MCP tools forever. Pro ($15/yr Individual / $45/yr Organization, 30-day free trial via JetBrains Marketplace) unlocks unlimited error clusters, cross-file/`.log.gz` trace timeline, Release Log Diff, and redacted Markdown report export.
+
+### 2. CycleCut — Architecture Guard, Cut Planner & MCP
+- **Host IDEs**: IntelliJ Platform 2025.1+ (Java & Kotlin, powered by Java PSI + Kotlin static reference weighting).
+- **Problem Solved**: Eliminates Java/Kotlin circular dependencies and layer violations without full-project hairball graphs or vanity health scores.
+- **Practitioner UI Highlights**:
+  - Git Diff Architectural X-Ray (`PR Diff` default view): isolates only newly introduced cycles, layer violations, and Spring `@Lazy` cycle masks across uncommitted/untracked files (`git status -uall`) and branches.
+  - Focused 2–5 node local cycle ring paired with every concrete inline source **Call Site** (`file:line` + real code line, eliminating `Find Usages` context loss).
+  - In-memory What-If `Simulate` (zero disk writes), pragmatic per-edge `Defer` and `Freeze` baseline (`.cyclecut-baseline.json`), and `F2`/`Space`/`Enter` keyboard flow.
+- **Free Agent Architecture MCP (All 6 Tools Always Free, Zero HTTP Ports, Zero Token Files)**:
+  - Transport: Bundled standalone stdio JSON-RPC 2.0 JAR (`cyclecut-mcp.jar`).
+  - Tools: `repo_health_summary`, `check_arch_diff`, `plan_cycle_cut`, `simulate_cut` (in-memory dry-run), `freeze_baseline`, `get_allowed_boundaries`.
+  - Safety Boundaries: 100% offline JVM analysis, workspace path jail with uniform error handling, comment/string-safe Java/Kotlin parsing (`import ... as Alias`, Javadoc `/*`, Unicode Git paths).
+- **Pricing**: Free Git Diff X-Ray, Baseline Freeze & `Defer`, local Cut #1 workbench, and all 6 MCP tools forever. Pro ($29/yr Individual / $79/yr Organization, 30-day free trial via JetBrains Marketplace) unlocks full Cut #2+ sequence, multi-edge simulation, Copy Surgical AI Prompt, and standalone HTML/SVG audit export.
+
+## Privacy & Security Guarantees
+- **100% Offline**: Zero telemetry, zero cloud upload, zero analytics beacons, zero external HTTP calls.
+- **Zero Background Ports**: All MCP servers communicate strictly over local `stdio` JSON-RPC 2.0 with zero local token files.
+- Full Privacy Policy: https://pastliiight.github.io/privacy.html
