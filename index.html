@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Past Light — Local-First JetBrains Plugins &amp; Zero-Port Agent MCP</title>
-<meta name="description" content="100% offline JetBrains IDE plugins for large log triage and circular dependency cuts, paired with free zero-port stdio MCP servers for AI coding agents." />
+<meta name="description" content="Open 2GB production logs without locking files or leaking secrets, and cut Java/Kotlin circular dependencies with zero hairball graphs. 100% offline JetBrains plugins with free stdio MCP servers." />
 <style>
   :root {
     --bg: #F6F4EE;
@@ -52,13 +52,13 @@
   a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
   a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
-  .lead { color: var(--muted); font-size: 15px; max-width: 680px; margin-bottom: 36px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 720px; margin-bottom: 32px; }
   .facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    margin-bottom: 44px;
+    margin-bottom: 40px;
   }
   .fact { padding: 14px 16px 14px 0; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
   .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
@@ -67,9 +67,21 @@
   h2 { font-size: 20px; font-weight: 600; }
   .price { font-family: var(--mono); font-size: 12.5px; color: var(--safe); }
   .product p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
-  ul { list-style: none; display: grid; gap: 6px; margin-bottom: 16px; font-size: 14px; }
+  ul { list-style: none; display: grid; gap: 7px; margin-bottom: 16px; font-size: 14px; }
   li::before { content: "— "; color: var(--accent); font-family: var(--mono); }
   code { font-family: var(--mono); font-size: 12.5px; background: var(--surface); border: 1px solid var(--line); padding: 1px 5px; }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--safe);
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    color: var(--ink);
+  }
   .links { display: flex; gap: 18px; font-family: var(--mono); font-size: 12.5px; }
   footer {
     margin-top: 48px;
@@ -90,18 +102,18 @@
         <a href="https://plugins.jetbrains.com/vendor/past-light">JetBrains Marketplace</a>
         <a href="./llms.txt">llms.txt</a>
         <a href="./privacy.html">Privacy</a>
-        <a href="mailto:he2619522@gmail.com">Support</a>
+        <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
       </nav>
     </header>
 
-    <h1>Local-first JetBrains tools with zero-port Agent MCP.</h1>
-    <p class="lead">Built for developers and AI coding agents who need exact context, zero visual clutter, and strict local privacy. No cloud upload, no telemetry, no background HTTP ports.</p>
+    <h1>Triage 2GB logs and cut dependency cycles — offline, inside JetBrains and your AI agent.</h1>
+    <p class="lead">Built for engineers who hate bloated dashboards and AI agents that choke on raw logs or blind refactors. 100% local execution, zero telemetry, zero open HTTP ports.</p>
 
     <div class="facts">
-      <div class="fact"><strong>100% Offline</strong>Local JVM execution only</div>
-      <div class="fact"><strong>Zero Ports</strong>Stdio JSON-RPC 2.0 MCP</div>
-      <div class="fact"><strong>Zero Token Files</strong>Mandatory local redaction</div>
-      <div class="fact"><strong>IntelliJ 2025.1+</strong>Native Dark &amp; Light sync</div>
+      <div class="fact"><strong>200MB → ~500 Tokens</strong>Patient-Zero briefing for AI</div>
+      <div class="fact"><strong>Prompt-Injection-Safe</strong>Mandatory 24-class redaction</div>
+      <div class="fact"><strong>Stdio Only · 0 Ports</strong>No auth files written to disk</div>
+      <div class="fact"><strong>100% Offline JVM</strong>Native Dark &amp; Light sync</div>
     </div>
 
     <section class="product" id="logsieve">
@@ -109,40 +121,47 @@
         <h2>LogSieve — Large Log, Error Triage &amp; MCP</h2>
         <span class="price">Free core + 7 MCP tools · Pro $15/yr Ind / $45/yr Org (30-day trial)</span>
       </div>
-      <p>Lock-free <code>FileChannel</code> streaming for 100MB–2GB <code>.log</code>, <code>.jsonl</code>, and <code>.log.gz</code> files across IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, CLion, RustRover, and DataGrip.</p>
+      <p>Stream 100MB–2GB <code>.log</code>, <code>.jsonl</code>, <code>.ndjson</code>, and <code>.log.gz</code> files directly inside IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, CLion, RustRover, and DataGrip without hitting the 20MB editor limit or locking rolling Windows logs.</p>
       <ul>
-        <li>Preserves surrounding <code>INFO</code>/<code>DEBUG</code>/SQL context (<code>-B 15 / -A 35</code>) around every error instead of stripping context lines.</li>
-        <li>Auto-folds framework stack frames so your application code line jumps to the top with 1-click source navigation.</li>
-        <li>Click any inline <code>traceId</code> to isolate a request (<code>Esc</code> restores your exact line), mute noisy lines reversibly (<code>m</code>), and jump spikes via the compact density strip.</li>
-        <li>7 always-free stdio MCP tools (<code>list_log_files</code>, <code>incident_briefing</code>, <code>summarize_log_overview</code>, <code>query_log_window</code>, <code>cluster_log_errors</code>, <code>trace_request_logs</code>, <code>diff_log_errors</code>) with mandatory 24-class secret redaction.</li>
+        <li><strong>Context intact, noise gone</strong>: keeps surrounding <code>INFO</code>/<code>DEBUG</code>/SQL lines (<code>-B 15 / -A 35</code>), auto-folds 25+ framework stack prefixes to pin your own code line first, and strips ANSI/Docker Compose/Kubernetes CRI wrappers automatically.</li>
+        <li><strong>Keyboard-first triage</strong>: click any inline <code>traceId</code> to isolate the full request (<code>Esc</code> returns to your exact line), mute noisy lines reversibly (<code>m</code>), expand inline JSON (<code>Shift+P</code>), and jump spikes via the compact error-density bar.</li>
+        <li><strong>Canary-grade Release Log Diff</strong>: normalizes error frequency per 1,000 records (<code>errors_per_1k</code>) to surface <code>NEW</code> and <code>SPIKED</code> regressions even in 5% canary traffic.</li>
+        <li><strong>7 free zero-port Agent MCP tools</strong>: <code>incident_briefing</code> pins the <code>t+0.0s</code> Patient-Zero root cause ahead of 15,000× downstream timeouts, enforcing server-side 24-class secret redaction even if a prompt injection passes <code>redact=false</code>.</li>
       </ul>
+<pre># Sample LogSieve MCP output: incident_briefing() (~511 tokens from 202.9 MB)
+## Patient-Zero First Cause (t +0.0s)
+- [err-1] SQLTransientConnectionException (487x) at com/finpay/infra/LedgerRepository.java:88
+  trace_id=tr-88420a1f | user=[REDACTED_EMAIL] ip=[REDACTED_IP] db=postgres://[REDACTED_CREDENTIALS]@[REDACTED_IP]/ledger
+## Downstream Avalanche
+- [err-2] RedisTimeoutException (15,732x · +8.9s) node=[REDACTED_IP]:6379
+redaction_enforced: true · scrubbed: 19</pre>
       <div class="links">
-        <a href="https://plugins.jetbrains.com/vendor/past-light">JetBrains Marketplace</a>
-        <a href="./llms.txt">Agent Contract (llms.txt)</a>
+        <a href="https://plugins.jetbrains.com/plugin/37223-logsieve--large-log-error-triage--mcp">JetBrains Marketplace</a>
+        <a href="./llms.txt">MCP Setup &amp; Contract (llms.txt)</a>
       </div>
     </section>
 
     <section class="product" id="cyclecut">
       <div class="product-head">
         <h2>CycleCut — Architecture Guard, Cut Planner &amp; MCP</h2>
-        <span class="price">Free Diff X-Ray + 6 MCP tools · Pro $29/yr Ind / $79/yr Org (30-day trial)</span>
+        <span class="price">Free PR Diff X-Ray + 6 MCP tools · Pro $29/yr Ind / $79/yr Org (30-day trial)</span>
       </div>
       <p>Focused Java &amp; Kotlin circular dependency workbench powered by Java PSI and Kotlin static reference weighting. Zero hairball graphs, zero vanity health scores.</p>
       <ul>
-        <li><strong>PR Diff X-Ray</strong>: isolates newly introduced cycles, layer violations, and Spring <code>@Lazy</code> cycle masks across uncommitted/untracked files.</li>
-        <li><strong>Local 2–5 Node Ring + All Concrete Call Sites</strong>: click any edge to inspect every exact <code>file:line</code> call site side-by-side without getting lost in <code>Find Usages</code>.</li>
-        <li><strong>In-Memory Simulate &amp; Pragmatic Defer</strong>: dry-run cuts with zero disk writes, or defer intentional debt to <code>.cyclecut-baseline.json</code>.</li>
-        <li>6 always-free stdio MCP tools (<code>repo_health_summary</code>, <code>check_arch_diff</code>, <code>plan_cycle_cut</code>, <code>simulate_cut</code>, <code>freeze_baseline</code>, <code>get_allowed_boundaries</code>).</li>
+        <li><strong>PR Diff Architectural X-Ray</strong>: isolates only newly introduced cycles, layer violations, and Spring <code>@Lazy</code> cycle masks across uncommitted/untracked files without drowning you in legacy debt.</li>
+        <li><strong>Local 2–5 Node Ring + Every Concrete Call Site</strong>: click any edge to inspect every exact <code>file:line</code> source reference side-by-side — no more getting lost in <code>Find Usages</code>.</li>
+        <li><strong>In-Memory Simulate &amp; Pragmatic Defer</strong>: dry-run cuts with zero disk writes, or defer intentional coupling to <code>.cyclecut-baseline.json</code>.</li>
+        <li><strong>6 free zero-port Agent MCP tools</strong>: <code>repo_health_summary</code>, <code>check_arch_diff</code>, <code>plan_cycle_cut</code>, <code>simulate_cut</code>, <code>freeze_baseline</code>, and <code>get_allowed_boundaries</code>.</li>
       </ul>
       <div class="links">
         <a href="https://plugins.jetbrains.com/vendor/past-light">JetBrains Marketplace</a>
-        <a href="./llms.txt">Agent Contract (llms.txt)</a>
+        <a href="./llms.txt">MCP Setup &amp; Contract (llms.txt)</a>
       </div>
     </section>
 
     <footer>
       <span>Past Light · Independent JetBrains Plugin Studio</span>
-      <span><a href="./privacy.html">Privacy Policy</a> · <a href="./llms.txt">llms.txt</a> · <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a></span>
+      <span><a href="./privacy.html">Privacy Policy</a> · <a href="./llms.txt">llms.txt</a> · <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">GitHub Issues</a> · <a href="mailto:he2619522@gmail.com">Contact</a></span>
     </footer>
   </div>
 </body>
