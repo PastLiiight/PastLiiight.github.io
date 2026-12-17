@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Past Light — Local-First JetBrains Plugins, Zero-Port MCP &amp; Authorized B2B Guards</title>
-<meta name="description" content="100% offline JetBrains plugins with zero-port stdio MCP (LogSieve &amp; CycleCut), plus authorized Checkout &amp; Pixel Guard and Brand MAP Evidence Guard." />
+<title>Past Light — JetBrains Plugins, Public Pricing Data Monitors &amp; Authorized B2B Guards</title>
+<meta name="description" content="Live JetBrains Marketplace plugins with zero-port stdio MCP (LogSieve &amp; CycleCut), Apify Public Data Monitors (SaaS, Cloud &amp; AI API Pricing Diff Monitor), and authorized Checkout &amp; Brand MAP Guards." />
 <link rel="canonical" href="https://pastlight.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Past Light" />
-<meta property="og:title" content="Past Light — Local-First JetBrains Plugins, Zero-Port MCP &amp; B2B Guards" />
-<meta property="og:description" content="Open 2GB logs without locking files, cut Java/Kotlin dependency cycles offline, or protect revenue with authorized Checkout, Pixel &amp; MAP Evidence Guards." />
+<meta property="og:title" content="Past Light — JetBrains Plugins, Public Pricing Data Monitors &amp; B2B Guards" />
+<meta property="og:description" content="Install LogSieve &amp; CycleCut live on JetBrains Marketplace, query real-time SaaS/AI pricing diffs on Apify Store, or deploy authorized Checkout &amp; MAP Evidence Guards." />
 <meta property="og:url" content="https://pastlight.dev/" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Past Light — Local-First JetBrains Plugins, Zero-Port MCP &amp; B2B Guards" />
-<meta name="twitter:description" content="100% offline JetBrains plugins with free stdio MCP, plus authorized Checkout &amp; Pixel Guard and Brand MAP Evidence Guard." />
+<meta name="twitter:title" content="Past Light — JetBrains Plugins, Public Pricing Data Monitors &amp; B2B Guards" />
+<meta name="twitter:description" content="Live JetBrains plugins with free stdio MCP, Apify SaaS &amp; AI Pricing Diff Monitor, and authorized Checkout &amp; Brand MAP Guards." />
 <script>
 (function () {
   try {
@@ -223,6 +223,39 @@
     flex-wrap: wrap;
     margin-bottom: 10px;
   }
+  .product-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    background: var(--trough);
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    user-select: none;
+  }
+  .status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 6px;
+  }
+  .status-pill:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
   h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
   h3 { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; margin-bottom: 8px; color: var(--ink); }
   .price { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
@@ -376,6 +409,35 @@
     font-size: 12px;
   }
   .links { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 12.5px; user-select: none; flex-wrap: wrap; }
+  .primary-link { font-weight: 600; }
+  .radar-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 16px 0 18px;
+  }
+  .radar-metric {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 13px 15px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .radar-metric::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .radar-metric strong {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
   .guards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -432,6 +494,8 @@
       <nav>
         <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
         <span class="nav-notch" aria-hidden="true"></span>
+        <a href="#data-monitors">Data Monitors</a>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="./checkout-guard.html">Checkout Guard</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./map-guard.html">MAP Guard</a>
@@ -445,19 +509,22 @@
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
     </header>
 
-    <h1>Triage 2GB logs, cut dependency cycles, and protect commerce revenue — with deterministic precision.</h1>
-    <p class="lead">100% offline JetBrains plugins with zero-port stdio MCP for engineers and AI agents, plus authorized browser-verified Checkout, Pixel &amp; Brand MAP Guards for e-commerce operators.</p>
+    <h1>Triage 2GB logs, cut dependency cycles, monitor vendor pricing diffs, and protect commerce revenue — with deterministic precision.</h1>
+    <p class="lead">Live 100% offline JetBrains plugins with zero-port stdio MCP, public SHA-256 SaaS/AI pricing diff feeds on Apify Store, and authorized browser-verified Checkout &amp; Brand MAP Guards.</p>
 
     <div class="facts">
-      <div class="fact"><strong>200MB → ~500 Tokens</strong>Patient-Zero briefing for AI</div>
-      <div class="fact"><strong>Prompt-Injection-Safe</strong>Mandatory 24-class redaction</div>
-      <div class="fact"><strong>Stdio Only · 0 Ports</strong>Zero secrets in .mcp.json</div>
+      <div class="fact"><strong>Live on JetBrains</strong>LogSieve &amp; CycleCut approved</div>
+      <div class="fact"><strong>Stdio Only · 0 Ports</strong>24-class redaction, zero secrets</div>
+      <div class="fact"><strong>Live on Apify Store</strong>SHA-256 SaaS &amp; AI pricing diffs</div>
       <div class="fact"><strong>Authorized B2B Guards</strong>Checkout, Pixel &amp; MAP proof</div>
     </div>
 
     <section class="product" id="logsieve">
       <div class="product-head">
-        <h2>LogSieve — Large Log, Error Triage &amp; MCP</h2>
+        <div class="product-title">
+          <h2>LogSieve — Large Log, Error Triage &amp; MCP</h2>
+          <a class="status-pill" href="https://plugins.jetbrains.com/plugin/37223-logsieve--large-log-error-triage--mcp" target="_blank" rel="noopener noreferrer">Live on JetBrains Marketplace</a>
+        </div>
         <span class="price">Free core + 5-tool MCP · Pro $15/yr Ind / $45/yr Org (30-day trial)</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
@@ -516,7 +583,7 @@ redaction_enforced: true · scrubbed: 19</pre>
 }</pre>
       </div>
       <div class="links">
-        <a href="https://plugins.jetbrains.com/plugin/37223-logsieve--large-log-error-triage--mcp">Install on JetBrains Marketplace</a>
+        <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37223-logsieve--large-log-error-triage--mcp" target="_blank" rel="noopener noreferrer">Install LogSieve on JetBrains Marketplace →</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./llms.txt">MCP Setup &amp; Contract (llms.txt)</a>
       </div>
@@ -524,7 +591,10 @@ redaction_enforced: true · scrubbed: 19</pre>
 
     <section class="product" id="cyclecut">
       <div class="product-head">
-        <h2>CycleCut — Architecture Guard, Cut Planner &amp; MCP</h2>
+        <div class="product-title">
+          <h2>CycleCut — Architecture Guard, Cut Planner &amp; MCP</h2>
+          <a class="status-pill" href="https://plugins.jetbrains.com/plugin/37284-cyclecut--architecture-guard-cut-planner--mcp" target="_blank" rel="noopener noreferrer">Live on JetBrains Marketplace</a>
+        </div>
         <span class="price">Free PR Diff X-Ray + 6-tool MCP · Pro $29/yr Ind / $79/yr Org (30-day trial)</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
@@ -576,9 +646,62 @@ redaction_enforced: true · scrubbed: 19</pre>
 }</pre>
       </div>
       <div class="links">
-        <a href="https://plugins.jetbrains.com/plugin/37284-cyclecut--architecture-guard-cut-planner--mcp">Install on JetBrains Marketplace</a>
+        <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37284-cyclecut--architecture-guard-cut-planner--mcp" target="_blank" rel="noopener noreferrer">Install CycleCut on JetBrains Marketplace →</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./llms.txt">MCP Setup &amp; Contract (llms.txt)</a>
+      </div>
+    </section>
+
+    <section class="product" id="data-monitors">
+      <div class="product-head">
+        <div class="product-title">
+          <h2>Public Data Monitors (Apify Store)</h2>
+          <a class="status-pill" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Live on Apify Store</a>
+        </div>
+        <span class="price">Pay-per-event · Sub-second Edge Index · Custom $199/mo Watchlist</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p><strong>SaaS, Cloud &amp; AI API Pricing Diff Monitor</strong> delivers sub-second structured pricing snapshots and verified SHA-256 change diffs across major AI API, cloud infrastructure, e-commerce, and automation vendors — served directly from the continuously updated Past Light Edge Index (<code>api.pastlight.dev</code>) with zero proxy overhead.</p>
+      <div class="radar-metrics" aria-live="polite">
+        <div class="radar-metric"><strong id="radarVendorCount">25</strong><span>Tracked AI, Cloud &amp; SaaS Vendors</span></div>
+        <div class="radar-metric"><strong id="radarLatestSnapshot">Every 6h (UTC)</strong><span id="radarStatusLabel">Latest Snapshot · Edge Index</span></div>
+        <div class="radar-metric"><strong id="radarChangedCount">SHA-256 Diff</strong><span id="radarChangedDetail">Normalized line-level change detection</span></div>
+      </div>
+      <ul>
+        <li><strong>Major Vendor Coverage</strong>: tracks public <code>/pricing</code> pages for OpenAI, Anthropic, Groq, Together AI, ElevenLabs, Cloudflare, Vercel, Supabase, Fly.io, DigitalOcean, Hetzner, Railway, Render, Shopify, Stripe, Paddle, Klaviyo, Apify, Zapier, n8n, Linear, Sentry, Figma, Notion, and Airtable.</li>
+        <li><strong>Automation-Ready JSON Schema</strong>: every record outputs <code>vendor_slug</code>, <code>category</code>, <code>source_url</code>, <code>observed_at_utc</code>, <code>changed_since_prev</code>, <code>diff_excerpt</code>, and <code>snapshot_sha256</code> for direct consumption in n8n, Make, Zapier, Slack alerts, or FinOps workflows.</li>
+        <li><strong>100% Public Pages, Deterministic Baselines</strong>: polite scheduled checks against public pricing pages only; filter runs by <code>vendors</code>, <code>keywords</code>, or <code>onlyChanged: true</code>.</li>
+      </ul>
+      <div class="tier-matrix">
+        <div class="tier-col">
+          <div class="tier-tag">Apify Store<span>Pay-Per-Event · Self-Serve</span></div>
+          <ul>
+            <li>Instant API &amp; dataset access via <code>zhengheee/saas-ai-pricing-diff</code></li>
+            <li>Sub-second Edge Index reads with zero proxy burn</li>
+            <li>Apify Store volume tier discounts on start &amp; item events</li>
+            <li>Drop-in scheduled alerts for n8n, Make, and webhooks</li>
+          </ul>
+        </div>
+        <div class="tier-col pro-col">
+          <div class="tier-tag">Private Competitor Watchlist<span>$199/mo · Custom Scope</span></div>
+          <ul>
+            <li>20–100 private competitors, pricing pages &amp; ToS URLs</li>
+            <li>Daily verified SHA-256 diff briefings to Slack, Email, or Webhook</li>
+            <li>Raw Markdown &amp; JSON evidence archive with zero vendor lock-in</li>
+            <li>Custom alert thresholds for plan drops, seat price hikes &amp; limit cuts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="links">
+        <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Run SaaS, Cloud &amp; AI API Pricing Diff Monitor on Apify Store →</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://api.pastlight.dev/v1/radar/public" target="_blank" rel="noopener noreferrer">Live Public Index JSON</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com?subject=Custom%20Pricing%20Watchlist%20(%24199%2Fmo)">Request $199/mo Private Digest</a>
       </div>
     </section>
 
@@ -702,6 +825,57 @@ redaction_enforced: true · scrubbed: 19</pre>
       }
     });
   });
+  var countEl = document.getElementById("radarVendorCount");
+  var updatedEl = document.getElementById("radarLatestSnapshot");
+  var statusEl = document.getElementById("radarStatusLabel");
+  var changedEl = document.getElementById("radarChangedCount");
+  var detailEl = document.getElementById("radarChangedDetail");
+  if (countEl && updatedEl && typeof window.fetch === "function") {
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    fetch("https://api.pastlight.dev/v1/radar/public", {
+      headers: { Accept: "application/json" },
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("http_" + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        var list = data && Array.isArray(data.pricing_snapshots) ? data.pricing_snapshots : [];
+        if (list.length === 0) return;
+        countEl.textContent = String(list.length);
+        var latest = "";
+        var changedNames = [];
+        for (var i = 0; i < list.length; i++) {
+          var row = list[i];
+          if (!row) continue;
+          var ts = typeof row.checked_at === "string" ? row.checked_at : "";
+          if (ts > latest) latest = ts;
+          if (row.changed) {
+            changedNames.push(row.target_name || row.target_key || "vendor");
+          }
+        }
+        if (latest) {
+          updatedEl.textContent = latest.replace("T", " ").replace(/:\d\d(?:\.\d+)?Z$/, " UTC").replace("Z", " UTC");
+        }
+        if (statusEl) {
+          statusEl.textContent = "Latest Snapshot · Live Edge Index";
+        }
+        if (changedEl) {
+          changedEl.textContent = changedNames.length + (changedNames.length === 1 ? " Active Diff" : " Active Diffs");
+        }
+        if (detailEl) {
+          detailEl.textContent = changedNames.length > 0
+            ? "Changed: " + changedNames.slice(0, 4).join(", ")
+            : "All " + list.length + " snapshots match prior SHA-256 baseline";
+        }
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+      });
+  }
 })();
 </script>
 </body>
