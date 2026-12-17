@@ -434,6 +434,80 @@
     padding-top: 10px;
     border-top: 1px solid var(--hairline);
   }
+  .bench-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .bench-kpi {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 13px 15px;
+  }
+  .bench-kpi.focal {
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .bench-num {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .bench-kpi.focal .bench-num { color: var(--accent); }
+  .bench-lbl {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .bench-wrap {
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+  .bench-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .bench-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--blue-axis);
+    white-space: nowrap;
+  }
+  .bench-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  .bench-table tr:last-child td { border-bottom: none; }
+  .bench-table td strong { color: var(--ink); font-weight: 600; }
+  .bench-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bench-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--trough);
+    color: var(--ink);
+    border: 1px solid var(--ink-line);
+  }
+  .bench-tag.crit {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
   .form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -655,6 +729,145 @@
                    [3] 主加购按钮文字对比度仅 3.1:1（低于 4.5:1 标准）
   AI 购物目录    : 异常 — 存在 2 份冲突的 Product JSON-LD；缺失 gtin13、变体库存状态与退换货政策字段
   建议整改路径   : 副本主题原生 Liquid 代码提交 PR + 统一商品结构化模板 · 无需续费第三方浮层插件</pre>
+    </section>
+
+    <section class="sheet" id="benchmark-evidence">
+      <div class="sheet-head">
+        <h2 data-en>Live Benchmark Evidence — 3 Anonymized North American DTC Stores</h2>
+        <h2 data-zh>真实匿名实测样本 — 3 家北美头部 DTC 公开前台基线</h2>
+        <span class="meta" data-en>Captured 2026-12-17 UTC · Read-only public storefront check · HTTP 200 on all 3</span>
+        <span class="meta" data-zh>2026-12-17 UTC 公开前台只读实测 · 3 家首页均返回 HTTP 200 · 全匿名脱敏</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Even nine-figure DTC brands with zero overlay widgets ship severe native mobile DOM barriers and empty catalog alt attributes. Below are real anonymized outputs from our automated read-only auditor (which now also inspects a live Product Detail Page when public catalog handles are exposed).</p>
+      <p data-zh>即便是未装第三方浮层插件的北美头部 DTC 品牌，公开前台依然普遍存在移动端原生 DOM 缺陷与商品目录图片 alt 空窗。以下为自动化只读审计引擎的真实匿名实测数据（引擎现已同步支持对公开商品详情页做只读单品复核）：</p>
+
+      <div class="bench-kpis" data-en>
+        <div class="bench-kpi focal">
+          <div class="bench-num">58–85 / 100</div>
+          <div class="bench-lbl"><strong>3 / 3 top DTC stores</strong> flagged (2 CRITICAL · 1 ATTENTION; mean 73.7), all native theme DOM gaps</div>
+        </div>
+        <div class="bench-kpi">
+          <div class="bench-num">41 vs 1</div>
+          <div class="bench-lbl">Unlabeled mobile icon buttons vs desktop on one flagship store — invisible to desktop-only checks</div>
+        </div>
+        <div class="bench-kpi">
+          <div class="bench-num">100% (325/325)</div>
+          <div class="bench-lbl">Catalog images missing <code>alt</code> across both open <code>/products.json</code> stores (40 sampled SKUs)</div>
+        </div>
+        <div class="bench-kpi">
+          <div class="bench-num">0 / 3</div>
+          <div class="bench-lbl">Homepage <code>Product + Offer</code> JSON-LD required-field coverage (0.0% across all 3 storefronts)</div>
+        </div>
+      </div>
+
+      <div class="bench-kpis" data-zh>
+        <div class="bench-kpi focal">
+          <div class="bench-num">58–85 分</div>
+          <div class="bench-lbl"><strong>3/3 家头部 DTC</strong> 均检出原生 DOM 缺陷（2 家高危 · 1 家警示，均值 73.7），均未装浮层</div>
+        </div>
+        <div class="bench-kpi">
+          <div class="bench-num">41 vs 1</div>
+          <div class="bench-lbl">单店移动端无名纯图标按钮高达 41 个（桌面仅 1 个），只做桌面排查必然漏检</div>
+        </div>
+        <div class="bench-kpi">
+          <div class="bench-num">100% (325/325)</div>
+          <div class="bench-lbl">开放公开目录的 2 家店铺（采样 40 款商品）目录图缺 <code>alt</code> 比例全为 100%</div>
+        </div>
+        <div class="bench-kpi">
+          <div class="bench-num">0 / 3</div>
+          <div class="bench-lbl">3 家首页 <code>Product + Offer</code> 必填结构化字段覆盖率均为 0.0%（AI 购物抓取盲区）</div>
+        </div>
+      </div>
+
+      <div class="bench-wrap" data-en>
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Anonymized Store</th>
+              <th>Rating</th>
+              <th>ADA Score</th>
+              <th>Unnamed Buttons (D / M)</th>
+              <th>Catalog Image alt Missing</th>
+              <th>Homepage Product+Offer Schema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sample A · Footwear DTC</strong><br/>1/1 unlabeled form · missing skip-link</td>
+              <td><span class="bench-tag crit">CRITICAL</span></td>
+              <td class="bench-mono"><strong>78 / 100</strong></td>
+              <td class="bench-mono">2 / 2 (icon)</td>
+              <td class="bench-mono"><strong>100.0%</strong> (59/59)</td>
+              <td class="bench-mono">0.0% (0 blocks)</td>
+            </tr>
+            <tr>
+              <td><strong>Sample B · Activewear DTC</strong><br/>3/4 images missing alt · 2 heading skips</td>
+              <td><span class="bench-tag crit">CRITICAL</span></td>
+              <td class="bench-mono"><strong>58 / 100</strong></td>
+              <td class="bench-mono">1 / <strong>41</strong> (icon)</td>
+              <td class="bench-mono">HTTP 403 (closed)</td>
+              <td class="bench-mono">0.0% (0 Product)</td>
+            </tr>
+            <tr>
+              <td><strong>Sample C · Home &amp; Bedding DTC</strong><br/>Duplicate H1 · 70% missing desc · 9.1% SKU gap</td>
+              <td><span class="bench-tag">ATTENTION</span></td>
+              <td class="bench-mono"><strong>85 / 100</strong></td>
+              <td class="bench-mono">0 / 0 (1 empty link)</td>
+              <td class="bench-mono"><strong>100.0%</strong> (266/266)</td>
+              <td class="bench-mono">0.0% (10 Product, 0 Offer)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bench-wrap" data-zh>
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>匿名样本站点</th>
+              <th>风险评级</th>
+              <th>无障碍分</th>
+              <th>无名按钮（桌 / 移）</th>
+              <th>目录图缺 alt 比例</th>
+              <th>首页 Product+Offer 覆盖</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>样本 A · 北美头部鞋服 DTC</strong><br/>无标签表单 1/1 · 缺跳转主内容链接</td>
+              <td><span class="bench-tag crit">高危</span></td>
+              <td class="bench-mono"><strong>78 / 100</strong></td>
+              <td class="bench-mono">2 / 2（纯图标）</td>
+              <td class="bench-mono"><strong>100.0%</strong>（59/59）</td>
+              <td class="bench-mono">0.0%（0 块）</td>
+            </tr>
+            <tr>
+              <td><strong>样本 B · 北美头部运动服饰 DTC</strong><br/>首页缺 alt 图 3/4 张 · 标题跳级 2 处</td>
+              <td><span class="bench-tag crit">高危</span></td>
+              <td class="bench-mono"><strong>58 / 100</strong></td>
+              <td class="bench-mono">1 / <strong>41</strong>（纯图标）</td>
+              <td class="bench-mono">HTTP 403（未开放）</td>
+              <td class="bench-mono">0.0%（0 个 Product）</td>
+            </tr>
+            <tr>
+              <td><strong>样本 C · 北美头部家居床品 DTC</strong><br/>双 H1 · 70% 缺描述 · 9.1% 缺 SKU</td>
+              <td><span class="bench-tag">警示</span></td>
+              <td class="bench-mono"><strong>85 / 100</strong></td>
+              <td class="bench-mono">0 / 0（移 1 空链）</td>
+              <td class="bench-mono"><strong>100.0%</strong>（266/266）</td>
+              <td class="bench-mono">0.0%（10 Product 无 Offer）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cross-note" data-en>Methodology &amp; Boundary: Anonymized public read-only captures (2026-12-17 UTC); 0/3 installed third-party overlays; public /products.json omits variant barcode by default and is not counted as an Admin GTIN failure. Engineering diagnostic statistics only — not legal advice and does not guarantee lawsuit immunity.</div>
+      <div class="cross-note" data-zh>口径与边界说明：以上均为 2026-12-17 UTC 公开前台只读匿名采集（3 家均未装第三方浮层；公开 /products.json 默认不暴露条码字段，不计作后台 GTIN 缺失）。纯工程诊断统计，非律所法律意见，不构成免诉承诺。</div>
     </section>
 
     <section class="sheet" id="pricing">

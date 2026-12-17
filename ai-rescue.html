@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light AI-App Production Hardening Rescue — Lovable, Cursor, Bolt &amp; Supabase Security Fix</title>
+<meta name="description" content="72-hour production hardening rescue for Lovable, Cursor, Bolt, and Supabase apps. Fix Supabase RLS gaps, leaked service_role keys, unverified Stripe webhooks, and unprotected AI API routes. Free 1-page teardown, $390 blueprint, $1,800–$3,500 rescue." />
+<link rel="canonical" href="https://pastlight.dev/ai-rescue.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light AI-App Production Hardening Rescue — Lovable / Cursor / Bolt / Supabase" />
+<meta property="og:description" content="Lock down Supabase RLS, strip leaked service_role &amp; API keys, verify Stripe/Paddle webhooks, and throttle AI routes in 72 hours. Free 1-page security &amp; RLS teardown." />
+<meta property="og:url" content="https://pastlight.dev/ai-rescue.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Past Light AI-App Production Hardening Rescue" />
+<meta name="twitter:description" content="Fix Supabase RLS, exposed keys, unverified Stripe webhooks, and unthrottled AI routes before launch. Free 1-page teardown." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 42px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 12px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 29px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 860px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 780px; margin-bottom: 22px; }
+  .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .boundary-band {
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .boundary-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .boundary-band strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+  .boundary-band p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .fact {
+    padding: 13px 15px 14px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .fact::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 28px 28px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .track {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .track::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 10px;
+  }
+  .track ul { list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .track li { padding-left: 14px; position: relative; }
+  .track li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+  }
+  pre {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 12px 0 4px;
+    color: var(--ink);
+    user-select: text;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plan.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .plan-name { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; }
+  .plan-price span { font-size: 12.5px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    padding: 2px 0;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .cross-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 92px; font-family: var(--mono); font-size: 12.5px; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 15px;
+    margin: 14px 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .check-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; cursor: pointer; flex: 0 0 15px; }
+  .legal-reminder {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: var(--muted);
+    user-select: text;
+    margin: 0;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav>
+        <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./ai-rescue.html">AI App Rescue</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./checkout-guard.html">Checkout Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./map-guard.html">MAP Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>Past Light Production Hardening · Lovable / Cursor / Bolt / Supabase Rescue</div>
+    <div class="kicker" data-zh>Past Light 生产级加固线 · Lovable / Cursor / Bolt / Supabase 救急整改</div>
+
+    <h1 data-en>Shipped fast with Lovable, Cursor, or Bolt — now harden Supabase RLS, Stripe webhooks, and leaked keys before launch.</h1>
+    <h1 data-zh>用 Lovable / Cursor / Bolt 极速搭出的 AI 应用，上线放量前把 Supabase 权限、支付回调与密钥泄漏一次焊死。</h1>
+
+    <p class="lead" data-en>AI code generators build working demos in hours, but frequently ship missing Postgres Row-Level Security, <code>service_role</code> keys bundled in browser JS, unverified Stripe webhooks, and unthrottled LLM routes that drain API credits overnight. We run an authorized 15-minute diagnostic first, then harden your production stack cleanly in 72 hours.</p>
+    <p class="lead" data-zh>AI 编程工具几小时就能跑出漂亮原型，但极易遗留致命生产隐患：Supabase 数据表没开行级安全（RLS）、<code>service_role</code> 或私钥被打进前端 JS 包、Stripe/Paddle 支付回调未验签被伪造白嫖、AI 接口裸奔一夜刷爆账单。我们先跑 15 分钟授权体检出实锤，再在 72 小时内以干净 PR 一次性加固交接。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#free-teardown" data-en>Request Free 1-Page Security &amp; RLS Teardown →</a>
+      <a class="btn-primary" href="#free-teardown" data-zh>免费领取 1 页安全与 RLS 体检拆解 PDF →</a>
+      <a class="btn-secondary" href="#pricing" data-en>View Fixed-Scope Rescue Pricing</a>
+      <a class="btn-secondary" href="#pricing" data-zh>查看透明加固报价（美元 / 人民币）</a>
+    </div>
+
+    <div class="boundary-band">
+      <div class="boundary-label" data-en>Authorized Scope &amp; Non-Warranty Boundary</div>
+      <div class="boundary-label" data-zh>合法授权范围与工程免责声明</div>
+      <strong data-en>Authorized owner/operator engineering hardening only — not legal advice, compliance certification, or an absolute zero-breach warranty.</strong>
+      <strong data-zh>仅受理应用所有者或合法授权方主动提交的工程排查与代码加固，非法律意见、官方合规认证或绝对免攻击担保。</strong>
+      <p data-en>Past Light strictly never probes backends or scans third-party apps without written owner authorization. Public URL checks are strictly passive read-only inspections of rendered frontend assets and HTTP headers; repository audits run strictly on code you submit.</p>
+      <p data-zh>Past Light 严禁对未授权目标执行任何后端探测或主动漏洞扫描。公开网址体检仅对前台公开脚本与响应头做只读静态核验；代码仓库审计仅在您主动移交的授权代码副本上离线完成。</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <strong data-en>15-Min Pre-Audit PDF</strong><span data-en>Real redacted findings before $1 spent</span>
+        <strong data-zh>15 分钟自动化体检</strong><span data-zh>先看脱敏实锤 PDF 再决定整改</span>
+      </div>
+      <div class="fact">
+        <strong data-en>Supabase RLS Lock</strong><span data-en>Strict Postgres auth.uid() &amp; tenant isolation</span>
+        <strong data-zh>Supabase RLS 隔离</strong><span data-zh>逐表开启 RLS 并收紧越权写入策略</span>
+      </div>
+      <div class="fact">
+        <strong data-en>Stripe &amp; AI Cost Guard</strong><span data-en>HMAC webhook verify + route auth &amp; rate limits</span>
+        <strong data-zh>支付验签与防刷限流</strong><span data-zh>补齐回调验签、服务端鉴权与接口限流</span>
+      </div>
+      <div class="fact">
+        <strong data-en>72h Clean PR Handoff</strong><span data-en>Before/after audit score &gt;= 90 verification</span>
+        <strong data-zh>72 小时干净 PR 交付</strong><span data-zh>交付前后对比评分复测报告与轮换清单</span>
+      </div>
+    </div>
+
+    <section class="sheet" id="hardening-scope">
+      <div class="sheet-head">
+        <h2 data-en>Two Production Rescue Tracks, Delivered in One Clean PR Pass</h2>
+        <h2 data-zh>双线生产级代码加固，一次干净 PR 补齐全部高危缺口</h2>
+        <span class="meta" data-en>Zero intrusive probing · Redacted evidence · 100% owned by your repo</span>
+        <span class="meta" data-zh>零破坏性探测 · 敏感证据全脱敏 · 100% 代码归属客户自有仓库</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="tracks">
+        <div class="track">
+          <h3 data-en>Track A · Supabase RLS, Auth &amp; Secret Containment</h3>
+          <h3 data-zh>轨道 A · Supabase RLS 权限隔离与密钥彻底回收</h3>
+          <p data-en>Stops cross-tenant data leaks and browser-exposed admin credentials before your first paying cohort signs up.</p>
+          <p data-zh>在第一批真实付费用户涌入前，彻底堵死跨用户越权读写与浏览器前端暴露管理员密钥的致命漏洞。</p>
+          <ul data-en>
+            <li>Enable Postgres <code>ENABLE ROW LEVEL SECURITY</code> across every public schema table</li>
+            <li>Replace wildcard <code>USING (true)</code> / <code>WITH CHECK (true)</code> policies with strict <code>auth.uid()</code> / org checks</li>
+            <li>Strip leaked <code>service_role</code> JWTs, <code>NEXT_PUBLIC_</code> / <code>VITE_</code> private keys, and tracked <code>.env</code> files</li>
+            <li>Migrate server routes from unverified <code>auth.getSession()</code> to verified <code>auth.getUser()</code> + key rotation checklist</li>
+          </ul>
+          <ul data-zh>
+            <li>为全部公开业务表开启 <code>ENABLE ROW LEVEL SECURITY</code> 行级安全保护</li>
+            <li>清掉宽松的 <code>USING (true)</code> / <code>WITH CHECK (true)</code> 写入策略，改为严格 <code>auth.uid()</code> 与租户归属校验</li>
+            <li>彻底剥离打进前端包的 <code>service_role</code> 密钥、<code>NEXT_PUBLIC_</code> / <code>VITE_</code> 私密变量与误提交的 <code>.env</code></li>
+            <li>将服务端未验签的 <code>auth.getSession()</code> 统一替换为 <code>auth.getUser()</code>，并附完整密钥轮换操作清单</li>
+          </ul>
+        </div>
+        <div class="track">
+          <h3 data-en>Track B · Payment Webhooks, LLM Rate-Limits &amp; Edge Headers</h3>
+          <h3 data-zh>轨道 B · 支付回调验签、AI 接口防刷与部署头加固</h3>
+          <p data-en>Prevents forged Pro subscriptions, silent billing drift, runaway OpenAI/Anthropic bills, and public source-map dumps.</p>
+          <p data-zh>杜绝伪造 Stripe/Paddle 回调白嫖会员、账单状态漂移、大模型接口被恶意脚本一夜刷穿，以及生产源码映射公开泄漏。</p>
+          <ul data-en>
+            <li>Enforce raw-body cryptographic signature verification on Stripe, Paddle &amp; LemonSqueezy webhooks + idempotency locks</li>
+            <li>Add server auth guards and per-user/IP rate limits (Upstash / Edge) across mutation and paid AI routes</li>
+            <li>Disable public production <code>.js.map</code> source-map exposure across Next.js / Vite build pipelines</li>
+            <li>Lock down HTTP security headers (<code>CSP</code>, <code>HSTS</code>, <code>X-Content-Type-Options</code>) and verify clean re-audit score</li>
+          </ul>
+          <ul data-zh>
+            <li>在 Stripe / Paddle / LemonSqueezy Webhook 强制启用原始报文加密验签与幂等防重入锁</li>
+            <li>为所有数据写入和付费大模型调用接口加上服务端鉴权拦截与按用户/IP 滑动窗口限流</li>
+            <li>关闭 Next.js / Vite 生产构建公开 <code>.js.map</code> 源码映射暴露，防止核心业务逻辑与接口清单裸奔</li>
+            <li>配置 <code>CSP</code>、<code>HSTS</code>、<code>X-Content-Type-Options</code> 安全响应头，交付前后对比 1 页复测 PDF</li>
+          </ul>
+        </div>
+      </div>
+<pre data-en>TEARDOWN_EXCERPT [authorized repo pre-audit · nextjs-supabase-mvp]
+  hardening_score   : 0 / 100  (7 CRITICAL · 2 HIGH · 1 MEDIUM — DO NOT LAUNCH YET)
+  secrets_leaked    : [CRITICAL] .env unignored + NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY decoded role=service_role
+  supabase_rls      : [CRITICAL] public.users missing ENABLE ROW LEVEL SECURITY (supabase/migrations/001_init.sql:4)
+                      [CRITICAL] public.orders policy "open_write" uses FOR ALL USING (true) WITH CHECK (true)
+  payment_webhooks  : [CRITICAL] src/app/api/webhooks/stripe/route.ts:8 parses req.json() with ZERO signature verify
+  ai_route_abuse    : [HIGH] src/app/api/ai/generate/route.ts:5 invokes LLM with no auth guard and no rate limit
+  rescue_handoff    : 72h Fixed-Scope PR -> re-audit score 100/100 (0 CRITICAL) + key rotation checklist</pre>
+<pre data-zh>15 分钟预检拆解摘要 [授权仓库样例 · nextjs-supabase-mvp]
+  生产就绪评分 : 0 / 100（7 项严重阻断 · 2 项高危 · 1 项中危 — 建议加固后再放量）
+  密钥暴露     : [严重] .env 未进 .gitignore 且 NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY 暴露超级管理员 JWT
+  Supabase RLS : [严重] public.users 缺失 ENABLE ROW LEVEL SECURITY（supabase/migrations/001_init.sql:4）
+                 [严重] public.orders 策略 "open_write" 使用 FOR ALL USING (true) WITH CHECK (true)
+  支付回调     : [严重] src/app/api/webhooks/stripe/route.ts:8 直接解析 req.json()，完全缺失签名校验
+  AI 接口防刷  : [高危] src/app/api/ai/generate/route.ts:5 调用付费大模型但缺少登录鉴权与速率限制
+  交付结果     : 72 小时一口价 PR 加固 -> 复测评分升至 100/100（0 项严重阻断）+ 完整密钥轮换清单</pre>
+    </section>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>Transparent Fixed-Scope Pricing (USD)</h2>
+        <h2 data-zh>透明一口价加固报价（出海独立开发者 / 创业团队 · 人民币）</h2>
+        <span class="meta" data-en>Start with a free 1-page teardown · No retainer lock-in · Clear deliverables</span>
+        <span class="meta" data-zh>先免费拿 1 页体检拆解 PDF · 一口价包干无隐性加价 · 复测达标交付</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="pricing-grid" data-en>
+        <div class="plan">
+          <div>
+            <div class="plan-name">Free Pre-Launch Hook</div>
+            <div class="plan-price">$0<span> · 24h delivery</span></div>
+            <ul>
+              <li>Free 1-Page Security &amp; RLS Teardown PDF</li>
+              <li>Passive frontend key, JWT role &amp; source-map check</li>
+              <li>Or automated static pre-audit on submitted repo</li>
+              <li>Exact severity score &amp; concrete fix hour estimate</li>
+              <li>Zero obligation · authorized owners only</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="free-1page-teardown">Request Free 1-Page Teardown →</button>
+        </div>
+        <div class="plan">
+          <div>
+            <div class="plan-name">Deep Audit &amp; Fix Blueprint</div>
+            <div class="plan-price">$390<span> · one-time</span></div>
+            <ul>
+              <li>Full repository, migration &amp; webhook line-by-line audit</li>
+              <li>Exact SQL RLS policies drafted per public table</li>
+              <li>Stripe/Paddle webhook &amp; route-guard patch blueprint</li>
+              <li>Secret rotation runbook &amp; prioritized PR roadmap</li>
+              <li>100% credited if you upgrade to 72h Rescue within 14d</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="deep-audit-blueprint">Select Deep Audit ($390) →</button>
+        </div>
+        <div class="plan featured">
+          <div>
+            <div class="plan-name">72h Production Hardening Rescue · Most Chosen</div>
+            <div class="plan-price">$1,800–$3,500<span> · fixed scope</span></div>
+            <ul>
+              <li>Hands-on PR hardening across Supabase RLS, Auth &amp; APIs</li>
+              <li>Zero-downtime secret containment + key rotation handoff</li>
+              <li>Verified Stripe/Paddle webhook HMAC + idempotency locks</li>
+              <li>LLM/mutation rate limiting, CSP/HSTS &amp; source-map lock</li>
+              <li>Before/after automated verification teardown PDF</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="72h-production-rescue">Book 72h Hardening Rescue ($1,800–$3,500) →</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" data-zh>
+        <div class="plan">
+          <div>
+            <div class="plan-name">免费上线前体检钩子</div>
+            <div class="plan-price">¥0<span> · 24 小时交付</span></div>
+            <ul>
+              <li>免费 1 页安全与 RLS 拆解报告（暗黑 A4 PDF）</li>
+              <li>公开前台只读检测密钥、JWT 角色与 SourceMap 暴露</li>
+              <li>或对您提交的授权仓库执行 15 分钟自动化静态预检</li>
+              <li>附精确就绪评分、脱敏证据与修复工时估算</li>
+              <li>零绑架消费 · 仅受理所有者或合法授权方</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="free-1page-teardown">免费申请 1 页安全体检 PDF →</button>
+        </div>
+        <div class="plan">
+          <div>
+            <div class="plan-name">全仓深度审计与修复蓝图</div>
+            <div class="plan-price">¥2,499<span> · 一次性</span></div>
+            <ul>
+              <li>全仓库源码、SQL 迁移与支付路由逐行人工＋自动复核</li>
+              <li>按每张业务表给出可直接落地的 Postgres RLS 策略模板</li>
+              <li>输出 Stripe/Paddle 验签与接口限流精确改造方案</li>
+              <li>附安全密钥轮换操作手册与分级修复清单</li>
+              <li>14 天内升级 72 小时加固包干可全额抵扣</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="deep-audit-blueprint">选择深度审计蓝图（¥2,499）→</button>
+        </div>
+        <div class="plan featured">
+          <div>
+            <div class="plan-name">72 小时生产级加固救急包干 · 主力推荐</div>
+            <div class="plan-price">¥12,800<span> 起 · 一口价包干</span></div>
+            <ul>
+              <li>工程师直接动手提交干净 PR，根治 RLS / 密钥 / 鉴权缺陷</li>
+              <li>前端私钥剥离、.env 清理与服务端环境变量规范化</li>
+              <li>补齐 Stripe/Paddle 原始报文验签与防重入幂等校验</li>
+              <li>接入大模型接口限流、关闭公开 SourceMap 并配齐安全响应头</li>
+              <li>交付加固前后对比复测 PDF 与 10 分钟交接说明</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="72h-production-rescue">预约 72 小时生产加固（¥12,800 起）→</button>
+        </div>
+      </div>
+
+      <div class="cross-note" data-en>China / APAC indie founders &amp; AI SaaS teams: RMB billing (¥2,499 Deep Audit / ¥12,800+ 72h Rescue) available — switch to 中文 above.</div>
+      <div class="cross-note" data-zh>海外主体与美元客户支持美元结算（$390 深度审计蓝图 / $1,800–$3,500 72 小时生产加固，支持正规商业发票），点击顶部 EN 查看英文美元报价。</div>
+    </section>
+
+    <section class="sheet" id="free-teardown">
+      <div class="sheet-head">
+        <h2 data-en>Request an Authorized Security &amp; RLS Teardown or 72h Rescue</h2>
+        <h2 data-zh>提交合法授权信息，领取 1 页体检拆解 PDF 或预约 72h 加固</h2>
+        <span class="meta" data-en>24h teardown turnaround · Owner / authorized operator only · Zero unsolicited scans</span>
+        <span class="meta" data-zh>24 小时交付体检报告 · 仅限所有者或合法授权方 · 绝不做未授权探测</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Start with the free 1-page teardown to inspect exact redacted evidence on your live public frontend (passive read-only) or a repo snapshot you choose to share. Never paste live API keys or passwords into this form.</p>
+      <p data-zh>建议先免费领取 1 页安全与 RLS 体检 PDF：可选择公开前台只读检测，或预约移交临时只读仓库快照。请勿在本表单中直接粘贴任何真实生产密钥或数据库密码。</p>
+
+      <form id="rescueForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="targetUrl"><span data-en>App Public URL or Repo Reference *</span><span data-zh>应用公开网址或仓库标识 *</span></label>
+            <input type="text" id="targetUrl" required placeholder="https://yourapp.com or github.com/org/repo" />
+          </div>
+          <div class="field">
+            <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>联系邮箱或微信号 *</span></label>
+            <input type="text" id="contactEmail" required placeholder="founder@yourapp.com / WeChat ID" />
+          </div>
+          <div class="field">
+            <label for="auditMode"><span data-en>Authorized Inspection Mode</span><span data-zh>授权检测模式</span></label>
+            <select id="auditMode">
+              <option value="public-url-passive" selected>Passive Public Frontend Scan (URL only, zero login)</option>
+              <option value="private-repo-handoff">Private Repo Audit (read-only collaborator / zip handoff)</option>
+              <option value="both">Both Public Frontend + Private Repo Audit</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tierSelect"><span data-en>Selected Service Tier</span><span data-zh>意向服务档位</span></label>
+            <select id="tierSelect">
+              <option value="free-1page-teardown" selected>Free 1-Page Security &amp; RLS Teardown ($0 · 24h)</option>
+              <option value="deep-audit-blueprint">Deep Audit &amp; Fix Blueprint ($390 · one-time)</option>
+              <option value="72h-production-rescue">72h Production Hardening Rescue ($1,800–$3,500)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notesField"><span data-en>Stack &amp; Launch Context (Lovable/Cursor/Bolt, Supabase tables, Stripe/Paddle, launch timeline)</span><span data-zh>技术栈与上线背景（Lovable/Cursor/Bolt、Supabase 表数量、Stripe/Paddle 支付、预计上线节点）</span></label>
+            <textarea id="notesField" placeholder="e.g. Built with Lovable + Cursor on Next.js 15 + Supabase + Stripe. Launching on Product Hunt next week; Supabase Security Advisor flagged RLS warnings and we want webhooks + API routes locked down."></textarea>
+          </div>
+        </div>
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="authConfirm" required />
+            <span data-en>I confirm I am the application owner or legally authorized representative for the URL/repository above, and explicitly authorize Past Light to perform passive public frontend checks or inspect the code I submit.</span>
+            <span data-zh>我确认我是上述应用或代码仓库的所有者或合法授权方，明确授权 Past Light 执行公开前台只读静态检测或审查我主动移交的代码副本。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="boundaryConfirm" required />
+            <span data-en>I acknowledge this is an engineering diagnostic and code-hardening service only — not legal advice, formal compliance certification, or an absolute zero-breach warranty.</span>
+            <span data-zh>我知悉本服务为纯工程代码诊断与安全加固，不构成法律意见、官方合规认证或绝对免攻击担保。</span>
+          </label>
+          <div class="legal-reminder" data-en>Security Rule: Never submit live secrets or database passwords in intake notes. Key rotation is always performed directly by the owner.</div>
+          <div class="legal-reminder" data-zh>安全红线：切勿在表单备注中粘贴明文密钥或数据库密码；所有密钥轮换均由客户方亲自在控制台操作。</div>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <span data-en>Submit Authorized Hardening Request</span>
+            <span data-zh>提交授权体检 / 加固申请</span>
+          </button>
+          <button type="button" class="btn-secondary" id="copyRequestBtn">
+            <span data-en>Copy Structured Request</span>
+            <span data-zh>一键复制申请单（可发微信/邮箱）</span>
+          </button>
+        </div>
+      </form>
+      <div class="preview-label">
+        <span data-en>Live Structured Authorized Request (routed to Past Light Edge with automatic email fallback):</span>
+        <span data-zh>实时生成的授权申请单（直连边缘节点，网络异常自动降级邮件通道）：</span>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · AI-App Production Hardening Rescue (Lovable / Cursor / Bolt / Supabase)</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./eula.html">EULA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var form = document.getElementById("rescueForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var auditMode = document.getElementById("auditMode");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var authConfirm = document.getElementById("authConfirm");
+  var boundaryConfirm = document.getElementById("boundaryConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var preview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+
+  var TIER_LABELS = {
+    "free-1page-teardown": {
+      en: "Free 1-Page Security & RLS Teardown ($0 · 24h)",
+      zh: "免费 1 页安全与 RLS 体检拆解 PDF（¥0 · 24 小时）"
+    },
+    "deep-audit-blueprint": {
+      en: "Deep Audit & Fix Blueprint ($390 · one-time)",
+      zh: "全仓深度审计与修复蓝图（¥2,499 · 一次性）"
+    },
+    "72h-production-rescue": {
+      en: "72h Production Hardening Rescue ($1,800–$3,500)",
+      zh: "72 小时生产级加固包干（¥12,800 起）"
+    }
+  };
+
+  var MODE_LABELS = {
+    "public-url-passive": {
+      en: "Passive Public Frontend Scan (URL only, zero login)",
+      zh: "公开前台只读静态体检（仅网址，无需权限）"
+    },
+    "private-repo-handoff": {
+      en: "Private Repo Audit (read-only collaborator / zip handoff)",
+      zh: "私有仓库代码审计（临时只读协作者 / 代码包移交）"
+    },
+    "both": {
+      en: "Both Public Frontend + Private Repo Audit",
+      zh: "公开前台只读体检 ＋ 私有仓库全量审计"
+    }
+  };
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncSelectOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+    for (var j = 0; j < auditMode.options.length; j++) {
+      var mopt = auditMode.options[j];
+      var mcfg = MODE_LABELS[mopt.value];
+      if (mcfg) mopt.textContent = mcfg[lang];
+    }
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://yourapp.com 或私有仓库名（勿填明文密钥）" : "https://yourapp.com or github.com/org/repo";
+    contactEmail.placeholder = zh ? "邮箱或微信号（例如 founder@yourapp.com / wxid）" : "founder@yourapp.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "例如：Lovable + Cursor 搭建的 Next.js + Supabase + Stripe 应用，下周上线，Supabase 提示 RLS 告警，希望把支付回调和 AI 接口彻底加固。"
+      : "e.g. Built with Lovable + Cursor on Next.js 15 + Supabase + Stripe. Launching next week; Supabase Security Advisor flagged RLS warnings and we want webhooks + API routes locked down.";
+    document.title = zh
+      ? "Past Light AI 应用生产级加固救急 — Lovable / Cursor / Bolt / Supabase 安全整改"
+      : "Past Light AI-App Production Hardening Rescue — Lovable, Cursor, Bolt & Supabase Security Fix";
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncSelectOptions();
+    syncPlaceholders();
+    renderPreview();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  function currentTierLabel() {
+    var cfg = TIER_LABELS[tierSelect.value];
+    return cfg ? cfg[getLang()] : tierSelect.value;
+  }
+  function currentModeLabel() {
+    var cfg = MODE_LABELS[auditMode.value];
+    return cfg ? cfg[getLang()] : auditMode.value;
+  }
+
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim() || (zh ? "<应用网址或仓库名>" : "<app-url-or-repo>");
+    var cVal = contactEmail.value.trim() || (zh ? "<邮箱或微信号>" : "<email-or-wechat>");
+    var nVal = notesField.value.trim() || (zh ? "未填写" : "None provided");
+    if (zh) {
+      return [
+        "Past Light AI 应用生产级加固救急 — 授权申请",
+        "============================================",
+        "目标地址 : " + uVal,
+        "联系方式 : " + cVal,
+        "检测模式 : " + currentModeLabel(),
+        "意向档位 : " + currentTierLabel(),
+        "授权确认 : " + (authConfirm.checked ? "已确认（所有者或合法授权方）" : "待勾选确认"),
+        "边界确认 : " + (boundaryConfirm.checked ? "已确认（纯工程诊断与加固，非法律意见或免责担保）" : "待勾选确认"),
+        "补充说明 : " + nVal
+      ].join("\n");
+    }
+    return [
+      "Past Light — Authorized AI-App Production Hardening Request",
+      "===========================================================",
+      "Target         : " + uVal,
+      "Contact        : " + cVal,
+      "Inspection     : " + currentModeLabel(),
+      "Tier           : " + currentTierLabel(),
+      "Authorization  : " + (authConfirm.checked ? "CONFIRMED (App Owner / Legally Authorized Representative)" : "PENDING CONFIRMATION"),
+      "Boundary       : " + (boundaryConfirm.checked ? "ACKNOWLEDGED (Engineering diagnostic & hardening only; not legal advice or zero-breach warranty)" : "PENDING ACKNOWLEDGEMENT"),
+      "Notes          : " + nVal
+    ].join("\n");
+  }
+
+  function renderPreview() {
+    preview.textContent = buildPayload();
+  }
+
+  function validate() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim();
+    var cVal = contactEmail.value.trim();
+    if (!uVal || uVal.length < 4) {
+      statusMsg.textContent = zh ? "请填写有效的应用网址或仓库标识。" : "Please enter your app URL or repository reference.";
+      targetUrl.focus();
+      return false;
+    }
+    if (!cVal || cVal.length < 3) {
+      statusMsg.textContent = zh ? "请填写接收体检报告的邮箱或微信号。" : "Please enter a work email or WeChat ID for delivery.";
+      contactEmail.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认您是该应用或仓库的所有者或合法授权方。" : "Please confirm you are the owner or legally authorized representative before submitting.";
+      authConfirm.focus();
+      return false;
+    }
+    if (!boundaryConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认纯工程诊断与非法律/非绝对免攻击担保声明。" : "Please acknowledge the engineering scope and non-warranty notice before submitting.";
+      boundaryConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  var pickBtns = document.querySelectorAll("[data-pick-tier]");
+  pickBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var formSection = document.getElementById("free-teardown");
+      if (formSection && formSection.scrollIntoView) formSection.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[AI应用生产加固] 授权申请 — " : "[AI-App Hardening Rescue] Authorized Request — ") + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交授权申请到 Past Light 边缘节点..." : "Submitting authorized request to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "ai-rescue",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        audit_mode: auditMode.value,
+        notes: notesField.value.trim()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将 1 页体检拆解报告发至 " + contactEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Your 1-page teardown will be delivered within 24 hours to " + contactEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh
+            ? "在线接口暂忙，正在自动切换邮件通道（或点击右侧一键复制发送）。"
+            : "Direct intake busy — opening email fallback (or click Copy Structured Request).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh
+          ? "网络波动，正在唤起邮件客户端；若未弹出请点右侧“一键复制申请单”发往 he2619522@gmail.com。"
+          : "Network fallback — opening your email client. If no mail app opens, click Copy Structured Request and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[AI应用生产加固] 授权申请 — " : "[AI-App Hardening Rescue] Authorized Request — ") + targetUrl.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh
+        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。"
+        : "Authorized request copied to clipboard — send to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -3,23 +3,33 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Past Light — JetBrains Plugins, Public Data Monitors, Launch Films &amp; Commerce Engineering</title>
-<meta name="description" content="Live JetBrains Marketplace plugins with zero-port stdio MCP (LogSieve &amp; CycleCut), Apify Public Data Monitors (SaaS/AI Pricing Diff &amp; EU/UK Public Tender Diff), 60fps Product Launch Films, and Authorized Shopify ADA, Checkout &amp; MAP Engineering." />
+<title>Past Light — JetBrains Plugins, 4 Live Apify Data Feeds, AI Rescue, PDF/UA &amp; Commerce Engineering</title>
+<meta name="description" content="Live JetBrains Marketplace plugins with stdio MCP (LogSieve &amp; CycleCut), 4 paid Apify public data feeds (SaaS/AI Pricing, EU/UK Tenders, US FDA &amp; EU Safety Gate Recalls, SEC Form D &amp; 8-K), AI-App Hardening Rescue, PDF/UA &amp; WCAG 2.1 AA Remediation, Shopify ADA, 60fps Launch Films, and Authorized Checkout &amp; MAP Guards." />
 <link rel="canonical" href="https://pastlight.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Past Light" />
-<meta property="og:title" content="Past Light — JetBrains Plugins, Public Data Monitors, Launch Films &amp; Commerce Engineering" />
-<meta property="og:description" content="Install LogSieve &amp; CycleCut on JetBrains Marketplace, run SaaS/AI Pricing &amp; EU/UK Tender Diff Monitors on Apify Store, book 60fps Launch Films, or deploy Shopify ADA, Checkout &amp; MAP Guards." />
+<meta property="og:title" content="Past Light — Developer Tools, 4 Live Apify Data Feeds &amp; Commercial Engineering" />
+<meta property="og:description" content="Install LogSieve &amp; CycleCut on JetBrains Marketplace, query 4 zero-proxy Apify data feeds with open-source starters, or book AI-App Hardening Rescue, PDF/UA Remediation, Shopify ADA, 60fps Launch Films &amp; B2B Guards." />
 <meta property="og:url" content="https://pastlight.dev/" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Past Light — Developer Tools, Public Data Monitors &amp; Commercial Engineering" />
-<meta name="twitter:description" content="Live JetBrains plugins with stdio MCP, Apify Pricing &amp; EU/UK Procurement Diff Monitors, 60fps Launch Films, and Shopify ADA / Checkout / MAP engineering." />
+<meta name="twitter:title" content="Past Light — Developer Tools, 4 Apify Data Feeds &amp; Commercial Engineering" />
+<meta name="twitter:description" content="Live JetBrains plugins with stdio MCP, 4 monetized Apify data feeds, AI-App Hardening Rescue, PDF/UA Remediation, Shopify ADA &amp; 60fps Launch Films." />
 <script>
 (function () {
   try {
     var t = localStorage.getItem("pl_theme");
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-  } catch (e) {}
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
 })();
 </script>
 <style>
@@ -39,7 +49,7 @@
     --accent: #C72043;
     --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
     --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
-    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   @media (prefers-color-scheme: dark) {
@@ -76,6 +86,8 @@
     --accent: #F0415E;
     --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
@@ -89,7 +101,7 @@
     background: var(--bg);
     color: var(--ink);
     font-family: var(--sans);
-    line-height: 1.6;
+    line-height: 1.62;
     -webkit-font-smoothing: antialiased;
     transition: background-color 180ms var(--ease), color 180ms var(--ease);
   }
@@ -122,7 +134,7 @@
     background: var(--accent);
     border-radius: 1px;
   }
-  nav { display: flex; align-items: center; gap: 12px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  nav { display: flex; align-items: center; gap: 11px; font-size: 13px; user-select: none; flex-wrap: wrap; }
   .nav-notch {
     width: 1px;
     height: 10px;
@@ -137,6 +149,33 @@
     transition: color 120ms var(--ease), border-color 120ms var(--ease);
   }
   a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
   .theme-btn {
     appearance: none;
     background: var(--trough);
@@ -180,8 +219,8 @@
     height: 2px;
     background: var(--blue-tick);
   }
-  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 840px; }
-  .lead { color: var(--muted); font-size: 15px; max-width: 740px; margin-bottom: 28px; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 860px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 780px; margin-bottom: 28px; }
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
@@ -257,7 +296,7 @@
     border-bottom-color: var(--accent);
   }
   h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-  h3 { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; margin-bottom: 8px; color: var(--ink); }
+  h3 { font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em; margin-bottom: 8px; color: var(--ink); }
   .price { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
   .pl-step-divider {
     display: flex;
@@ -408,7 +447,7 @@
     margin: 0;
     font-size: 12px;
   }
-  .links { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 12.5px; user-select: none; flex-wrap: wrap; }
+  .links { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.5px; user-select: none; flex-wrap: wrap; }
   .primary-link { font-weight: 600; }
   .radar-metrics {
     display: grid;
@@ -485,6 +524,10 @@
     height: 2px;
     background: var(--blue-tick);
   }
+  .guard-card.featured {
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
   .guard-card p { font-size: 13.5px; margin-bottom: 0; color: var(--muted); }
   .guard-meta { font-family: var(--mono); font-size: 12px; color: var(--ink); }
   .guard-cta {
@@ -516,35 +559,241 @@
   <div class="wrap">
     <header>
       <a class="brand" href="./">Past Light</a>
-      <nav>
-        <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
+      <nav aria-label="Primary navigation">
+        <a href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer"><span data-en>Marketplace</span><span data-zh>插件商店</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="#data-monitors">Data Monitors</a>
+        <a href="#data-monitors"><span data-en>Data Feeds</span><span data-zh>数据引擎</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./launch-film.html">Launch Films</a>
+        <a href="./ai-rescue.html"><span data-en>AI Rescue</span><span data-zh>AI 应用加固</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./ada-audit.html">Shopify ADA</a>
+        <a href="./pdf-accessibility.html"><span data-en>PDF/UA</span><span data-zh>PDF 无障碍</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./checkout-guard.html">Checkout Guard</a>
+        <a href="./ada-audit.html"><span data-en>Shopify ADA</span><span data-zh>Shopify 无障碍</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./map-guard.html">MAP Guard</a>
+        <a href="./launch-film.html"><span data-en>Launch Films</span><span data-zh>产品宣传片</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="https://www.youtube.com/@PastLiiight">YouTube</a>
+        <a href="./checkout-guard.html"><span data-en>Checkout</span><span data-zh>结账守夜</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./map-guard.html"><span data-en>MAP</span><span data-zh>控价取证</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
         <span class="nav-notch" aria-hidden="true"></span>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
       </nav>
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
     </header>
 
-    <h1>Deterministic developer tools, verified public data monitors, 60fps launch films, and commerce engineering.</h1>
-    <p class="lead">Live 100% offline JetBrains plugins with zero-port stdio MCP, two paid Apify public diff monitors (SaaS/AI pricing &amp; EU/UK public procurement), 60fps bilingual product launch films, and authorized Shopify ADA, Checkout &amp; MAP engineering.</p>
+    <h1 data-en>Deterministic developer tools, 4 live Apify public data feeds, AI-app hardening, PDF/UA remediation, and commerce engineering.</h1>
+    <h1 data-zh>确定性开发工具、4 款线上 Apify 公开数据引擎、AI 应用生产加固、PDF/UA 无障碍整改与跨境电商工程服务。</h1>
+    <p class="lead" data-en>Live 100% offline JetBrains plugins with zero-port stdio MCP, four zero-proxy Apify data feeds with open-source starter kits (SaaS/AI Pricing, EU/UK Tenders, US FDA &amp; EU Recalls, SEC Form D &amp; 8-K), 72-hour Lovable/Cursor/Supabase security rescue, PDF/UA-1 &amp; WCAG 2.1 AA remediation, Shopify ADA engineering, and 60fps bilingual launch films.</p>
+    <p class="lead" data-zh>两款已过审上架 JetBrains 官方商店的纯离线插件（零端口本地 MCP）、四款零代理费 Apify 商业数据流（配套开源启动模板）、72 小时 Lovable/Cursor/Supabase 生产安全加固救急、PDF/UA-1 与 WCAG 2.1 AA 文档整改、Shopify 原生无障碍代码整改及 60 帧双语产品宣传片。</p>
 
     <div class="facts">
-      <div class="fact"><strong>Live on JetBrains</strong>LogSieve &amp; CycleCut approved</div>
-      <div class="fact"><strong>Stdio Only · 0 Ports</strong>24-class redaction, zero secrets</div>
-      <div class="fact"><strong>2 Live Apify Monitors</strong>Pricing &amp; EU/UK tender diffs</div>
-      <div class="fact"><strong>Commercial Services</strong>Launch Films, Shopify ADA &amp; Guards</div>
+      <div class="fact"><strong data-en>2 JetBrains Plugins</strong><strong data-zh>2 款 JetBrains 插件</strong><span data-en>LogSieve &amp; CycleCut live</span><span data-zh>LogSieve 与 CycleCut 已上架</span></div>
+      <div class="fact"><strong data-en>4 Live Apify Feeds</strong><strong data-zh>4 款线上 Apify 数据流</strong><span data-en>Pricing, Tenders, Recalls &amp; SEC</span><span data-zh>定价、招投标、召回与 SEC 融资</span></div>
+      <div class="fact"><strong data-en>AI Rescue &amp; PDF/UA</strong><strong data-zh>AI 加固与 PDF/UA</strong><span data-en>Free 1-page audit · $390+</span><span data-zh>免费 1 页诊断 · $390 起</span></div>
+      <div class="fact"><strong data-en>Commerce &amp; Films</strong><strong data-zh>电商工程与宣传片</strong><span data-en>Shopify ADA, Films &amp; Guards</span><span data-zh>无障碍、60 帧大片与取证守夜</span></div>
     </div>
+
+    <section class="product" id="b2b-guards">
+      <div class="product-head">
+        <div class="product-title">
+          <h2 data-en>Commercial Engineering Services &amp; Authorized B2B Guards</h2>
+          <h2 data-zh>高毛利工程整改服务与授权 B2B 守夜取证</h2>
+        </div>
+        <span class="price" data-en>Free 1-page diagnostics · Transparent self-serve tiers · EN / 中文 delivery</span>
+        <span class="price" data-zh>免费 1 页诊断先验货 · 透明明码标价 · 中英双语交付</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Focused engineering execution built on deterministic verification: ship AI-built apps safely, pass accessibility &amp; document compliance gates, launch with 60fps product films, and guard store revenue with real-browser evidence.</p>
+      <p data-zh>把同款确定性工程能力落到直接产生 ROI 的商业场景：72 小时抢救 AI 搭建应用的生产漏洞、攻克美国 ADA 与欧盟 EAA 文档/店铺无障碍死线、交付 60 帧产品大片、用真浏览器实证守护电商成交与控价。</p>
+      <div class="guards-grid">
+        <div class="guard-card featured">
+          <div>
+            <h3 data-en>AI-App Production Hardening Rescue</h3>
+            <h3 data-zh>AI 应用生产级安全加固救急</h3>
+            <p data-en>72-hour production rescue for Lovable, Cursor, Bolt, and Supabase apps. Lock down missing Supabase RLS policies, strip leaked <code>service_role</code> &amp; API keys, enforce Stripe/Paddle webhook signatures, and rate-limit exposed AI routes.</p>
+            <p data-zh>专为 Lovable / Cursor / Bolt / Supabase 应用打造的 72 小时上线前加固：补齐 Supabase 行级权限（RLS）、清理泄露密钥、强制校验 Stripe/Paddle 支付回调签名，并为裸奔 AI 接口加上限流与防刷。</p>
+          </div>
+          <div class="guard-meta" data-en>Free 1-Page Teardown · $390 Blueprint · $1,800–$3,500 Rescue</div>
+          <div class="guard-meta" data-zh>免费 1 页安全体检 · $390 整改蓝图 · $1,800–$3,500 72h 加固</div>
+          <a class="guard-cta" href="./ai-rescue.html"><span data-en>Request Free 1-Page Security Teardown →</span><span data-zh>免费申请 1 页安全与 RLS 体检 →</span></a>
+        </div>
+        <div class="guard-card featured">
+          <div>
+            <h3 data-en>PDF/UA &amp; WCAG 2.1 AA Document Remediation + Accessible HTML</h3>
+            <h3 data-zh>PDF/UA 与 WCAG 2.1 AA 文档整改 + 语义 HTML5 重构</h3>
+            <p data-en>Complex PDF/UA-1 remediation and Legacy PDF to semantic WCAG 2.1 AA HTML5 conversion backed by PAC 2026 &amp; NVDA screen-reader QA ahead of US ADA Title II (Apr 26, 2027) &amp; EU EAA. Public non-sensitive docs only — engineering remediation, not legal advice.</p>
+            <p data-zh>面向美国 ADA Title II（2027-04-26 截止）与欧盟 EAA 合规死线，攻克复杂嵌套表格与多栏手册的 PDF/UA-1 标签整改或一键转语义 HTML5，附 PAC 2026 与 NVDA 读屏验收包（仅受理公开非涉密文档，纯工程交付非法律意见）。</p>
+          </div>
+          <div class="guard-meta" data-en>Free 1-Page Diagnostic · $390 Express · $1,200–$2,400 Library</div>
+          <div class="guard-meta" data-zh>免费 1 页结构诊断 · $390 快速批次 · $1,200–$2,400 文档库全量整改</div>
+          <a class="guard-cta" href="./pdf-accessibility.html"><span data-en>Request Free 1-Page PDF/UA Diagnostic →</span><span data-zh>免费申请 1 页 PDF/UA 结构诊断 →</span></a>
+        </div>
+        <div class="guard-card">
+          <div>
+            <h3 data-en>Shopify ADA Native Code &amp; AI Catalog</h3>
+            <h3 data-zh>Shopify 原生代码无障碍整改 &amp; AI 商品目录清洗</h3>
+            <p data-en>Native Shopify Liquid WCAG 2.1 AA accessibility remediation (zero overlay widgets) plus ChatGPT Shopping Product JSON-LD and catalog cleanup. Engineering only — not legal advice.</p>
+            <p data-zh>直接修改 Shopify Liquid 主题源码落地 WCAG 2.1 AA 无障碍（绝不用廉价遮罩插件），同步清洗面向 ChatGPT Shopping 的 Product JSON-LD 结构化商品数据。</p>
+          </div>
+          <div class="guard-meta">Free 1-Page Audit · $349 · $1,500–$3,500 · ¥1,999 / ¥10,800 起</div>
+          <a class="guard-cta" href="./ada-audit.html"><span data-en>Request Free 1-Page Diagnostic →</span><span data-zh>免费申请 1 页店铺诊断 →</span></a>
+        </div>
+        <div class="guard-card">
+          <div>
+            <h3 data-en>Launch Films &amp; Bilingual Product Promos</h3>
+            <h3 data-zh>60 帧产品发布大片与双语出海宣传片</h3>
+            <p data-en>60fps live product UI capture paired with authored commercial cloud AI scenes and EN/ZH/multilingual voiceover. Locked storyboard first, 5–7 day delivery, and 2 revision rounds capped.</p>
+            <p data-zh>60 帧真实界面录屏结合定制商业 AI 视觉与中英多语配音，先锁分镜再制作，5–7 天交付，拒绝流水线模板。</p>
+          </div>
+          <div class="guard-meta">$590 · $1,190 · $1,490/mo USD · ¥2,999–¥8,999/月</div>
+          <a class="guard-cta" href="./launch-film.html"><span data-en>Watch Real 60fps Films &amp; Request Slot →</span><span data-zh>观看真实 60 帧样片并预约档期 →</span></a>
+        </div>
+        <div class="guard-card">
+          <div>
+            <h3 data-en>Checkout &amp; Pixel Guard</h3>
+            <h3 data-zh>独立站结账链路与广告像素守夜人</h3>
+            <p data-en>24/7 real-browser checkout flow checks, Meta/GA4/TikTok conversion pixel verification, and PCI DSS 4.0.1 third-party script SHA-256 tamper baselines for storefronts and agencies.</p>
+            <p data-zh>7×24 真浏览器巡检加购结账链路、核对 Meta/GA4/TikTok 转化回传像素，并建立 PCI DSS 4.0.1 第三方脚本 SHA-256 防篡改基线。</p>
+          </div>
+          <div class="guard-meta">$99–$499/mo · Agency White-Label $299–$999/mo</div>
+          <a class="guard-cta" href="./checkout-guard.html"><span data-en>Request Free Authorized Store Audit →</span><span data-zh>免费申请授权店铺巡检 →</span></a>
+        </div>
+        <div class="guard-card">
+          <div>
+            <h3 data-en>Brand MAP &amp; Seller Evidence Guard</h3>
+            <h3 data-zh>跨境品牌控价与未授权低价取证守夜</h3>
+            <p data-en>Automated public listing MAP monitoring across Amazon, Walmart &amp; Google Shopping with in-cart price capture, bilingual EN/中文 legal PDF dossiers, and 48h Wiser migration.</p>
+            <p data-zh>自动监测 Amazon、Walmart 与 Google Shopping 公开加购价破价证据，输出中英双语可打印 PDF 取证卷宗，支持 48 小时平替 Wiser。</p>
+          </div>
+          <div class="guard-meta">$199–$599/mo USD · ¥12,000–¥30,000/yr 出海专版</div>
+          <a class="guard-cta" href="./map-guard.html"><span data-en>Request Free 5-SKU Evidence Sample →</span><span data-zh>免费申请 5 个 SKU 取证样卷 →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="product" id="data-monitors">
+      <div class="product-head">
+        <div class="product-title">
+          <h2 data-en>Public Data Feeds (Apify Store)</h2>
+          <h2 data-zh>公开商业数据流引擎（Apify 官方商店）</h2>
+          <a class="status-pill" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer"><span data-en>4 Paid Actors Live on Apify Store</span><span data-zh>4 款付费数据引擎已公开发布</span></a>
+        </div>
+        <span class="price" data-en>Pay-per-event / result · Zero-Proxy · Custom $199–$299/mo Watchlists</span>
+        <span class="price" data-zh>按结果/事件计费 · 零代理费 · 支持 $199–$299/月 私有盯盘定制</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Four monetized, zero-proxy public data Actors running in 128 MB RAM against official government &amp; public APIs with deterministic <code>snapshot_sha256</code> change tracking — plus open-source GitHub starters for n8n, Clay, MCP, and CI pipelines.</p>
+      <p data-zh>四款零代理费、128 MB 极简内存直连欧美官方公开接口的商业化 Apify 数据流，全量附带 <code>snapshot_sha256</code> 变更校验，并配套开箱即用的 GitHub 开源自动化模板（n8n / Clay / MCP / CLI）。</p>
+      <div class="radar-metrics" aria-live="polite">
+        <div class="radar-metric"><strong id="radarVendorCount">25</strong><span data-en>Tracked AI, Cloud &amp; SaaS Vendors</span><span data-zh>实时追踪 AI / 云 / SaaS 厂商数</span></div>
+        <div class="radar-metric"><strong id="radarLatestSnapshot">Every 6h (UTC)</strong><span id="radarStatusLabel">Latest Snapshot · Edge Index</span></div>
+        <div class="radar-metric"><strong id="radarChangedCount">SHA-256 Diff</strong><span id="radarChangedDetail">Normalized line-level change detection</span></div>
+      </div>
+      <div class="monitor-grid">
+        <div class="monitor-card">
+          <div>
+            <h3>SaaS, Cloud &amp; AI API Pricing Diff Monitor</h3>
+            <p data-en>Sub-second structured pricing snapshots and verified SHA-256 diffs across OpenAI, Anthropic, Cloudflare, Vercel, Supabase, Shopify, Stripe, Linear, and 17+ more vendors — served directly from the Past Light Edge Index (<code>api.pastlight.dev</code>).</p>
+            <p data-zh>毫秒级输出 OpenAI、Anthropic、Cloudflare、Vercel、Supabase、Shopify、Stripe、Linear 等 25+ 大厂公开定价页快照与行级 SHA-256 变更差异，直连边缘索引零代理消耗。</p>
+            <ul>
+              <li>Outputs <code>vendor_slug</code>, <code>observed_at_utc</code>, <code>changed_since_prev</code>, <code>diff_excerpt</code> &amp; <code>snapshot_sha256</code></li>
+              <li>Filter by <code>vendors</code>, <code>keywords</code>, or <code>onlyChanged: true</code> with zero proxy burn</li>
+            </ul>
+          </div>
+          <div class="links">
+            <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="https://github.com/PastLiiight/ai-cloud-pricing-watch" target="_blank" rel="noopener noreferrer">GitHub Starter</a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="https://api.pastlight.dev/v1/radar/public" target="_blank" rel="noopener noreferrer">Live JSON</a>
+          </div>
+        </div>
+        <div class="monitor-card">
+          <div>
+            <h3>EU TED &amp; UK Find a Tender Public Procurement Diff Monitor</h3>
+            <p data-en>Direct zero-proxy monitor across official <strong>EU TED v3</strong> (<code>api.ted.europa.eu</code>) and <strong>UK Find a Tender Service OCDS</strong> (<code>find-tender.service.gov.uk</code>) procurement notices, corrigenda, and contract modifications in 128 MB RAM.</p>
+            <p data-zh>直连欧盟 TED v3 与英国 Find a Tender OCDS 官方招标接口，统一输出政府采购公告、更正函与截标延期变更，专为招投标团队与自动化工作流打造。</p>
+            <ul>
+              <li>Unified EU + UK schema: ISO-2 country codes, CPV prefixes, estimated values &amp; UTC deadlines</li>
+              <li>Flags amendments (<code>is_amendment</code>) with deterministic <code>snapshot_sha256</code> for bid alerts</li>
+            </ul>
+          </div>
+          <div class="links">
+            <a class="primary-link" href="https://apify.com/zhengheee/eu-uk-public-tender-diff" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="https://github.com/PastLiiight/eu-uk-tender-mcp-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub MCP/n8n Starter</a>
+          </div>
+        </div>
+        <div class="monitor-card">
+          <div>
+            <h3>US FDA &amp; EU Safety Gate Product Recall &amp; Warning Letters Monitor</h3>
+            <p data-en>Unifies <strong>5 official US &amp; EU compliance feeds</strong> into one normalized alert schema: US openFDA Food, Drug &amp; Medical Device recalls, FDA Warning Letters Solr feed, and European Commission Safety Gate weekly XML alerts.</p>
+            <p data-zh>将欧美 <strong>5 大官方产品安全与召回数据源</strong> 归一为统一结构：美国 openFDA 食品/药品/医疗器械召回、FDA 警告信（补齐 openFDA 缺口）以及欧盟 Safety Gate 每周高危消费品预警。</p>
+            <ul>
+              <li>Sources: <code>OPENFDA_FOOD</code>, <code>OPENFDA_DRUG</code>, <code>OPENFDA_DEVICE</code>, <code>FDA_WARNING_LETTER</code>, <code>EU_SAFETY_GATE</code></li>
+              <li>Normalized 11-field compliance record with severity class, hazard reason &amp; <code>snapshot_sha256</code></li>
+            </ul>
+          </div>
+          <div class="links">
+            <a class="primary-link" href="https://apify.com/zhengheee/us-eu-product-recall-warning-unified" target="_blank" rel="noopener noreferrer">Run 5-Source Recall Monitor on Apify →</a>
+          </div>
+        </div>
+        <div class="monitor-card">
+          <div>
+            <h3>SEC EDGAR Form D Startup Funding &amp; 8-K Material Events Feed</h3>
+            <p data-en>Queries official U.S. SEC EDGAR endpoints (<code>efts.sec.gov</code> &amp; Form D <code>primary_doc.xml</code>) to surface newly funded operating startups (filtering out pooled investment funds by default) and decoded Form 8-K corporate catalysts for Clay, n8n, and VC workflows.</p>
+            <p data-zh>直连美国证监会 SEC EDGAR 公开库，自动剔除对冲基金/SPV 噪音，提取刚融到钱的实体创业公司 Form D 融资额、高管名单及解码后的 Form 8-K 重大事件（并购/高管变动/安全事件）。</p>
+            <ul>
+              <li>Extracts <code>amount_sold_usd</code>, <code>investor_count</code>, <code>executives</code>, <code>industry</code> &amp; <code>signal_priority</code></li>
+              <li>SEC Fair Access paced in 128 MB RAM with zero proxies &amp; deduplicated <code>accession_number</code></li>
+            </ul>
+          </div>
+          <div class="links">
+            <a class="primary-link" href="https://apify.com/zhengheee/sec-formd-8k-deal-feed" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="https://github.com/PastLiiight/sec-formd-8k-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub n8n Starter</a>
+          </div>
+        </div>
+      </div>
+      <div class="tier-matrix">
+        <div class="tier-col">
+          <div class="tier-tag">Apify Store<span>Self-Serve · Pay-Per-Event / Result</span></div>
+          <ul>
+            <li>Instant API, MCP &amp; dataset access across all 4 live Actors</li>
+            <li>Zero proxy surcharge &amp; 128 MB RAM native fetch execution</li>
+            <li>Open-source GitHub CLI, MCP &amp; n8n starter templates included</li>
+            <li>Apify Store volume discounts on scheduled production pipelines</li>
+          </ul>
+        </div>
+        <div class="tier-col pro-col">
+          <div class="tier-tag">Private Managed Watchlists<span>$199–$299/mo · Custom Scope</span></div>
+          <ul>
+            <li>Custom competitor pricing/ToS matrices or EU/UK CPV bid briefings ($199/mo)</li>
+            <li>Dedicated ingredient, SKU &amp; supplier US FDA + EU Safety Gate red-alerts ($299/mo)</li>
+            <li>Daily verified SHA-256 digests to Slack, Email, Clay, or Webhook</li>
+            <li>Raw Markdown &amp; JSON evidence archive with zero vendor lock-in</li>
+          </ul>
+        </div>
+      </div>
+      <div class="links">
+        <a class="primary-link" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer"><span data-en>Browse All 4 Actors on Apify Store →</span><span data-zh>查看 Apify 商店全部 4 款数据引擎 →</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com?subject=Custom%20Private%20Data%20Watchlist"><span data-en>Request Custom Private Watchlist</span><span data-zh>定制私有盯盘与告警简报</span></a>
+      </div>
+    </section>
 
     <section class="product" id="logsieve">
       <div class="product-head">
@@ -559,7 +808,8 @@
         <span class="pl-step-line"></span>
         <span class="pl-step-end"></span>
       </div>
-      <p>Stream 100MB–2GB <code>.log</code>, <code>.jsonl</code>, <code>.ndjson</code>, and <code>.log.gz</code> files directly inside IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, CLion, RustRover, and DataGrip without hitting the 20MB editor limit or locking rolling Windows logs.</p>
+      <p data-en>Stream 100MB–2GB <code>.log</code>, <code>.jsonl</code>, <code>.ndjson</code>, and <code>.log.gz</code> files directly inside IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, PhpStorm, CLion, RustRover, and DataGrip without hitting the 20MB editor limit or locking rolling Windows logs.</p>
+      <p data-zh>在全系 JetBrains IDE 内无锁流式直开 100MB–2GB 的 <code>.log</code> / <code>.jsonl</code> / <code>.log.gz</code> 生产日志，彻底绕开 20MB 编辑器卡死上限，并内置零端口本地 stdio MCP 与 24 类强制脱敏，直接帮 AI 定位首发故障源。</p>
       <div class="video-frame">
         <iframe src="https://www.youtube-nocookie.com/embed/ejzqolD0RlU?rel=0" title="LogSieve walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
@@ -629,7 +879,8 @@ redaction_enforced: true · scrubbed: 19</pre>
         <span class="pl-step-line"></span>
         <span class="pl-step-end"></span>
       </div>
-      <p>Focused Java &amp; Kotlin circular dependency workbench powered by Java PSI and Kotlin static reference weighting. Zero hairball graphs, zero vanity health scores.</p>
+      <p data-en>Focused Java &amp; Kotlin circular dependency workbench powered by Java PSI and Kotlin static reference weighting. Zero hairball graphs, zero vanity health scores.</p>
+      <p data-zh>基于 Java PSI 与 Kotlin 静态引用加权的循环依赖解耦工作台：零毛线团大图、零虚荣健康分，专注 PR 增量架构透视、精确调用点定位与零落盘内存解耦模拟。</p>
       <div class="video-frame">
         <iframe src="https://www.youtube-nocookie.com/embed/YXmmsEuvfoM?rel=0" title="CycleCut walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
@@ -679,138 +930,20 @@ redaction_enforced: true · scrubbed: 19</pre>
       </div>
     </section>
 
-    <section class="product" id="data-monitors">
-      <div class="product-head">
-        <div class="product-title">
-          <h2>Public Data Monitors (Apify Store)</h2>
-          <a class="status-pill" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer">2 Paid Actors Live on Apify Store</a>
-        </div>
-        <span class="price">Pay-per-event · Zero-Proxy · Custom $199/mo Private Watchlists</span>
-      </div>
-      <div class="pl-step-divider" aria-hidden="true">
-        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
-        <span class="pl-step-line"></span>
-        <span class="pl-step-end"></span>
-      </div>
-      <p>Zero-proxy, SHA-256 verified public change-detection feeds built for FinOps, competitive intelligence, bid teams, and automation pipelines (n8n, Make, Zapier, Slack &amp; webhooks).</p>
-      <div class="radar-metrics" aria-live="polite">
-        <div class="radar-metric"><strong id="radarVendorCount">25</strong><span>Tracked AI, Cloud &amp; SaaS Vendors</span></div>
-        <div class="radar-metric"><strong id="radarLatestSnapshot">Every 6h (UTC)</strong><span id="radarStatusLabel">Latest Snapshot · Edge Index</span></div>
-        <div class="radar-metric"><strong id="radarChangedCount">SHA-256 Diff</strong><span id="radarChangedDetail">Normalized line-level change detection</span></div>
-      </div>
-      <div class="monitor-grid">
-        <div class="monitor-card">
-          <div>
-            <h3>SaaS, Cloud &amp; AI API Pricing Diff Monitor</h3>
-            <p>Sub-second structured pricing snapshots and verified SHA-256 diffs across OpenAI, Anthropic, Cloudflare, Vercel, Supabase, Shopify, Stripe, Linear, and 17+ more vendors — served directly from the Past Light Edge Index (<code>api.pastlight.dev</code>).</p>
-            <ul>
-              <li>Outputs <code>vendor_slug</code>, <code>observed_at_utc</code>, <code>changed_since_prev</code>, <code>diff_excerpt</code> &amp; <code>snapshot_sha256</code></li>
-              <li>Filter by <code>vendors</code>, <code>keywords</code>, or <code>onlyChanged: true</code> with zero proxy burn</li>
-            </ul>
-          </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Run Pricing Diff Monitor →</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://api.pastlight.dev/v1/radar/public" target="_blank" rel="noopener noreferrer">Live Index JSON</a>
-          </div>
-        </div>
-        <div class="monitor-card">
-          <div>
-            <h3>EU TED &amp; UK Find a Tender Public Procurement Diff Monitor</h3>
-            <p>Direct zero-proxy monitor across official <strong>EU TED v3</strong> (<code>api.ted.europa.eu</code>) and <strong>UK Find a Tender Service OCDS</strong> (<code>find-tender.service.gov.uk</code>) procurement notices, corrigenda, and contract modifications in 128 MB RAM.</p>
-            <ul>
-              <li>Unified EU + UK schema: ISO-2 country codes, CPV prefixes, estimated values &amp; UTC deadlines</li>
-              <li>Flags amendments (<code>is_amendment</code>) with deterministic <code>snapshot_sha256</code> for bid alerts</li>
-            </ul>
-          </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/eu-uk-public-tender-diff" target="_blank" rel="noopener noreferrer">Run EU/UK Tender Diff Monitor →</a>
-          </div>
-        </div>
-      </div>
-      <div class="tier-matrix">
-        <div class="tier-col">
-          <div class="tier-tag">Apify Store<span>Pay-Per-Event · Self-Serve</span></div>
-          <ul>
-            <li>Instant API &amp; dataset access via <code>zhengheee/saas-ai-pricing-diff</code></li>
-            <li>Direct EU/UK tender stream via <code>zhengheee/eu-uk-public-tender-diff</code></li>
-            <li>Zero proxy surcharge &amp; Apify Store volume tier discounts</li>
-            <li>Drop-in scheduled alerts for n8n, Make, and webhooks</li>
-          </ul>
-        </div>
-        <div class="tier-col pro-col">
-          <div class="tier-tag">Private Watchlist &amp; Bid Intelligence<span>$199/mo · Custom Scope</span></div>
-          <ul>
-            <li>20–100 private competitor pricing/ToS URLs or custom CPV/buyer matrices</li>
-            <li>Daily verified SHA-256 diff &amp; corrigenda digests to Slack, Email, or Webhook</li>
-            <li>Raw Markdown &amp; JSON evidence archive with zero vendor lock-in</li>
-            <li>Custom alert thresholds for plan drops, seat hikes &amp; tender deadline extensions</li>
-          </ul>
-        </div>
-      </div>
-      <div class="links">
-        <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">SaaS &amp; AI Pricing Diff on Apify →</a>
-        <span class="nav-notch" aria-hidden="true"></span>
-        <a class="primary-link" href="https://apify.com/zhengheee/eu-uk-public-tender-diff" target="_blank" rel="noopener noreferrer">EU/UK Public Tender Diff on Apify →</a>
-        <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com?subject=Custom%20Private%20Watchlist%20(%24199%2Fmo)">Request $199/mo Private Digest</a>
-      </div>
-    </section>
-
-    <section class="product" id="b2b-guards">
-      <div class="product-head">
-        <h2>Commercial Services &amp; Authorized B2B Guards</h2>
-        <span class="price">Transparent self-serve pricing · EN / 中文 bilingual delivery · Zero procurement friction</span>
-      </div>
-      <div class="pl-step-divider" aria-hidden="true">
-        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
-        <span class="pl-step-line"></span>
-        <span class="pl-step-end"></span>
-      </div>
-      <p>Focused commercial execution built on the same deterministic engineering craft: 60fps product launch films, native Shopify Liquid accessibility &amp; AI catalog remediation, and browser-verified commerce evidence guards.</p>
-      <div class="guards-grid">
-        <div class="guard-card">
-          <div>
-            <h3>Launch Films &amp; Bilingual Product Promos</h3>
-            <p>60fps live product UI capture paired with authored commercial cloud AI scenes and EN/ZH/multilingual voiceover. Locked storyboard first, 5–7 day delivery, and 2 revision rounds capped.</p>
-          </div>
-          <div class="guard-meta">$590 · $1,190 · $1,490/mo USD · ¥2,999–¥8,999/月</div>
-          <a class="guard-cta" href="./launch-film.html">Watch Real 60fps Films &amp; Request Slot →</a>
-        </div>
-        <div class="guard-card">
-          <div>
-            <h3>Shopify ADA Native Code &amp; AI Catalog</h3>
-            <p>Native Shopify Liquid WCAG 2.1 AA accessibility remediation (zero overlay widgets) plus ChatGPT Shopping Product JSON-LD and catalog cleanup. Engineering only — not legal advice.</p>
-          </div>
-          <div class="guard-meta">Free 1-Page Audit · $349 · $1,500–$3,500 · ¥1,999 / ¥10,800 起</div>
-          <a class="guard-cta" href="./ada-audit.html">Request Free 1-Page Diagnostic →</a>
-        </div>
-        <div class="guard-card">
-          <div>
-            <h3>Checkout &amp; Pixel Guard</h3>
-            <p>24/7 real-browser checkout flow checks, Meta/GA4/TikTok conversion pixel verification, and PCI DSS 4.0.1 third-party script SHA-256 tamper baselines for storefronts and agencies.</p>
-          </div>
-          <div class="guard-meta">$99–$499/mo · Agency White-Label $299–$999/mo</div>
-          <a class="guard-cta" href="./checkout-guard.html">Request Free Authorized Store Audit →</a>
-        </div>
-        <div class="guard-card">
-          <div>
-            <h3>Brand MAP &amp; Seller Evidence Guard</h3>
-            <p>Automated public listing MAP monitoring across Amazon, Walmart &amp; Google Shopping with in-cart price capture, bilingual EN/中文 legal PDF dossiers, and 48h Wiser migration.</p>
-          </div>
-          <div class="guard-meta">$199–$599/mo USD · ¥12,000–¥30,000/yr 出海专版</div>
-          <a class="guard-cta" href="./map-guard.html">Request Free 5-SKU Evidence Sample →</a>
-        </div>
-      </div>
-    </section>
-
     <footer>
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
-      <span>Past Light · Deterministic Tools, Data Monitors &amp; Commercial Engineering</span>
+      <span data-en>Past Light · Deterministic Tools, Data Feeds &amp; Commercial Engineering</span>
+      <span data-zh>Past Light · 确定性开发工具、商业数据流与高毛利工程交付</span>
       <span class="footer-links">
-        <a href="./launch-film.html">Launch Films</a>
+        <a href="./ai-rescue.html">AI Rescue</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-accessibility.html">PDF/UA</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://www.youtube.com/@PastLiiight" target="_blank" rel="noopener noreferrer">YouTube</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./privacy.html">Privacy</a>
         <span class="nav-notch" aria-hidden="true"></span>
@@ -818,7 +951,7 @@ redaction_enforced: true · scrubbed: 19</pre>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./llms.txt">llms.txt</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
+        <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
       </span>
@@ -828,22 +961,45 @@ redaction_enforced: true · scrubbed: 19</pre>
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
   function isDark() {
     var attr = root.getAttribute("data-theme");
     if (attr === "dark") return true;
     if (attr === "light") return false;
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
-  function syncLabel() {
-    btn.textContent = isDark() ? "Light" : "Dark";
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
   }
-  syncLabel();
+  function syncThemeLabel() {
+    var dark = isDark();
+    btn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    if (btnEn) btnEn.classList.toggle("active", lang === "en");
+    if (btnZh) btnZh.classList.toggle("active", lang === "zh");
+    document.title = lang === "zh"
+      ? "Past Light — JetBrains 插件、4 款 Apify 数据流、AI 应用加固、PDF/UA 与电商工程"
+      : "Past Light — JetBrains Plugins, 4 Live Apify Data Feeds, AI Rescue, PDF/UA & Commerce Engineering";
+    syncThemeLabel();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+  if (btnEn) btnEn.addEventListener("click", function () { setLang("en"); });
+  if (btnZh) btnZh.addEventListener("click", function () { setLang("zh"); });
+  syncLangUI();
   btn.addEventListener("click", function (ev) {
     var next = isDark() ? "light" : "dark";
     function apply() {
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("pl_theme", next); } catch (e) {}
-      syncLabel();
+      syncThemeLabel();
     }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!document.startViewTransition || reduce) {
