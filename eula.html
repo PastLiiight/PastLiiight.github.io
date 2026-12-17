@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>End User License Agreement (EULA) — Past Light</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1EC;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --ink-line: rgba(17, 17, 17, 0.24);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #151515;
+      --surface: #1F1F1F;
+      --trough: #171717;
+      --ink: #EEEEEE;
+      --muted: #AEAEAE;
+      --ink-line: rgba(238, 238, 238, 0.26);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(134, 186, 246, 0.80);
+      --blue-notch: rgba(128, 180, 242, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 44px 24px 72px; }
+  .back-bar {
+    position: relative;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    user-select: none;
+  }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .dossier {
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 28px 30px 32px;
+  }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink-line); transition: color 120ms cubic-bezier(0.22, 1, 0.36, 1), border-color 120ms cubic-bezier(0.22, 1, 0.36, 1); }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 22px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end {
+    flex: 0 0 1px;
+    height: 4px;
+    background: var(--blue-notch);
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+  }
+  .pl-step-divider + h2 { margin-top: 0; }
+  h2::before {
+    content: "";
+    flex: 0 0 12px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  p, li { color: var(--muted); font-size: 14.5px; }
+  p + p { margin-top: 10px; }
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--trough); color: var(--ink); padding: 1px 5px; border-radius: 3px; user-select: text; }
+  ul { list-style: none; display: grid; gap: 7px; margin-top: 6px; }
+  li { position: relative; padding-left: 16px; }
+  li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+    user-select: none;
+  }
+  .caps { font-size: 13.5px; letter-spacing: 0.01em; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="back-bar">
+      <a href="./index.html">&larr; Past Light</a>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </div>
+    <article class="dossier">
+      <h1>End User License Agreement (EULA)</h1>
+      <div class="meta">Version 1.0 &middot; Effective Date: December 17, 2026 &middot; Universal Developer EULA for all current and future Past Light plugins, extensions, and bundled local tools distributed via JetBrains Marketplace or referencing this page.</div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <p>This End User License Agreement (&ldquo;Agreement&rdquo; or &ldquo;EULA&rdquo;) is a legally binding contract concluded solely between You and <strong>Past Light</strong> (&ldquo;Developer&rdquo;) with respect to the Plugin. <strong>Developer &mdash; and not JetBrains s.r.o., any JetBrains Affiliate, or any Reseller &mdash; is the sole licensor of the Plugin. JetBrains, JetBrains Affiliates, and Resellers are not parties to this Agreement and bear no responsibility or liability to You or any third party under this Agreement.</strong></p>
+      <p>By downloading, installing, activating, copying, or otherwise using any Plugin that links to or references this Agreement, You acknowledge that You have read, understood, and agree to be bound by these terms. If You are entering into this Agreement on behalf of a company or other legal entity, You represent that You have authority to bind that entity, and &ldquo;You&rdquo; refers to that entity. If You do not agree, do not download, install, or use the Plugin.</p>
+
+      <h2>1. Definitions</h2>
+      <ul>
+        <li><strong>Confirmation</strong> means an email, invoice, or license confirmation issued by JetBrains or an authorized Reseller confirming Your right to use a Paid Plugin or Pro tier and specifying Your Subscription, seat count, and license scope.</li>
+        <li><strong>Developer</strong> means Past Light (acting through the verified legal vendor holder registered on the official Past Light vendor profile on JetBrains Marketplace, together with any corporate successor or assignee under Section 11.4), reachable at <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>.</li>
+        <li><strong>Documentation</strong> means the latest official technical documentation published for a Plugin on JetBrains Marketplace or by Developer.</li>
+        <li><strong>Fallback Date</strong> means the date falling twelve (12) months prior to the expiration date of Your Subscription.</li>
+        <li><strong>Fallback Version</strong> means the most recent Plugin Version made available for public purchase prior to the Fallback Date, together with any bug-fix updates for that Plugin Version, excluding feature updates or upgrades released between the Fallback Date and the Subscription expiration date.</li>
+        <li><strong>Free Features / Free Plugin</strong> means any Plugin or feature tier offered by Developer at no charge.</li>
+        <li><strong>JetBrains</strong> means JetBrains s.r.o., Na Hřebenech II 1718/8, Prague, 14000, Czech Republic (Commercial Register kept by the Municipal Court of Prague, Section C, file 86211, ID.Nr.: 265 02 275), <strong>JetBrains Affiliate</strong> means any subsidiary or associated company of JetBrains, and <strong>Reseller</strong> means any third party authorized by JetBrains to resell Plugins.</li>
+        <li><strong>JetBrains Marketplace</strong> means any platform operated by JetBrains or a JetBrains Affiliate on which Plugins for JetBrains Products are marketed or distributed, including <code>plugins.jetbrains.com</code>.</li>
+        <li><strong>JetBrains Product</strong> means any software program or service made available by JetBrains.</li>
+        <li><strong>Paid Plugin / Pro Features</strong> means any Plugin or paid feature tier offered for a recurring Subscription fee or one-time license fee via JetBrains Marketplace or a Reseller.</li>
+        <li><strong>Plugin</strong> means any current or future JetBrains IDE plugin, extension, companion binary, or bundled local tool (including bundled local stdio MCP servers) published by Developer whose listing, metadata, or distribution references this EULA, including its Documentation and Updates.</li>
+        <li><strong>Plugin Users</strong> means individuals authorized to access and use the Plugin concurrently under Your Subscription.</li>
+        <li><strong>Plugin Version</strong> means a release, update, or upgrade of a Plugin other than a bug-fix-only update.</li>
+        <li><strong>Subscription</strong> and <strong>Subscription Period</strong> mean Your time-limited right to use Paid Plugin / Pro Features during the billing period stated in Your Confirmation.</li>
+        <li><strong>You</strong> means the individual or legal entity concluding this Agreement.</li>
+      </ul>
+
+      <h2>2. Grant of License &amp; Restrictions</h2>
+      <p><strong>2.1 License Grant.</strong> Subject to Your continuous compliance with this Agreement and payment of all applicable fees, Developer grants You a limited, worldwide, non-exclusive, non-transferable, non-sublicensable license to:</p>
+      <ul>
+        <li>install and execute the Plugin solely in conjunction with validly licensed JetBrains Products (and, where supported by the Plugin, local developer or AI tooling invoking its bundled local interfaces);</li>
+        <li>use the Plugin strictly within the seat, tier, and scope limits described in Your Confirmation and the Documentation; and</li>
+        <li>make a reasonable number of archival backup copies solely for disaster-recovery purposes.</li>
+      </ul>
+      <p><strong>2.2 Restrictions.</strong> Except to the strictly limited extent expressly permitted by mandatory applicable law that cannot be waived by contract (such as mandatory interoperability, observation, or backup rights under applicable software copyright laws, including Articles 5 and 6 of EU Directive 2009/24/EC), You shall not and shall not permit any third party to:</p>
+      <ul>
+        <li>modify, adapt, translate, reverse-engineer, decompile, disassemble, or attempt to derive source code from the Plugin in whole or in part, or create derivative works based on the Plugin;</li>
+        <li>bypass, tamper with, disable, emulate, or circumvent any license verification API call, offline RSA license lease check, evaluation timer, or feature gate;</li>
+        <li>sublicense, rent, lease, lend, resell, redistribute, publish, or share Your license credentials or Paid Plugin access with unauthorized users or offer the Plugin as a hosted or service-bureau product;</li>
+        <li>remove, obscure, or alter any copyright, trademark, or proprietary notices contained in the Plugin or Documentation.</li>
+      </ul>
+      <p><strong>2.3 License Duration.</strong> Free Features are licensed on a perpetual basis for so long as You comply with this Agreement. Paid Plugin / Pro Features are licensed on a time-limited basis for the duration of Your active Subscription Period (or active evaluation trial period), unless a one-time perpetual license or Fallback License applies pursuant to Your Confirmation.</p>
+      <p><strong>2.4 Evaluation &amp; Trial Versions.</strong> Trial or evaluation access (such as a 30-day free trial via JetBrains Marketplace) is granted strictly for non-production evaluation of suitability. Developer may disable Pro Features automatically upon trial expiration without prior notice.</p>
+
+      <h2>3. Subscriptions, Reseller Billing &amp; Fallback License</h2>
+      <ul>
+        <li><strong>3.1 Seat &amp; Tier Compliance:</strong> Individual Subscriptions are restricted to one named natural person and may not be shared or paid for on behalf of an organization where an Organization Subscription is required under JetBrains Marketplace licensing rules. Organization Subscriptions may be used concurrently only up to the paid seat count stated in Your Confirmation.</li>
+        <li><strong>3.2 Reseller Fulfilment, Taxes &amp; Refunds:</strong> Paid Subscriptions, invoicing, tax collection, renewals, and refunds are transacted by JetBrains Marketplace (or its authorized Reseller) acting as reseller under JetBrains&rsquo; purchasing terms. Nothing in this Agreement creates any payment, refund, or support obligation on JetBrains beyond JetBrains&rsquo; own purchasing terms.</li>
+        <li><strong>3.3 Fallback License:</strong> Where a Fallback License is explicitly granted in Your Confirmation, upon expiration of Your Subscription without renewal, Your license to use the Fallback Version continues on a perpetual, royalty-free, non-exclusive, and non-transferable basis (subject to all restrictions and disclaimers in this Agreement), expressly conditioned upon Your compliance with this EULA and continuous, uninterrupted full payment of applicable Subscription fees for at least the preceding twelve (12) months.</li>
+        <li><strong>3.4 Updates &amp; Compatibility:</strong> Updates provided during an active license or Subscription are governed by this EULA. Developer strives to maintain compatibility with supported JetBrains Product versions but is not obligated to support end-of-life IDE builds, prerelease EAP changes, or third-party protocol changes indefinitely.</li>
+      </ul>
+
+      <h2>4. Intellectual Property, Open-Source Components &amp; Feedback</h2>
+      <p><strong>4.1 Ownership.</strong> The Plugin is licensed, not sold. Developer and its licensors retain all right, title, copyright, trade secret, trademark, and other intellectual property rights in and to the Plugin, its algorithms, interface designs, and Documentation. No implied licenses are granted.</p>
+      <p><strong>4.2 Third-Party Open-Source Software.</strong> The Plugin may incorporate third-party open-source libraries subject to their respective open-source licenses. Those components remain governed by their own license terms, and nothing in this Agreement limits Your rights under, or grants rights that supersede, any applicable open-source license.</p>
+      <p><strong>4.3 Feedback.</strong> If You voluntarily submit bug reports, feature requests, or suggestions (&ldquo;Feedback&rdquo;) to Developer, You grant Developer a perpetual, irrevocable, worldwide, royalty-free, transferable license to use, modify, and incorporate such Feedback into any Plugin or product without restriction, confidentiality obligation, or compensation.</p>
+
+      <h2>5. Local Processing, Analytical Outputs, Redaction &amp; High-Risk Exclusion</h2>
+      <ul>
+        <li><strong>5.1 Privacy &amp; Offline Operation:</strong> Developer&rsquo;s Plugins operate locally in Your environment as described in our separate <a href="./privacy.html">Privacy Policy</a>, which is provided for transparency and does not form a data-processing addendum unless separately executed in writing.</li>
+        <li><strong>5.2 Advisory Outputs &amp; Best-Effort Redaction:</strong> Automated code analysis, dependency cut plans, incident briefings, log clustering, regular-expression filtering, and automated secret/PII redaction are heuristic, best-effort engineering aids only. Developer does not guarantee 100% accuracy, completeness, absence of false positives or false negatives, or detection of every credential, secret format, or regulated personal identifier. You are solely responsible for reviewing all outputs, verifying code refactors, and auditing any excerpt before sharing it with third parties or external AI models.</li>
+        <li><strong>5.3 External Tools &amp; AI Services:</strong> Where You connect a bundled local interface (such as a local stdio MCP server) to an external AI client or model provider, Your use of that third-party client or model is governed solely by that provider&rsquo;s terms and policies. Developer bears zero liability for third-party API costs, prompt injections, model hallucinations, code changes applied by external agents, or data transmitted by You to third-party services.</li>
+        <li><strong>5.4 High-Risk Activities:</strong> The Plugin is not fault-tolerant and is not designed, manufactured, or intended for use in hazardous environments requiring fail-safe performance &mdash; including nuclear facilities, aircraft navigation or communications, air traffic control, direct life-support medical systems, or weapons systems &mdash; where failure could lead directly to death, personal injury, or severe physical or environmental damage.</li>
+      </ul>
+
+      <h2>6. Term &amp; Termination</h2>
+      <p>This Agreement remains in effect until terminated. You may terminate it at any time by ceasing all use of and uninstalling the Plugin (which does not entitle You to a refund except as provided under JetBrains Marketplace refund terms). Developer may terminate this Agreement and Your license immediately upon notice (or automatically without notice for material breach of Section 2.2 or license circumvention) if You materially breach this Agreement and fail to cure such breach within fourteen (14) days where curable. Upon termination, You must immediately cease using the affected Paid Plugin / Pro Features (or the entire Plugin in case of breach) and destroy all unauthorized copies. Sections 1, 2.2, 4, 5, 6, 7, 8, 9, 10, and 11 survive termination.</p>
+
+      <h2>7. Disclaimer of Warranty</h2>
+      <p class="caps">TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL PLUGINS, BUNDLED TOOLS, UPDATES, AND DOCUMENTATION ARE PROVIDED TO YOU ON AN &ldquo;AS-IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; BASIS, WITH ALL FAULTS AND WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND. YOUR USE OF THE PLUGIN IS SOLELY AT YOUR OWN RISK. DEVELOPER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF MERCHANTABILITY, SATISFACTORY QUALITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, QUIET ENJOYMENT, ACCURACY, AND NON-INFRINGEMENT, AS WELL AS ANY WARRANTY ARISING OUT OF COURSE OF DEALING OR USAGE OF TRADE, AND THE PROVISION OF OR FAILURE TO PROVIDE SUPPORT SERVICES. DEVELOPER DOES NOT WARRANT THAT THE PLUGIN WILL MEET YOUR REQUIREMENTS, OPERATE UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE, THAT DEFECTS WILL BE CORRECTED, OR THAT THE PLUGIN IS FREE OF HARMFUL COMPONENTS. EXCEPT AS REQUIRED BY MANDATORY LAW, UPDATES AND UPGRADES ARE PROVIDED SOLELY ON AN &ldquo;AS AVAILABLE&rdquo; BASIS AT DEVELOPER&rsquo;S DISCRETION.</p>
+
+      <h2>8. Limitation of Liability &amp; Exclusion of JetBrains Liability</h2>
+      <p class="caps">TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT WILL DEVELOPER BE LIABLE TO YOU OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL COSTS, LOSSES, OR DAMAGES WHATSOEVER &mdash; INCLUDING LOST PROFITS, LOST REVENUE, LOSS OR CORRUPTION OF DATA OR SOURCE CODE, BUSINESS INTERRUPTION, SECURITY BREACHES FROM THIRD-PARTY SERVICES, OR COST OF PROCUREMENT OF SUBSTITUTE GOODS &mdash; ARISING OUT OF OR RELATED TO THIS AGREEMENT OR THE USE OF OR INABILITY TO USE THE PLUGIN, REGARDLESS OF THE THEORY OF LIABILITY (CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, OR OTHERWISE), EVEN IF DEVELOPER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+      <p class="caps">TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, DEVELOPER&rsquo;S TOTAL CUMULATIVE LIABILITY ARISING OUT OF OR RELATED TO THIS AGREEMENT OR ANY PLUGIN SHALL NOT EXCEED: (A) FOR PAID PLUGINS / PRO FEATURES, THE TOTAL FEES YOU ACTUALLY PAID FOR THE RELEVANT PLUGIN VIA JETBRAINS MARKETPLACE IN THE THREE (3) MONTHS IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO THE CLAIM; OR (B) FOR FREE PLUGINS, FREE FEATURES, OR EVALUATION TRIALS, ZERO DOLLARS (USD $0.00), OR WHERE APPLICABLE LAW REQUIRES A MINIMUM CAP, TEN U.S. DOLLARS (USD $10.00). THESE LIMITATIONS APPLY NOTWITHSTANDING ANY FAILURE OF ESSENTIAL PURPOSE OF ANY LIMITED REMEDY.</p>
+      <p class="caps">STATUTORY CARVE-OUT: NOTHING IN THIS AGREEMENT EXCLUDES OR LIMITS ANY LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED OR LIMITED UNDER MANDATORY APPLICABLE LAW, INCLUDING LIABILITY FOR FRAUD, WILLFUL MISCONDUCT, GROSS NEGLIGENCE (WHERE NON-EXCLUDABLE), DEATH OR PERSONAL INJURY CAUSED BY NEGLIGENCE, MANDATORY PRODUCT LIABILITY STATUTES, OR NON-WAIVABLE STATUTORY CONSUMER RIGHTS.</p>
+      <p class="caps">EXCLUSION OF JETBRAINS LIABILITY: JETBRAINS&rsquo;, JETBRAINS AFFILIATES&rsquo;, AND RESELLERS&rsquo; LIABILITY IS EXCLUDED IN ITS ENTIRETY, AS NONE OF THEM IS A PARTY TO THE CONTRACTUAL RELATIONSHIP BETWEEN DEVELOPER AND YOU.</p>
+
+      <h2>9. Compliance, Export Control &amp; U.S. Government Users</h2>
+      <ul>
+        <li><strong>9.1 Export Control &amp; Sanctions:</strong> You represent and warrant that You are not located in, organized under the laws of, or ordinarily resident in any embargoed jurisdiction and are not listed on any applicable government restricted-party list. You agree to comply with all applicable export-control, re-export, and economic sanctions laws when downloading or using the Plugin.</li>
+        <li><strong>9.2 U.S. Government Restricted Rights:</strong> The Plugin and Documentation constitute &ldquo;Commercial Computer Software&rdquo; and &ldquo;Commercial Computer Software Documentation&rdquo; as defined under FAR 12.212 and DFARS 227.7202. Use, duplication, or disclosure by the U.S. Government is subject solely to the commercial license terms set forth in this Agreement.</li>
+      </ul>
+
+      <h2>10. Equitable Relief &amp; Governing Law</h2>
+      <ul>
+        <li><strong>10.1 Governing Law &amp; Jurisdiction:</strong> This Agreement is governed by and construed in accordance with the laws of the People&rsquo;s Republic of China, without regard to conflict-of-laws principles and excluding the United Nations Convention on Contracts for the International Sale of Goods (CISG). Subject to Section 10.2, any dispute not resolved amicably within thirty (30) days of written notice shall be submitted to the exclusive jurisdiction of the competent courts at Developer&rsquo;s domicile.</li>
+        <li><strong>10.2 Mandatory Consumer Protections:</strong> If You are a natural person acting as a consumer outside the People&rsquo;s Republic of China (including within the European Economic Area or the United Kingdom), nothing in Section 10.1 deprives You of mandatory statutory protections or compulsory local court jurisdiction granted under the laws of Your country of habitual residence.</li>
+        <li><strong>10.3 Injunctive Relief:</strong> You acknowledge that any breach of Section 2.2 or Section 4 may cause irreparable harm to Developer for which monetary damages are inadequate; accordingly, Developer may seek immediate injunctive or other equitable relief from any court of competent jurisdiction without posting bond where permitted by law.</li>
+      </ul>
+
+      <h2>11. General Provisions &amp; Contact</h2>
+      <ul>
+        <li><strong>11.1 Conflict with Marketplace Agreements:</strong> Nothing in this EULA imposes greater obligations or liabilities on JetBrains, JetBrains Affiliates, or Resellers than set out in the JetBrains Marketplace Developer Agreement; in the event of any conflict affecting JetBrains&rsquo; platform or reseller role, the applicable JetBrains Marketplace agreement controls.</li>
+        <li><strong>11.2 Updates to This EULA:</strong> Developer may update this Agreement for legal, security, or product-evolution reasons by publishing a revised version on this page with an updated effective date. Material adverse changes will not retroactively diminish paid rights already granted for an active prepaid Subscription Period without reasonable notice or an opportunity to decline renewal; continued use after the effective date (or renewal) constitutes acceptance.</li>
+        <li><strong>11.3 Severability, Waiver &amp; Force Majeure:</strong> If any provision is held invalid or unenforceable, it shall be narrowed or reformed to the minimum extent required to remain enforceable, and all remaining provisions continue in full force. Failure to enforce any right is not a waiver. Neither party is liable for delays or failures caused by events beyond reasonable control (force majeure).</li>
+        <li><strong>11.4 Assignment:</strong> You may not assign or transfer this Agreement without Developer&rsquo;s prior written consent. Developer may freely assign or transfer this Agreement, in whole or in part, to any corporate entity, affiliate, or successor acquiring Developer&rsquo;s business or Plugin assets without prior consent.</li>
+        <li><strong>11.5 Entire Agreement &amp; Language:</strong> This Agreement, together with Your Confirmation, constitutes the entire agreement between You and Developer regarding the Plugin and supersedes all prior understandings. The English version of this Agreement governs in the event of any translation discrepancy.</li>
+        <li><strong>11.6 Contact:</strong> Licensing inquiries or legal notices: <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>.</li>
+      </ul>
+    </article>
+  </div>
+</body>
+</html>
