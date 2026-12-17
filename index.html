@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Past Light — JetBrains Plugins, Public Pricing Data Monitors &amp; Authorized B2B Guards</title>
-<meta name="description" content="Live JetBrains Marketplace plugins with zero-port stdio MCP (LogSieve &amp; CycleCut), Apify Public Data Monitors (SaaS, Cloud &amp; AI API Pricing Diff Monitor), and authorized Checkout &amp; Brand MAP Guards." />
+<title>Past Light — JetBrains Plugins, Public Data Monitors, Launch Films &amp; Commerce Engineering</title>
+<meta name="description" content="Live JetBrains Marketplace plugins with zero-port stdio MCP (LogSieve &amp; CycleCut), Apify Public Data Monitors (SaaS/AI Pricing Diff &amp; EU/UK Public Tender Diff), 60fps Product Launch Films, and Authorized Shopify ADA, Checkout &amp; MAP Engineering." />
 <link rel="canonical" href="https://pastlight.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Past Light" />
-<meta property="og:title" content="Past Light — JetBrains Plugins, Public Pricing Data Monitors &amp; B2B Guards" />
-<meta property="og:description" content="Install LogSieve &amp; CycleCut live on JetBrains Marketplace, query real-time SaaS/AI pricing diffs on Apify Store, or deploy authorized Checkout &amp; MAP Evidence Guards." />
+<meta property="og:title" content="Past Light — JetBrains Plugins, Public Data Monitors, Launch Films &amp; Commerce Engineering" />
+<meta property="og:description" content="Install LogSieve &amp; CycleCut on JetBrains Marketplace, run SaaS/AI Pricing &amp; EU/UK Tender Diff Monitors on Apify Store, book 60fps Launch Films, or deploy Shopify ADA, Checkout &amp; MAP Guards." />
 <meta property="og:url" content="https://pastlight.dev/" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Past Light — JetBrains Plugins, Public Pricing Data Monitors &amp; B2B Guards" />
-<meta name="twitter:description" content="Live JetBrains plugins with free stdio MCP, Apify SaaS &amp; AI Pricing Diff Monitor, and authorized Checkout &amp; Brand MAP Guards." />
+<meta name="twitter:title" content="Past Light — Developer Tools, Public Data Monitors &amp; Commercial Engineering" />
+<meta name="twitter:description" content="Live JetBrains plugins with stdio MCP, Apify Pricing &amp; EU/UK Procurement Diff Monitors, 60fps Launch Films, and Shopify ADA / Checkout / MAP engineering." />
 <script>
 (function () {
   try {
@@ -438,9 +438,34 @@
     font-size: 14px;
     margin-bottom: 2px;
   }
+  .monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+    margin: 16px 0 18px;
+  }
+  .monitor-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .monitor-card::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .monitor-card p { font-size: 13.5px; margin-bottom: 0; color: var(--muted); }
+  .monitor-card ul { margin: 10px 0 0; gap: 6px; font-size: 13px; color: var(--muted); }
+  .monitor-card li::before { color: var(--ink); }
   .guards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
     gap: 16px;
     margin-top: 12px;
   }
@@ -496,27 +521,29 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="#data-monitors">Data Monitors</a>
         <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="./checkout-guard.html">Checkout Guard</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./map-guard.html">MAP Guard</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://www.youtube.com/@PastLiiight">YouTube</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./llms.txt">llms.txt</a>
-        <span class="nav-notch" aria-hidden="true"></span>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
       </nav>
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
     </header>
 
-    <h1>Triage 2GB logs, cut dependency cycles, monitor vendor pricing diffs, and protect commerce revenue — with deterministic precision.</h1>
-    <p class="lead">Live 100% offline JetBrains plugins with zero-port stdio MCP, public SHA-256 SaaS/AI pricing diff feeds on Apify Store, and authorized browser-verified Checkout &amp; Brand MAP Guards.</p>
+    <h1>Deterministic developer tools, verified public data monitors, 60fps launch films, and commerce engineering.</h1>
+    <p class="lead">Live 100% offline JetBrains plugins with zero-port stdio MCP, two paid Apify public diff monitors (SaaS/AI pricing &amp; EU/UK public procurement), 60fps bilingual product launch films, and authorized Shopify ADA, Checkout &amp; MAP engineering.</p>
 
     <div class="facts">
       <div class="fact"><strong>Live on JetBrains</strong>LogSieve &amp; CycleCut approved</div>
       <div class="fact"><strong>Stdio Only · 0 Ports</strong>24-class redaction, zero secrets</div>
-      <div class="fact"><strong>Live on Apify Store</strong>SHA-256 SaaS &amp; AI pricing diffs</div>
-      <div class="fact"><strong>Authorized B2B Guards</strong>Checkout, Pixel &amp; MAP proof</div>
+      <div class="fact"><strong>2 Live Apify Monitors</strong>Pricing &amp; EU/UK tender diffs</div>
+      <div class="fact"><strong>Commercial Services</strong>Launch Films, Shopify ADA &amp; Guards</div>
     </div>
 
     <section class="product" id="logsieve">
@@ -656,67 +683,108 @@ redaction_enforced: true · scrubbed: 19</pre>
       <div class="product-head">
         <div class="product-title">
           <h2>Public Data Monitors (Apify Store)</h2>
-          <a class="status-pill" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Live on Apify Store</a>
+          <a class="status-pill" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer">2 Paid Actors Live on Apify Store</a>
         </div>
-        <span class="price">Pay-per-event · Sub-second Edge Index · Custom $199/mo Watchlist</span>
+        <span class="price">Pay-per-event · Zero-Proxy · Custom $199/mo Private Watchlists</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
         <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
         <span class="pl-step-line"></span>
         <span class="pl-step-end"></span>
       </div>
-      <p><strong>SaaS, Cloud &amp; AI API Pricing Diff Monitor</strong> delivers sub-second structured pricing snapshots and verified SHA-256 change diffs across major AI API, cloud infrastructure, e-commerce, and automation vendors — served directly from the continuously updated Past Light Edge Index (<code>api.pastlight.dev</code>) with zero proxy overhead.</p>
+      <p>Zero-proxy, SHA-256 verified public change-detection feeds built for FinOps, competitive intelligence, bid teams, and automation pipelines (n8n, Make, Zapier, Slack &amp; webhooks).</p>
       <div class="radar-metrics" aria-live="polite">
         <div class="radar-metric"><strong id="radarVendorCount">25</strong><span>Tracked AI, Cloud &amp; SaaS Vendors</span></div>
         <div class="radar-metric"><strong id="radarLatestSnapshot">Every 6h (UTC)</strong><span id="radarStatusLabel">Latest Snapshot · Edge Index</span></div>
         <div class="radar-metric"><strong id="radarChangedCount">SHA-256 Diff</strong><span id="radarChangedDetail">Normalized line-level change detection</span></div>
       </div>
-      <ul>
-        <li><strong>Major Vendor Coverage</strong>: tracks public <code>/pricing</code> pages for OpenAI, Anthropic, Groq, Together AI, ElevenLabs, Cloudflare, Vercel, Supabase, Fly.io, DigitalOcean, Hetzner, Railway, Render, Shopify, Stripe, Paddle, Klaviyo, Apify, Zapier, n8n, Linear, Sentry, Figma, Notion, and Airtable.</li>
-        <li><strong>Automation-Ready JSON Schema</strong>: every record outputs <code>vendor_slug</code>, <code>category</code>, <code>source_url</code>, <code>observed_at_utc</code>, <code>changed_since_prev</code>, <code>diff_excerpt</code>, and <code>snapshot_sha256</code> for direct consumption in n8n, Make, Zapier, Slack alerts, or FinOps workflows.</li>
-        <li><strong>100% Public Pages, Deterministic Baselines</strong>: polite scheduled checks against public pricing pages only; filter runs by <code>vendors</code>, <code>keywords</code>, or <code>onlyChanged: true</code>.</li>
-      </ul>
+      <div class="monitor-grid">
+        <div class="monitor-card">
+          <div>
+            <h3>SaaS, Cloud &amp; AI API Pricing Diff Monitor</h3>
+            <p>Sub-second structured pricing snapshots and verified SHA-256 diffs across OpenAI, Anthropic, Cloudflare, Vercel, Supabase, Shopify, Stripe, Linear, and 17+ more vendors — served directly from the Past Light Edge Index (<code>api.pastlight.dev</code>).</p>
+            <ul>
+              <li>Outputs <code>vendor_slug</code>, <code>observed_at_utc</code>, <code>changed_since_prev</code>, <code>diff_excerpt</code> &amp; <code>snapshot_sha256</code></li>
+              <li>Filter by <code>vendors</code>, <code>keywords</code>, or <code>onlyChanged: true</code> with zero proxy burn</li>
+            </ul>
+          </div>
+          <div class="links">
+            <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Run Pricing Diff Monitor →</a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="https://api.pastlight.dev/v1/radar/public" target="_blank" rel="noopener noreferrer">Live Index JSON</a>
+          </div>
+        </div>
+        <div class="monitor-card">
+          <div>
+            <h3>EU TED &amp; UK Find a Tender Public Procurement Diff Monitor</h3>
+            <p>Direct zero-proxy monitor across official <strong>EU TED v3</strong> (<code>api.ted.europa.eu</code>) and <strong>UK Find a Tender Service OCDS</strong> (<code>find-tender.service.gov.uk</code>) procurement notices, corrigenda, and contract modifications in 128 MB RAM.</p>
+            <ul>
+              <li>Unified EU + UK schema: ISO-2 country codes, CPV prefixes, estimated values &amp; UTC deadlines</li>
+              <li>Flags amendments (<code>is_amendment</code>) with deterministic <code>snapshot_sha256</code> for bid alerts</li>
+            </ul>
+          </div>
+          <div class="links">
+            <a class="primary-link" href="https://apify.com/zhengheee/eu-uk-public-tender-diff" target="_blank" rel="noopener noreferrer">Run EU/UK Tender Diff Monitor →</a>
+          </div>
+        </div>
+      </div>
       <div class="tier-matrix">
         <div class="tier-col">
           <div class="tier-tag">Apify Store<span>Pay-Per-Event · Self-Serve</span></div>
           <ul>
             <li>Instant API &amp; dataset access via <code>zhengheee/saas-ai-pricing-diff</code></li>
-            <li>Sub-second Edge Index reads with zero proxy burn</li>
-            <li>Apify Store volume tier discounts on start &amp; item events</li>
+            <li>Direct EU/UK tender stream via <code>zhengheee/eu-uk-public-tender-diff</code></li>
+            <li>Zero proxy surcharge &amp; Apify Store volume tier discounts</li>
             <li>Drop-in scheduled alerts for n8n, Make, and webhooks</li>
           </ul>
         </div>
         <div class="tier-col pro-col">
-          <div class="tier-tag">Private Competitor Watchlist<span>$199/mo · Custom Scope</span></div>
+          <div class="tier-tag">Private Watchlist &amp; Bid Intelligence<span>$199/mo · Custom Scope</span></div>
           <ul>
-            <li>20–100 private competitors, pricing pages &amp; ToS URLs</li>
-            <li>Daily verified SHA-256 diff briefings to Slack, Email, or Webhook</li>
+            <li>20–100 private competitor pricing/ToS URLs or custom CPV/buyer matrices</li>
+            <li>Daily verified SHA-256 diff &amp; corrigenda digests to Slack, Email, or Webhook</li>
             <li>Raw Markdown &amp; JSON evidence archive with zero vendor lock-in</li>
-            <li>Custom alert thresholds for plan drops, seat price hikes &amp; limit cuts</li>
+            <li>Custom alert thresholds for plan drops, seat hikes &amp; tender deadline extensions</li>
           </ul>
         </div>
       </div>
       <div class="links">
-        <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Run SaaS, Cloud &amp; AI API Pricing Diff Monitor on Apify Store →</a>
+        <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">SaaS &amp; AI Pricing Diff on Apify →</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="https://api.pastlight.dev/v1/radar/public" target="_blank" rel="noopener noreferrer">Live Public Index JSON</a>
+        <a class="primary-link" href="https://apify.com/zhengheee/eu-uk-public-tender-diff" target="_blank" rel="noopener noreferrer">EU/UK Public Tender Diff on Apify →</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com?subject=Custom%20Pricing%20Watchlist%20(%24199%2Fmo)">Request $199/mo Private Digest</a>
+        <a href="mailto:he2619522@gmail.com?subject=Custom%20Private%20Watchlist%20(%24199%2Fmo)">Request $199/mo Private Digest</a>
       </div>
     </section>
 
     <section class="product" id="b2b-guards">
       <div class="product-head">
-        <h2>Authorized Commerce &amp; Brand Evidence Guards</h2>
-        <span class="price">Browser-verified · Transparent self-serve · Zero procurement friction</span>
+        <h2>Commercial Services &amp; Authorized B2B Guards</h2>
+        <span class="price">Transparent self-serve pricing · EN / 中文 bilingual delivery · Zero procurement friction</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
         <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
         <span class="pl-step-line"></span>
         <span class="pl-step-end"></span>
       </div>
-      <p>The same deterministic verification discipline applied outside the IDE: real-browser synthetic verification, forensic evidence archiving, and strict authorized-only scope.</p>
+      <p>Focused commercial execution built on the same deterministic engineering craft: 60fps product launch films, native Shopify Liquid accessibility &amp; AI catalog remediation, and browser-verified commerce evidence guards.</p>
       <div class="guards-grid">
+        <div class="guard-card">
+          <div>
+            <h3>Launch Films &amp; Bilingual Product Promos</h3>
+            <p>60fps live product UI capture paired with authored commercial cloud AI scenes and EN/ZH/multilingual voiceover. Locked storyboard first, 5–7 day delivery, and 2 revision rounds capped.</p>
+          </div>
+          <div class="guard-meta">$590 · $1,190 · $1,490/mo USD · ¥2,999–¥8,999/月</div>
+          <a class="guard-cta" href="./launch-film.html">Watch Real 60fps Films &amp; Request Slot →</a>
+        </div>
+        <div class="guard-card">
+          <div>
+            <h3>Shopify ADA Native Code &amp; AI Catalog</h3>
+            <p>Native Shopify Liquid WCAG 2.1 AA accessibility remediation (zero overlay widgets) plus ChatGPT Shopping Product JSON-LD and catalog cleanup. Engineering only — not legal advice.</p>
+          </div>
+          <div class="guard-meta">Free 1-Page Audit · $349 · $1,500–$3,500 · ¥1,999 / ¥10,800 起</div>
+          <a class="guard-cta" href="./ada-audit.html">Request Free 1-Page Diagnostic →</a>
+        </div>
         <div class="guard-card">
           <div>
             <h3>Checkout &amp; Pixel Guard</h3>
@@ -738,8 +806,12 @@ redaction_enforced: true · scrubbed: 19</pre>
 
     <footer>
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
-      <span>Past Light · Deterministic Tools &amp; Evidence Guards</span>
+      <span>Past Light · Deterministic Tools, Data Monitors &amp; Commercial Engineering</span>
       <span class="footer-links">
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="./privacy.html">Privacy</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./eula.html">EULA</a>

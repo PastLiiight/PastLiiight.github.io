@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light Shopify ADA &amp; AI Catalog — Native Liquid WCAG 2.1 AA Remediation &amp; Product Schema Cleanup</title>
+<meta name="description" content="Native Shopify Liquid WCAG 2.1 AA accessibility code remediation (zero overlay widgets) plus ChatGPT Shopping product JSON-LD and catalog cleanup. Free 1-page diagnostic in 24h, $349 deep audit, $1,500–$3,500 remediation." />
+<link rel="canonical" href="https://pastlight.dev/ada-audit.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light Shopify ADA Native Code Remediation &amp; AI Shopping Catalog Cleanup" />
+<meta property="og:description" content="Fix root-cause WCAG 2.1 AA accessibility defects directly in Shopify Liquid templates and clean structured Product Schema for ChatGPT Shopping. Engineering remediation only — not legal advice." />
+<meta property="og:url" content="https://pastlight.dev/ada-audit.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Past Light Shopify ADA Native Code &amp; AI Catalog Cleanup" />
+<meta name="twitter:description" content="Native Shopify Liquid WCAG 2.1 AA engineering fixes plus AI shopping Product JSON-LD cleanup. Free 24h 1-page diagnostic." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 42px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 12px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 29px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 860px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 770px; margin-bottom: 22px; }
+  .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .boundary-band {
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .boundary-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .boundary-band strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+  .boundary-band p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .fact {
+    padding: 13px 15px 14px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .fact::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 28px 28px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .track {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .track::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 10px;
+  }
+  .track ul { list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .track li { padding-left: 14px; position: relative; }
+  .track li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  pre {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 12px 0 4px;
+    color: var(--ink);
+    user-select: text;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plan.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .plan-name { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; }
+  .plan-price span { font-size: 12.5px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    padding: 2px 0;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .cross-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 92px; font-family: var(--mono); font-size: 12.5px; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 15px;
+    margin: 14px 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; cursor: pointer; flex: 0 0 15px; }
+  .legal-reminder {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: var(--muted);
+    user-select: text;
+    margin: 0;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav>
+        <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./checkout-guard.html">Checkout Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./map-guard.html">MAP Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>Past Light Commerce Engineering · Shopify Native WCAG 2.1 AA &amp; AI Shopping Catalog</div>
+    <div class="kicker" data-zh>Past Light 电商工程整改线 · 北美 Shopify 无障碍原生代码整改＋AI 购物目录清洗</div>
+
+    <h1 data-en>Fix Shopify accessibility in native Liquid code — and make your product catalog legible to ChatGPT Shopping.</h1>
+    <h1 data-zh>直接动刀 Shopify 原生 Liquid 代码根治无障碍缺陷，同步清洗 AI 购物商品结构化目录。</h1>
+
+    <p class="lead" data-en>Nearly half of 2026 North American web accessibility lawsuits target Shopify storefronts, and roughly 25% of sued sites already had a third-party overlay widget installed. Real engineering fixes semantic DOM, keyboard focus traps, and ARIA bindings directly in Liquid — while cleaning Product/Offer JSON-LD so AI shopping engines index your catalog accurately.</p>
+    <p class="lead" data-zh>2026 年北美网站无障碍诉讼近半指向 Shopify 独立站，且约 25% 被告早已安装第三方无障碍浮层插件却依然吃官司——表面浮层无法修复底层 DOM 语义与键盘焦点陷阱。我们直接改原生 Liquid 主题代码，并同步清洗 ChatGPT 购物所需的商品结构化目录与 Schema 标记。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#free-diagnostic" data-en>Request Free 1-Page Public Storefront Diagnostic →</a>
+      <a class="btn-primary" href="#free-diagnostic" data-zh>免费申请 1 页公开前台工程诊断报告（24h）→</a>
+      <a class="btn-secondary" href="#pricing" data-en>View Audit &amp; Remediation Pricing</a>
+      <a class="btn-secondary" href="#pricing" data-zh>查看透明整改报价（美元 / 人民币）</a>
+    </div>
+
+    <div class="boundary-band">
+      <div class="boundary-label" data-en>Scope &amp; Compliance Boundary Notice</div>
+      <div class="boundary-label" data-zh>合规与工程边界声明</div>
+      <strong data-en>Engineering audit &amp; WCAG 2.1 AA native code remediation only — not legal advice and does not guarantee lawsuit immunity.</strong>
+      <strong data-zh>纯工程检测与原生代码整改，非律所法律意见，不构成免诉承诺。</strong>
+      <p data-en>Past Light is a software engineering team, not a law firm. We inspect authorized public storefronts, identify verifiable WCAG 2.1 AA code barriers and structured-data gaps, and patch native Shopify Liquid/CSS/JS templates cleanly with zero third-party overlay lock-in.</p>
+      <p data-zh>Past Light 仅提供软件工程层面的合规自查与代码级整改，不提供法律代理、律所意见或诉讼免责担保；所有操作均基于店铺所有者或合法授权方主动提交的公开前台与指定主题副本。</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <strong data-en>Zero Overlay Widgets</strong><span data-en>Direct native Shopify Liquid patches</span>
+        <strong data-zh>拒绝第三方浮层插件</strong><span data-zh>直接改写原生 Liquid 主题代码</span>
+      </div>
+      <div class="fact">
+        <strong data-en>WCAG 2.1 AA Focus</strong><span data-en>Keyboard, ARIA, cart drawer, contrast</span>
+        <strong data-zh>WCAG 2.1 AA 核心项</strong><span data-zh>键盘焦点、ARIA、加购抽屉与对比度</span>
+      </div>
+      <div class="fact">
+        <strong data-en>AI Shopping Catalog</strong><span data-en>ChatGPT Shopping JSON-LD &amp; GTIN hygiene</span>
+        <strong data-zh>AI 购物目录清洗</strong><span data-zh>修复 Product Schema、GTIN 与变体字段</span>
+      </div>
+      <div class="fact">
+        <strong data-en>24h Free 1-Page Hook</strong><span data-en>Real findings before you spend $1</span>
+        <strong data-zh>24 小时免费 1 页诊断</strong><span data-zh>先看店铺真实病灶再决定整改</span>
+      </div>
+    </div>
+
+    <section class="sheet" id="engineering-scope">
+      <div class="sheet-head">
+        <h2 data-en>Two Storefront Engineering Tracks, Solved in One Theme Pass</h2>
+        <h2 data-zh>一次主题代码通改，同步解决「无障碍隐患」与「AI 购物检索失明」</h2>
+        <span class="meta" data-en>Authorized staging theme branch · Diff-verified PR · Zero monthly widget tax</span>
+        <span class="meta" data-zh>副本主题分支改动 · 逐行差异可查 · 彻底告别按月交浮层插件税</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="tracks">
+        <div class="track">
+          <h3 data-en>Track A · Native Shopify Liquid WCAG 2.1 AA Remediation</h3>
+          <h3 data-zh>轨道 A · Shopify 原生 Liquid 无障碍代码整改</h3>
+          <p data-en>Automated accessibility scanners and plaintiff checklists hit real rendered DOM on home, collection, PDP, and slide-out cart drawers — not overlay facades.</p>
+          <p data-zh>真实自动化筛查与原告取证直击首页、类目页、商品详情页与侧滑购物车抽屉的真实 DOM 结构，绝非浮层按钮能遮掩。</p>
+          <ul data-en>
+            <li>Keyboard-only navigation &amp; Escape/Tab focus trapping in cart drawers, mega-menus, and popups</li>
+            <li>Semantic headings, landmarks, skip-to-content links, and accessible form/variant labels</li>
+            <li>Interactive icon buttons, swatch aria-labels, live cart status announcements, and alt-text rules</li>
+            <li>Verified WCAG 2.1 AA color contrast tokens in theme CSS without breaking brand aesthetics</li>
+          </ul>
+          <ul data-zh>
+            <li>修复侧滑购物车、弹窗与顶部下拉菜单的纯键盘 Tab/Esc 焦点死锁与失焦问题</li>
+            <li>补齐语义化标题层级、跳过导航链接、变体选择器与表单报错的 ARIA 绑定</li>
+            <li>修正无文本图标按钮、色块切换提示、动态库存/加购播报与商品主图替代文本逻辑</li>
+            <li>在不破坏品牌视觉前提下校准主题色板文字与按钮对比度至 WCAG 2.1 AA 基准</li>
+          </ul>
+        </div>
+        <div class="track">
+          <h3 data-en>Track B · ChatGPT Shopping &amp; AI Agent Catalog Cleanup</h3>
+          <h3 data-zh>轨道 B · ChatGPT 购物与 AI 导购商品目录清洗</h3>
+          <p data-en>Broken or conflicting theme + app JSON-LD silently drops your products out of ChatGPT Shopping and AI product comparison citations.</p>
+          <p data-zh>多款插件重复注入冲突 JSON-LD、缺失 GTIN/SKU 或变体价格错位，会让您的商品在 ChatGPT 购物与 AI 导购检索中隐身。</p>
+          <ul data-en>
+            <li>Consolidate fragmented/duplicate <code>Product</code> &amp; <code>Offer</code> JSON-LD blocks into one clean graph</li>
+            <li>Populate exact <code>sku</code>, <code>gtin</code>/<code>mpn</code>, variant pricing, stock availability, shipping, and return policy fields</li>
+            <li>Normalize specs, dimensions, materials, and comparison attributes into machine-readable metafields</li>
+            <li>Verify clean crawlability for shopping bots and feed parity against Merchant Center / Shopify catalog</li>
+          </ul>
+          <ul data-zh>
+            <li>合并清理主题与第三方应用冲突生成的重复 <code>Product</code> 与 <code>Offer</code> JSON-LD 结构块</li>
+            <li>补全变体级 <code>sku</code>、<code>gtin</code>/条码、实时售价、库存状态、运费与退货政策结构化字段</li>
+            <li>将散落在图片与长文案里的尺码、材质、参数清洗为可被 AI 精准提取的结构化元字段</li>
+            <li>核验商品页对主流购物爬虫与 AI 导购抓取的字段一致性，消除价格与库存漂移</li>
+          </ul>
+        </div>
+      </div>
+<pre data-en>DIAGNOSTIC_EXCERPT [authorized public check · shopify-dawn-custom]
+  overlay_detected  : YES (third-party widget script active — 19 underlying DOM WCAG 2.1 AA defects remain)
+  critical_a11y     : [1] Cart drawer traps keyboard focus with no Esc handler (snippets/cart-drawer.liquid:48)
+                      [2] 6 swatch &lt;div&gt; controls lack role="radio" / aria-label (snippets/product-variant-picker.liquid:92)
+                      [3] Primary CTA contrast 3.1:1 (&lt; 4.5:1 AA threshold)
+  ai_catalog_schema : FAIL — 2 conflicting Product JSON-LD blocks; missing gtin13, priceValidUntil, hasMerchantReturnPolicy
+  remediation_plan  : Native Liquid PR on duplicate theme + unified JSON-LD snippet · zero ongoing widget fee</pre>
+<pre data-zh>公开前台工程诊断摘要 [授权检测样例 · shopify-custom-theme]
+  浮层插件检测   : 已安装第三方无障碍浮层（但底层 DOM 仍残留 19 项 WCAG 2.1 AA 真实缺陷）
+  高危无障碍项   : [1] 侧滑购物车抽屉缺少 Esc 关闭与键盘焦点回退（snippets/cart-drawer.liquid:48）
+                   [2] 6 个颜色规格 div 缺少按钮语义与 aria-label（snippets/product-variant-picker.liquid:92）
+                   [3] 主加购按钮文字对比度仅 3.1:1（低于 4.5:1 标准）
+  AI 购物目录    : 异常 — 存在 2 份冲突的 Product JSON-LD；缺失 gtin13、变体库存状态与退换货政策字段
+  建议整改路径   : 副本主题原生 Liquid 代码提交 PR + 统一商品结构化模板 · 无需续费第三方浮层插件</pre>
+    </section>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>Transparent Engineering Pricing (USD)</h2>
+        <h2 data-zh>透明工程整改报价（北美独立站 / 出海 DTC · 人民币）</h2>
+        <span class="meta" data-en>Start with a free 1-page diagnostic · Fixed project scope · Zero recurring overlay fees</span>
+        <span class="meta" data-zh>先免费拿 1 页诊断报告 · 一口价代码包干 · 告别按月交浮层插件费</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="pricing-grid" data-en>
+        <div class="plan">
+          <div>
+            <div class="plan-name">Public Front-End Hook</div>
+            <div class="plan-price">$0<span> · 24h delivery</span></div>
+            <ul>
+              <li>Free 1-page public storefront diagnostic PDF</li>
+              <li>Top WCAG 2.1 AA DOM &amp; keyboard blockers found</li>
+              <li>Overlay gap check (if a widget is already installed)</li>
+              <li>ChatGPT Shopping Product JSON-LD health snapshot</li>
+              <li>Zero code access needed · authorized URL only</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="free-1page-diagnostic">Request Free 1-Page Report →</button>
+        </div>
+        <div class="plan">
+          <div>
+            <div class="plan-name">Deep Engineering Audit</div>
+            <div class="plan-price">$349<span> · one-time</span></div>
+            <ul>
+              <li>Full-site WCAG 2.1 AA template-by-template audit</li>
+              <li>Home, Collection, PDP, Search &amp; Cart Drawer coverage</li>
+              <li>Full AI shopping catalog &amp; Schema.org gap matrix</li>
+              <li>Prioritized developer fix checklist with exact selectors</li>
+              <li>100% credited if you upgrade to remediation within 14d</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="full-site-audit">Select Deep Audit ($349) →</button>
+        </div>
+        <div class="plan featured">
+          <div>
+            <div class="plan-name">Native Code Remediation · Most Chosen</div>
+            <div class="plan-price">$1,500–$3,500<span> · fixed scope</span></div>
+            <ul>
+              <li>Direct native Shopify Liquid, CSS &amp; JS remediation</li>
+              <li>Clean staging theme branch with before/after diff log</li>
+              <li>Unified Product/Offer JSON-LD &amp; catalog metafield cleanup</li>
+              <li>Screen-reader + keyboard + contrast verification pass</li>
+              <li>Engineering remediation only (not legal advice)</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="native-liquid-remediation">Select Remediation ($1,500–$3,500) →</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" data-zh>
+        <div class="plan">
+          <div>
+            <div class="plan-name">公开前台诊断引流版</div>
+            <div class="plan-price">¥0<span> · 24 小时交付</span></div>
+            <ul>
+              <li>免费 1 页公开前台工程诊断报告（PDF）</li>
+              <li>点出首页/详情页/购物车高危无障碍 DOM 病灶</li>
+              <li>核查已装无障碍浮层插件背后的真实漏洞</li>
+              <li>附带 ChatGPT 购物商品 JSON-LD 健康度快照</li>
+              <li>无需交出后台权限 · 仅查授权公开前台</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="free-1page-diagnostic">免费申请 1 页诊断报告 →</button>
+        </div>
+        <div class="plan">
+          <div>
+            <div class="plan-name">全站无障碍＋AI 目录深度审计</div>
+            <div class="plan-price">¥1,999<span> · 一次性</span></div>
+            <ul>
+              <li>全站模板级 WCAG 2.1 AA 逐项工程排查</li>
+              <li>覆盖首页、集合页、商品页、搜索与加购抽屉</li>
+              <li>完整输出 AI 购物目录与 Schema.org 缺失矩阵</li>
+              <li>交付精确到选择器与模板文件的修复清单</li>
+              <li>14 天内升级原生代码包干可全额抵扣</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="full-site-audit">选择深度审计（¥1,999）→</button>
+        </div>
+        <div class="plan featured">
+          <div>
+            <div class="plan-name">原生代码整改＋目录清洗包干 · 主力推荐</div>
+            <div class="plan-price">¥10,800<span> 起 · 按主题包干</span></div>
+            <ul>
+              <li>直接改写 Shopify 原生 Liquid / CSS / JS 代码</li>
+              <li>在副本主题安全实施并附完整前后代码差异记录</li>
+              <li>同步统一商品 JSON-LD 与 AI 购物结构化目录清洗</li>
+              <li>交付键盘走焦、读屏语义与对比度复测报告</li>
+              <li>纯工程代码整改（非律所意见，不构成免诉承诺）</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="native-liquid-remediation">选择原生整改包干（¥10,800 起）→</button>
+        </div>
+      </div>
+
+      <div class="cross-note" data-en>Cross-border China DTC teams operating North American Shopify stores: RMB billing (¥1,999 audit / ¥10,800+ remediation) available — switch to 中文 above.</div>
+      <div class="cross-note" data-zh>北美本土或海外主体独立站支持美元结算（$349 深度审计 / $1,500–$3,500 原生代码整改包干，提供正规商业发票），点击顶部 EN 查看英文美元报价。</div>
+    </section>
+
+    <section class="sheet" id="free-diagnostic">
+      <div class="sheet-head">
+        <h2 data-en>Request an Authorized Storefront Diagnostic or Remediation Quote</h2>
+        <h2 data-zh>提交店铺授权信息，领取免费 1 页工程诊断或整改方案</h2>
+        <span class="meta" data-en>24h delivery · Owner / authorized operator only · Read-only public check</span>
+        <span class="meta" data-zh>24 小时交付 · 仅限店铺所有者或合法授权方 · 公开前台只读检测</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>We inspect only authorized public storefront URLs submitted by the merchant or their authorized agency/operator. Start with the free 1-page diagnostic to verify real DOM accessibility barriers and AI shopping schema issues before committing any engineering budget.</p>
+      <p data-zh>我们严格只受理店铺所有者或合法授权方主动提交的公开前台检测申请。建议先免费申请 1 页公开诊断报告，亲眼核实主题底层无障碍问题与 AI 商品目录缺口后再决定是否启动代码整改。</p>
+
+      <form id="adaForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="targetUrl"><span data-en>Shopify Storefront URL *</span><span data-zh>Shopify 店铺网址 *</span></label>
+            <input type="text" id="targetUrl" required placeholder="https://yourstore.com" />
+          </div>
+          <div class="field">
+            <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>联系邮箱或微信号 *</span></label>
+            <input type="text" id="contactEmail" required placeholder="ops@yourstore.com / WeChat ID" />
+          </div>
+          <div class="field full">
+            <label for="tierSelect"><span data-en>Selected Service Tier</span><span data-zh>意向服务档位</span></label>
+            <select id="tierSelect">
+              <option value="free-1page-diagnostic" selected>Free 1-Page Public Storefront Diagnostic ($0 · 24h delivery)</option>
+              <option value="full-site-audit">Full-Site ADA + AI Shopping Catalog Deep Audit ($349)</option>
+              <option value="native-liquid-remediation">Native Liquid Code Remediation + Schema Cleanup ($1,500–$3,500)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notesField"><span data-en>Storefront Notes (theme name, approximate SKU count, current overlay widget if any)</span><span data-zh>店铺补充信息（所用主题名、大致商品数、目前是否装有第三方无障碍浮层插件）</span></label>
+            <textarea id="notesField" placeholder="e.g. Shopify Plus on customized Dawn theme, ~180 SKUs, currently running an overlay widget we want to replace with clean Liquid fixes + fix ChatGPT Shopping schema."></textarea>
+          </div>
+        </div>
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="authConfirm" required />
+            <span data-en>I confirm I am the store owner or legally authorized representative for the storefront URL above, and authorize Past Light to run a read-only public engineering inspection.</span>
+            <span data-zh>我确认我是该店铺所有者或合法授权方，授权 Past Light 对上述公开店铺前台执行只读无障碍与商品目录工程检测。</span>
+          </label>
+          <div class="legal-reminder" data-en>Disclaimer: Engineering audit &amp; WCAG 2.1 AA native code remediation only — not legal advice and does not guarantee lawsuit immunity.</div>
+          <div class="legal-reminder" data-zh>免责声明：纯工程检测与原生代码整改，非律所法律意见，不构成免诉承诺。</div>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <span data-en>Submit Authorized Diagnostic Request</span>
+            <span data-zh>提交授权诊断 / 整改申请</span>
+          </button>
+          <button type="button" class="btn-secondary" id="copyRequestBtn">
+            <span data-en>Copy Structured Request</span>
+            <span data-zh>一键复制申请单（可直接发微信/邮箱）</span>
+          </button>
+        </div>
+      </form>
+      <div class="preview-label">
+        <span data-en>Live Structured Authorized Request (routed to Past Light Edge with automatic email fallback):</span>
+        <span data-zh>实时生成的授权申请单（直连边缘节点，网络异常自动降级邮件通道）：</span>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · Shopify Native WCAG 2.1 AA &amp; AI Catalog Engineering</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./eula.html">EULA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var form = document.getElementById("adaForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var preview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+
+  var TIER_LABELS = {
+    "free-1page-diagnostic": {
+      en: "Free 1-Page Public Storefront Diagnostic ($0 · 24h delivery)",
+      zh: "免费 1 页公开前台诊断报告（¥0 · 24 小时交付）"
+    },
+    "full-site-audit": {
+      en: "Full-Site ADA + AI Shopping Catalog Deep Audit ($349)",
+      zh: "全站无障碍＋AI 购物目录深度审计（¥1,999）"
+    },
+    "native-liquid-remediation": {
+      en: "Native Liquid Code Remediation + Schema Cleanup ($1,500–$3,500)",
+      zh: "原生 Liquid 主题代码整改＋商品 Schema/目录清洗包干（¥10,800 起）"
+    }
+  };
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncTierOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://yourstore.com（Shopify 独立站网址）" : "https://yourstore.com";
+    contactEmail.placeholder = zh ? "邮箱或微信号（例如 ops@yourstore.com / wxid）" : "ops@yourstore.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "例如：Shopify 定制主题，约 180 款商品，目前装了第三方无障碍浮层想换成原生 Liquid 整改并清洗 AI 商品目录。"
+      : "e.g. Shopify Plus on customized Dawn theme, ~180 SKUs, currently running an overlay widget we want to replace with clean Liquid fixes + fix ChatGPT Shopping schema.";
+    document.title = zh
+      ? "Past Light Shopify 无障碍原生代码整改与 AI 购物目录清洗"
+      : "Past Light Shopify ADA & AI Catalog — Native Liquid WCAG 2.1 AA Remediation & Product Schema Cleanup";
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncTierOptions();
+    syncPlaceholders();
+    renderPreview();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  function currentTierLabel() {
+    var cfg = TIER_LABELS[tierSelect.value];
+    return cfg ? cfg[getLang()] : tierSelect.value;
+  }
+
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim() || (zh ? "<Shopify店铺网址>" : "<shopify-storefront-url>");
+    var cVal = contactEmail.value.trim() || (zh ? "<邮箱或微信号>" : "<email-or-wechat>");
+    var nVal = notesField.value.trim() || (zh ? "未填写" : "None provided");
+    if (zh) {
+      return [
+        "Past Light Shopify 无障碍原生代码整改＋AI 购物目录清洗 — 授权申请",
+        "================================================================",
+        "店铺网址 : " + uVal,
+        "联系方式 : " + cVal,
+        "意向档位 : " + currentTierLabel(),
+        "授权确认 : " + (authConfirm.checked ? "已确认（店铺所有者或合法授权方）" : "待勾选确认"),
+        "边界声明 : 纯工程检测与原生代码整改，非律所法律意见，不构成免诉承诺。",
+        "补充说明 : " + nVal
+      ].join("\n");
+    }
+    return [
+      "Past Light — Authorized Shopify ADA & AI Shopping Catalog Request",
+      "=================================================================",
+      "Storefront URL : " + uVal,
+      "Contact        : " + cVal,
+      "Tier           : " + currentTierLabel(),
+      "Authorization  : " + (authConfirm.checked ? "CONFIRMED (Store Owner / Legally Authorized Representative)" : "PENDING CONFIRMATION"),
+      "Boundary       : Engineering audit & WCAG 2.1 AA native code remediation only — not legal advice and does not guarantee lawsuit immunity.",
+      "Notes          : " + nVal
+    ].join("\n");
+  }
+
+  function renderPreview() {
+    preview.textContent = buildPayload();
+  }
+
+  function validate() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim();
+    var cVal = contactEmail.value.trim();
+    if (!uVal || uVal.length < 4) {
+      statusMsg.textContent = zh ? "请填写有效的 Shopify 店铺网址。" : "Please enter your Shopify storefront URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (!cVal || cVal.length < 3) {
+      statusMsg.textContent = zh ? "请填写接收诊断报告的邮箱或微信号。" : "Please enter a work email or WeChat ID for delivery.";
+      contactEmail.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认您是该店铺所有者或合法授权方，我们仅受理主动授权检测。" : "Please confirm you are the store owner or legally authorized representative before submitting.";
+      authConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  var pickBtns = document.querySelectorAll("[data-pick-tier]");
+  pickBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var formSection = document.getElementById("free-diagnostic");
+      if (formSection && formSection.scrollIntoView) formSection.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[Shopify无障碍与AI目录] 授权申请 — " : "[Shopify ADA & AI Catalog] Authorized Request — ") + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交授权申请到 Past Light 边缘节点..." : "Submitting authorized request to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "ada-catalog",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: notesField.value.trim()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将公开前台诊断报告发至 " + contactEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Your diagnostic report will be delivered within 24 hours to " + contactEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh
+            ? "在线接口暂忙，正在自动切换邮件通道（或点击右侧一键复制发送）。"
+            : "Direct intake busy — opening email fallback (or click Copy Structured Request).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh
+          ? "网络波动，正在唤起邮件客户端；若未弹出请点右侧“一键复制申请单”发往 he2619522@gmail.com。"
+          : "Network fallback — opening your email client. If no mail app opens, click Copy Structured Request and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[Shopify无障碍与AI目录] 授权申请 — " : "[Shopify ADA & AI Catalog] Authorized Request — ") + targetUrl.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh
+        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。"
+        : "Authorized request copied to clipboard — send to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
