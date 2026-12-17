@@ -938,10 +938,46 @@
     var zh = getLang() === "zh";
     var subject = (zh ? "[控价取证样品] 授权 5 款核验 — " : "[MAP Guard] Authorized 5-SKU Sample — ") + brandName.value.trim();
     var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
-    statusMsg.textContent = zh
-      ? "正在唤起邮件客户端；若未弹出，请点右侧“一键复制申请内容”直接发往 he2619522@gmail.com。"
-      : "Opening your email client. If no mail client opens, click Copy Structured Request and send to he2619522@gmail.com.";
-    window.location.href = href;
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交授权核验申请到 Past Light 边缘节点..." : "Submitting authorized 5-SKU sample request to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "map-guard",
+        contact_email: contactInfo.value.trim(),
+        target_url: brandName.value.trim(),
+        lang: zh ? "zh" : "en",
+        authorized: true,
+        billing_pref: billingPref.value,
+        channels: selectedChannels(),
+        whitelist: whitelist.value.trim(),
+        skus: skuList.value.trim()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将双语 PDF 取证样卷发至 " + contactInfo.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Bilingual PDF evidence dossier will be delivered within 24 hours to " + contactInfo.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh
+            ? "边缘接口繁忙，正在唤起邮件备用通道（或点右侧一键复制发送）。"
+            : "Direct intake busy — opening email fallback (or click Copy Structured Request).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh
+          ? "正在唤起邮件客户端；若未弹出，请点右侧“一键复制申请内容”直接发往 he2619522@gmail.com。"
+          : "Opening your email client. If no mail client opens, click Copy Structured Request and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
   });
 
   copyBtn.addEventListener("click", function () {

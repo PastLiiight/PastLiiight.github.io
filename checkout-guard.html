@@ -764,11 +764,42 @@
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (!validate()) return;
-    var body = buildPayload();
+    var bodyText = buildPayload();
     var subject = "[Checkout Guard] Authorized Free Diagnostic — " + storeUrl.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    statusMsg.textContent = "Opening your email client. If no mail client opens, click Copy Structured Request and email he2619522@gmail.com.";
-    window.location.href = href;
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = "Submitting authorized diagnostic request to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "checkout-guard",
+        contact_email: workEmail.value.trim(),
+        target_url: storeUrl.value.trim(),
+        lang: "en",
+        authorized: true,
+        plan_interest: planInterest.value,
+        focus: selectedFocus(),
+        notes: notes.value.trim()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = "Queued (#" + res.d.id.slice(0, 8) + "). Authorized diagnostic received — report delivered within 24 hours to " + workEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = "Direct intake busy — opening email fallback (or click Copy Structured Request).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = "Opening your email client. If no mail client opens, click Copy Structured Request and email he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
   });
 
   copyBtn.addEventListener("click", function () {
