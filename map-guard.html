@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light MAP Guard — Brand Minimum Advertised Price &amp; Unauthorized Seller Evidence Dossiers</title>
+<meta name="description" content="Catch unauthorized resellers and hidden below-MAP dumping across Amazon, Walmart, and Google Shopping with timestamped bilingual EN/中文 PDF evidence dossiers. 48-hour Wiser CSV migration." />
+<link rel="canonical" href="https://pastlight.dev/map-guard.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light MAP Guard — Brand MAP &amp; Unauthorized Seller Evidence Guard" />
+<meta property="og:description" content="Real-browser in-cart price capture and legal-ready bilingual PDF evidence dossiers. $199–$599/mo USD or ¥12,000–¥30,000/yr RMB. Seamless 48h migration from Wiser." />
+<meta property="og:url" content="https://pastlight.dev/map-guard.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Past Light MAP Guard — Brand MAP &amp; Seller Evidence Guard" />
+<meta name="twitter:description" content="Timestamped bilingual PDF evidence dossiers for unauthorized below-MAP sellers across Amazon, Walmart, and Google Shopping." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 42px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 12px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 29px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 850px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 760px; margin-bottom: 22px; }
+  .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .migration-band {
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .migration-band strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+  .migration-band p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .fact {
+    padding: 13px 15px 14px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .fact::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 28px 28px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .pillar {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .pillar::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 10px;
+  }
+  .pillar p { font-size: 13.5px; margin-bottom: 0; }
+  pre {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 12px 0 4px;
+    color: var(--ink);
+    user-select: text;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .plan.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .plan-name { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .plan-price span { font-size: 12.5px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .cross-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 92px; font-family: var(--mono); font-size: 12.5px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 2px; }
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    margin: 14px 0 16px;
+  }
+  .auth-box .check-item { color: var(--ink); font-size: 13px; align-items: flex-start; }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: var(--muted);
+    user-select: text;
+    margin: 0;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav>
+        <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./checkout-guard.html">Checkout Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./map-guard.html">MAP Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://www.youtube.com/@PastLiiight">YouTube</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>Past Light Brand MAP &amp; Unauthorized Seller Evidence Guard</div>
+    <div class="kicker" data-zh>Past Light 品牌全网控价与未授权跟卖取证卷宗系统</div>
+
+    <h1 data-en>Catch unauthorized resellers and below-MAP price dumping with timestamped, enforcement-ready evidence dossiers.</h1>
+    <h1 data-zh>全网抓捕未授权低价跟卖，自动输出带时间戳与实付价铁证的双语取证卷宗。</h1>
+
+    <p class="lead" data-en>One grey-market hijacker undercutting your MAP breaks Buy Box margins and triggers authorized dealer backlash. Past Light monitors public listings across Amazon, Walmart, and Google Shopping — capturing real-browser rendered prices and printable EN/中文 PDF evidence packs ready for compliance notices.</p>
+    <p class="lead" data-zh>一个未授权低价跟卖就能抢走亚马逊黄金购物车、击穿正规经销价盘。我们持续巡检亚马逊、沃尔玛与 Google 购物公开在售页，触发违约时自动用真实浏览器抓含运费实付价并生成中英双语可打印 PDF 取证卷宗，直接用于发函警示与品牌投诉。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#free-sample" data-en>Request Free 5-SKU Evidence Sample →</a>
+      <a class="btn-primary" href="#free-sample" data-zh>免费申请 5 款商品控价取证样品 →</a>
+      <a class="btn-secondary" href="#pricing" data-en>View Transparent Pricing</a>
+      <a class="btn-secondary" href="#pricing" data-zh>查看透明报价（美元 / 人民币）</a>
+    </div>
+
+    <div class="migration-band">
+      <strong data-en>2026 Continuity Note · Fast Migration After the Wiser Chapter 11 Restructuring</strong>
+      <strong data-zh>2026 平稳迁移通道 · 承接 Wiser 破产重整及老牌控价系统替换</strong>
+      <p data-en>If your brand is transitioning off Wiser Solutions or another restructured legacy MAP vendor, send your existing SKU/MAP CSV or Shopify catalog export. We map your authorized dealer whitelist and go live within 48 hours with transparent self-serve pricing and zero annual lock-in.</p>
+      <p data-zh>老牌控价厂商 Wiser 已于 2026 年经历破产重整与资产交割，若您的品牌正在寻找稳定替代或摆脱动辄数万美元的企业年框，直接导出原有 SKU 与最低限价 CSV 或 Shopify 商品目录，48 小时无缝续跑监控，无隐藏报价墙。</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <strong data-en>In-Cart Price Capture</strong><span data-en>Catches hidden below-MAP dumping</span>
+        <strong data-zh>模拟加购抓隐藏低价</strong><span data-zh>识别“加购可见价”暗中砸盘</span>
+      </div>
+      <div class="fact">
+        <strong data-en>Bilingual PDF Dossiers</strong><span data-en>UTC timestamp + SHA-256 seal</span>
+        <strong data-zh>中英双语 PDF 证据卷宗</strong><span data-zh>精确时间戳 + 整页防篡改校验</span>
+      </div>
+      <div class="fact">
+        <strong data-en>Whitelist Separation</strong><span data-en>Flags rogue sellers vs dealers</span>
+        <strong data-zh>白名单自动分流</strong><span data-zh>精准剥离授权店与灰产跟卖</span>
+      </div>
+      <div class="fact">
+        <strong data-en>48h Wiser CSV Import</strong><span data-en>Public listings · authorized only</span>
+        <strong data-zh>48 小时表格导入上线</strong><span data-zh>仅查公开页面 · 严守合规底线</span>
+      </div>
+    </div>
+
+    <section class="sheet">
+      <div class="sheet-head">
+        <h2 data-en>Evidence Built for Brand Enforcement — Not Noisy Price Spreadsheets</h2>
+        <h2 data-zh>直接能发函与投诉的铁证卷宗，而不只是冷冰冰的价格表</h2>
+        <span class="meta" data-en>Public storefront monitoring only · Zero grey-hat disruption</span>
+        <span class="meta" data-zh>仅抓公开零售前台 · 绝不碰灰色干扰手段</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3 data-en>1. Real-Browser Rendered &amp; In-Cart Verification</h3>
+          <h3 data-zh>1. 真实浏览器模拟加购与含运费核价</h3>
+          <p data-en>Lightweight public offer checks watch your catalog continuously; whenever a price drops below MAP, real headless Chrome captures the rendered offer, shipping total, Buy Box owner, and cart-revealed discount that plain API scrapers miss.</p>
+          <p data-zh>日常采用轻量巡查盯紧目录波动，一旦触发低于最低限价，立即拉起真实无头浏览器按目标邮编渲染页面、执行加购核对真实含运费实付价与黄金购物车归属，戳穿普通爬虫抓不到的隐藏低价。</p>
+        </div>
+        <div class="pillar">
+          <h3 data-en>2. Printable Legal-Grade PDF Evidence Packs</h3>
+          <h3 data-zh>2. 可打印的中英双语合规取证卷宗</h3>
+          <p data-en>Every confirmed violation compiles a clean single-file PDF dossier: full-page timestamped screenshot, source URL, SKU &amp; MAP policy threshold, violation gap ($ and %), seller storefront identifier, and SHA-256 evidence digest.</p>
+          <p data-zh>每次确认违约自动汇总为单份 PDF 卷宗：包含整页高清带时间戳截图、原始在售链接、官方限价、违约差价与降幅百分比、违规店铺标识及文件哈希指纹，直接交付法务发警示函或提交平台品牌保护。</p>
+        </div>
+        <div class="pillar">
+          <h3 data-en>3. Authorized Dealer vs. Rogue Hijacker Ledger</h3>
+          <h3 data-zh>3. 授权经销商与未授权惯犯分级台账</h3>
+          <p data-en>Maintain your approved reseller whitelist so internal promotions never create false alarms, while repeat unauthorized violators are tracked across days to support tiered C&amp;D escalation and channel cleanup.</p>
+          <p data-zh>一键导入正规授权店铺白名单避免误报；对反复砸价的未授权跟卖店铺自动累计违约频次与持续天数，协助品牌方精准清理窜货源头与升级阶梯维权。</p>
+        </div>
+      </div>
+<pre data-en>MAP_DOSSIER [2026-12-17T08:45:11Z] brand=AeroBrew SKU=AB-GRIND-PRO-02
+  channel           : Amazon US · Buy Box LOST
+  official_map      : $189.00  |  observed_delivered : $149.90 (in-cart revealed)
+  violation_delta   : -$39.10 (-20.69% below MAP)
+  seller_status     : UNAUTHORIZED (OutletDealsDirect · storefront_id=A3X9...Q2)
+  evidence_artifact : AB-GRIND-PRO-02_20261217T0845Z.pdf · sha256=8f4c...d91a</pre>
+<pre data-zh>控价取证摘要 [2026-12-17 16:45:11 UTC+8] 品牌=AeroBrew 款号=AB-GRIND-PRO-02
+  监测渠道   : 亚马逊美国站 · 黄金购物车已被抢占
+  官方限价   : $189.00  |  实测含运到手价 : $149.90（加购后显示隐藏低价）
+  违约幅度   : 低于限价 $39.10（-20.69%）
+  卖家判定   : 未授权跟卖（OutletDealsDirect · 店铺编号 A3X9...Q2）
+  证据文件   : AB-GRIND-PRO-02_20261217T0845Z.pdf · 校验指纹 8f4c...d91a</pre>
+    </section>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>Transparent Brand Pricing (USD)</h2>
+        <h2 data-zh>透明品牌年付报价（深圳 / 杭州出海专版 · 人民币）</h2>
+        <span class="meta" data-en>No hidden enterprise calls · Annual billing includes 2 months free</span>
+        <span class="meta" data-zh>按年锁价省去汇率折腾 · 同步支持欧美美元月付</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="pricing-grid" data-en>
+        <div class="plan">
+          <div class="plan-name">Brand Core</div>
+          <div class="plan-price">$199<span> / mo</span></div>
+          <ul>
+            <li>Up to 50 SKUs monitored</li>
+            <li>Amazon, Walmart &amp; Google Shopping</li>
+            <li>2× daily checks + authorized whitelist</li>
+            <li>Timestamped PDF evidence dossiers</li>
+            <li>CSV / Shopify catalog onboarding</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <div class="plan-name">Brand Pro · Most Chosen</div>
+          <div class="plan-price">$349<span> / mo</span></div>
+          <ul>
+            <li>Up to 200 SKUs monitored</li>
+            <li>4× daily checks + Buy Box hijack alerts</li>
+            <li>Real-browser in-cart hidden price capture</li>
+            <li>Repeat-offender ledger &amp; C&amp;D templates</li>
+            <li>48h Wiser CSV migration included</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Catalog Scale</div>
+          <div class="plan-price">$599<span> / mo</span></div>
+          <ul>
+            <li>Up to 500 SKUs monitored</li>
+            <li>High-frequency checks &amp; custom retailers</li>
+            <li>Multi-region zip verification</li>
+            <li>1-year immutable PDF dossier vault</li>
+            <li>Direct Slack / webhook / email dispatch</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pricing-grid" data-zh>
+        <div class="plan">
+          <div class="plan-name">出海标准版</div>
+          <div class="plan-price">¥12,000<span> / 年</span></div>
+          <ul>
+            <li>监测 50 款主力商品链接（ASIN/URL）</li>
+            <li>覆盖亚马逊、沃尔玛与 Google 购物</li>
+            <li>每日 2 次巡查 + 授权店铺白名单分流</li>
+            <li>违约自动生成中英双语 PDF 取证卷宗</li>
+            <li>支持表格 / Shopify 目录快速导入</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <div class="plan-name">品牌控价专业版 · 主力推荐</div>
+          <div class="plan-price">¥19,800<span> / 年</span></div>
+          <ul>
+            <li>监测 200 款商品链接</li>
+            <li>每日 4 次高频巡检 + 黄金购物车被抢告警</li>
+            <li>真实浏览器模拟加购抓“隐藏低价”</li>
+            <li>惯犯店铺黑名单台账 + 警示函模板包</li>
+            <li>含 48 小时 Wiser / 旧表格迁移协助</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="plan-name">全品线旗舰版</div>
+          <div class="plan-price">¥30,000<span> / 年</span></div>
+          <ul>
+            <li>监测 500 款全品线商品</li>
+            <li>高频巡检 + 扩展独立站/多渠道零售商</li>
+            <li>多地区邮编核价 + 1 年证据档案库留存</li>
+            <li>支持邮件 / 企微 / 飞书实时推送告警</li>
+            <li>专属中英双语顾问协助接入与导出</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cross-note" data-en>Cross-border China brands (Shenzhen / Hangzhou): annual RMB billing ¥12,000–¥30,000/yr available — switch to 中文 above to view local plans.</div>
+      <div class="cross-note" data-zh>北美及海外主体品牌支持美元按月结算（$199 / $349 / $599 每月，走 Paddle / Creem 正规发票），点击顶部 EN 可查看英文美元报价。</div>
+    </section>
+
+    <section class="sheet" id="free-sample">
+      <div class="sheet-head">
+        <h2 data-en>Request a Free Authorized 5-SKU MAP Evidence Sample</h2>
+        <h2 data-zh>主动授权免费申请：5 款主力商品控价取证样品</h2>
+        <span class="meta" data-en>Delivered in 24h · Real bilingual PDF dossier + violation summary</span>
+        <span class="meta" data-zh>24 小时交付 · 真实中英双语 PDF 取证卷宗 + 跟卖汇总</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Brand owners and authorized distributors only. Submit up to 5 public product URLs or ASINs with your official MAP policy price — we run a live check and return a real sample PDF evidence dossier with zero obligation.</p>
+      <p data-zh>仅受理品牌方或官方授权总代主动提交。填入您最多 5 款主打商品的公开链接或 ASIN 与官方最低限价，我们实跑一轮巡查并免费交付真实取证 PDF 卷宗样品，先看铁证效果再决定是否包年。</p>
+
+      <form id="mapForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="brandName"><span data-en>Brand Name *</span><span data-zh>品牌名称 *</span></label>
+            <input type="text" id="brandName" required placeholder="e.g. AeroBrew / 品牌英文或中文名" />
+          </div>
+          <div class="field">
+            <label for="contactInfo"><span data-en>Work Email *</span><span data-zh>联系邮箱（或附微信号方便收报告）*</span></label>
+            <input type="text" id="contactInfo" required placeholder="brand@company.com" />
+          </div>
+          <div class="field">
+            <label for="billingPref"><span data-en>Market &amp; Plan Preference</span><span data-zh>结算币种与方案意向</span></label>
+            <select id="billingPref">
+              <option value="North America / Global USD ($199-$599/mo)">North America / Global USD ($199–$599/mo)</option>
+              <option value="China Cross-Border RMB (¥12,000-¥30,000/yr)">深圳/杭州出海品牌人民币年付 (¥12,000–¥30,000/年)</option>
+              <option value="Wiser 2026 Migration (CSV/Shopify Catalog)">Wiser 2026 迁移替换（导入旧表格/Shopify目录）</option>
+              <option value="Free 5-SKU Sample Dossier Only">Free 5-SKU Sample Only / 仅先免费测 5 款样品</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="whitelist"><span data-en>Authorized Seller Whitelist (Optional)</span><span data-zh>授权白名单店铺名（选填，防误报自家店）</span></label>
+            <input type="text" id="whitelist" placeholder="e.g. Official Brand Store, AuthorizedDealerLLC" />
+          </div>
+          <div class="field full">
+            <label><span data-en>Target Public Marketplaces</span><span data-zh>需监测的公开零售渠道</span></label>
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" name="channel" value="Amazon" checked />Amazon / 亚马逊</label>
+              <label class="check-item"><input type="checkbox" name="channel" value="Walmart" checked />Walmart / 沃尔玛</label>
+              <label class="check-item"><input type="checkbox" name="channel" value="Google Shopping / Independent Stores" checked />Google Shopping / 独立站</label>
+              <label class="check-item"><input type="checkbox" name="channel" value="Migrating from Wiser / Legacy MAP" />Wiser 迁移导入</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="skuList"><span data-en>Up to 5 Sample Product URLs / ASINs + Official MAP Price (1 per line) *</span><span data-zh>最多 5 款商品公开链接或 ASIN + 官方最低限价（每行 1 条）*</span></label>
+            <textarea id="skuList" required placeholder="https://www.amazon.com/dp/B0EXAMPLE1 | MAP $189.00&#10;https://www.walmart.com/ip/EXAMPLE2 | MAP $189.00"></textarea>
+          </div>
+        </div>
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="authConfirm" required />
+            <span data-en>I confirm I represent the brand owner or authorized distributor for the SKUs listed above and authorize Past Light to inspect their public retail listings to generate a sample MAP compliance dossier.</span>
+            <span data-zh>我确认代表上述商品的品牌方或官方授权渠道，并授权 Past Light 仅针对公开零售商品页进行控价核验与合规取证卷宗生成。</span>
+          </label>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <span data-en>Open Pre-Filled Email (he2619522@gmail.com)</span>
+            <span data-zh>一键唤起邮件发送（he2619522@gmail.com）</span>
+          </button>
+          <button type="button" class="btn-secondary" id="copyRequestBtn">
+            <span data-en>Copy Structured Request</span>
+            <span data-zh>一键复制申请内容（可直接发微信/邮箱）</span>
+          </button>
+        </div>
+      </form>
+      <div class="preview-label">
+        <span data-en>Live Structured Sample Request (sent directly to he2619522@gmail.com — zero third-party keys):</span>
+        <span data-zh>实时生成的结构化申请单（直发 he2619522@gmail.com，无第三方追踪）：</span>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · Brand MAP &amp; Seller Evidence Guard</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./eula.html">EULA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./llms.txt">llms.txt</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function syncThemeLabel() {
+    var dark = isDark();
+    if (getLang() === "zh") {
+      themeBtn.textContent = dark ? "亮色" : "暗色";
+    } else {
+      themeBtn.textContent = dark ? "Light" : "Dark";
+    }
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    renderPreview();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    if (lang === "zh" && billingPref.selectedIndex === 0) billingPref.selectedIndex = 1;
+    if (lang === "en" && billingPref.selectedIndex === 1) billingPref.selectedIndex = 0;
+    syncLangUI();
+  }
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  var form = document.getElementById("mapForm");
+  var brandName = document.getElementById("brandName");
+  var contactInfo = document.getElementById("contactInfo");
+  var billingPref = document.getElementById("billingPref");
+  var whitelist = document.getElementById("whitelist");
+  var skuList = document.getElementById("skuList");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var preview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+
+  function selectedChannels() {
+    var checked = form.querySelectorAll('input[name="channel"]:checked');
+    var list = [];
+    checked.forEach(function (el) { list.push(el.value); });
+    return list.length ? list.join(", ") : "Amazon, Walmart";
+  }
+
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var bVal = brandName.value.trim() || (zh ? "<品牌名>" : "<brand-name>");
+    var cVal = contactInfo.value.trim() || (zh ? "<邮箱或微信号>" : "<work-email>");
+    var wVal = whitelist.value.trim() || (zh ? "未填写" : "None provided");
+    var sVal = skuList.value.trim() || (zh ? "<最多5条商品链接/ASIN及官方限价>" : "<up-to-5-sku-urls-and-map-prices>");
+    if (zh) {
+      return [
+        "Past Light 品牌控价与跟卖取证 — 主动授权 5 款免费样品申请",
+        "==========================================================",
+        "品牌名称   : " + bVal,
+        "联系方式   : " + cVal,
+        "意向方案   : " + billingPref.value,
+        "监测渠道   : " + selectedChannels(),
+        "授权白名单 : " + wVal,
+        "授权确认   : " + (authConfirm.checked ? "已确认（品牌方或官方授权渠道，仅查公开零售页）" : "待勾选确认"),
+        "样品清单   :\n" + sVal
+      ].join("\n");
+    }
+    return [
+      "Past Light — Authorized 5-SKU Brand MAP Evidence Sample Request",
+      "===============================================================",
+      "Brand Name     : " + bVal,
+      "Contact        : " + cVal,
+      "Plan / Market  : " + billingPref.value,
+      "Marketplaces   : " + selectedChannels(),
+      "Dealer Whitelist: " + wVal,
+      "Authorization  : " + (authConfirm.checked ? "CONFIRMED (Brand Owner / Authorized Distributor · Public Listings Only)" : "PENDING CONFIRMATION"),
+      "Sample SKUs    :\n" + sVal
+    ].join("\n");
+  }
+
+  function renderPreview() {
+    preview.textContent = buildPayload();
+  }
+
+  function validate() {
+    var zh = getLang() === "zh";
+    if (!brandName.value.trim()) {
+      statusMsg.textContent = zh ? "请填写品牌名称。" : "Please enter your brand name.";
+      brandName.focus();
+      return false;
+    }
+    if (!contactInfo.value.trim()) {
+      statusMsg.textContent = zh ? "请填写接收报告的邮箱或微信号。" : "Please enter a work email for dossier delivery.";
+      contactInfo.focus();
+      return false;
+    }
+    if (!skuList.value.trim()) {
+      statusMsg.textContent = zh ? "请至少填入 1 条公开商品链接或 ASIN 及官方最低限价。" : "Please enter at least 1 public product URL or ASIN with your official MAP price.";
+      skuList.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选品牌方或授权渠道确认，我们仅受理主动授权核验。" : "Please confirm brand owner or authorized distributor status before requesting a sample dossier.";
+      authConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[控价取证样品] 授权 5 款核验 — " : "[MAP Guard] Authorized 5-SKU Sample — ") + brandName.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    statusMsg.textContent = zh
+      ? "正在唤起邮件客户端；若未弹出，请点右侧“一键复制申请内容”直接发往 he2619522@gmail.com。"
+      : "Opening your email client. If no mail client opens, click Copy Structured Request and send to he2619522@gmail.com.";
+    window.location.href = href;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[控价取证样品] 授权 5 款核验 — " : "[MAP Guard] Authorized 5-SKU Sample — ") + brandName.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh
+        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com。"
+        : "Structured sample request copied to clipboard — send to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light Checkout &amp; Pixel Guard — Synthetic Checkout, Attribution &amp; PCI DSS 4.0.1 Script Monitor</title>
+<meta name="description" content="Catch silent mobile checkout breaks, dropped Meta/GA4/TikTok conversion pixels, and unauthorized PCI DSS 4.0.1 payment-page script changes with real-browser forensic proof." />
+<link rel="canonical" href="https://pastlight.dev/checkout-guard.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light Checkout &amp; Pixel Guard — 24/7 Storefront Revenue &amp; Script Sentinel" />
+<meta property="og:description" content="Real-browser checkout checks, Meta/GA4/TikTok pixel payload audits, and PCI DSS 4.0.1 script SHA-256 baselines. Self-serve $99–$499/mo &amp; Agency white-label $299–$999/mo." />
+<meta property="og:url" content="https://pastlight.dev/checkout-guard.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Past Light Checkout &amp; Pixel Guard" />
+<meta name="twitter:description" content="Catch silent checkout freezes, broken ad pixels, and third-party script tampering before ad spend burns blind." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 42px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 12px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 29px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.26; margin-bottom: 12px; max-width: 840px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 760px; margin-bottom: 22px; }
+  .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease), transform 105ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .fact {
+    padding: 13px 15px 14px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .fact::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 28px 28px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .pillar {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .pillar::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 10px;
+  }
+  .pillar p { font-size: 13.5px; margin-bottom: 0; }
+  pre {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 12px 0 4px;
+    color: var(--ink);
+    user-select: text;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .plan.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .plan-name { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .plan-price span { font-size: 12.5px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .agency-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--ink);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .agency-band p { margin-bottom: 0; font-size: 13.5px; max-width: 600px; }
+  .agency-tiers { font-family: var(--mono); font-size: 12.5px; color: var(--ink); line-height: 1.7; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  input[type="url"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 76px; font-family: var(--mono); font-size: 12.5px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 2px; }
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    margin: 14px 0 16px;
+  }
+  .auth-box .check-item { color: var(--ink); font-size: 13px; align-items: flex-start; }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: var(--muted);
+    user-select: text;
+    margin: 0;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav>
+        <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./checkout-guard.html">Checkout Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./map-guard.html">MAP Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://www.youtube.com/@PastLiiight">YouTube</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./llms.txt">llms.txt</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker">Past Light Checkout &amp; Pixel Guard · Authorized Storefront Sentinel</div>
+    <h1>Catch silent checkout breaks, dropped ad pixels, and rogue payment scripts before paid traffic burns to zero.</h1>
+    <p class="lead">Standard uptime monitors say HTTP 200 OK while a silent Shopify app update freezes mobile Add-to-Cart, breaks Meta/GA4 purchase attribution, or injects an unauthorized payment script. We verify real mobile &amp; desktop buyer journeys every 15–60 minutes with full forensic proof.</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#free-audit">Request Free 1-Store Authorized Audit →</a>
+      <a class="btn-secondary" href="#pricing">View Self-Serve &amp; Agency Pricing</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><strong>Mobile + Desktop Chrome</strong>Real pre-payment journey runs</div>
+      <div class="fact"><strong>Meta · GA4 · TikTok</strong>Live conversion payload check</div>
+      <div class="fact"><strong>PCI DSS 4.0.1 Baseline</strong>SHA-256 script tamper alerts</div>
+      <div class="fact"><strong>Authorized Scope Only</strong>Non-destructive · zero lock-in</div>
+    </div>
+
+    <section class="sheet">
+      <div class="sheet-head">
+        <h2>Three Revenue Leaks Covered in One Sentinel</h2>
+        <span class="meta">Zero code snippet required for baseline audit</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>1. Synthetic Checkout Break Guard</h3>
+          <p>Automated headless Chrome visits key product URLs on mobile and desktop viewports, selects variants, adds to cart, and advances cleanly to pre-payment — halting safely before charging a card. Any JS exception, frozen button, or 4xx/5xx API error triggers instant alerts with full screenshot and DOM trace.</p>
+        </div>
+        <div class="pillar">
+          <h3>2. Conversion Pixel &amp; Attribution Guard</h3>
+          <p>Inspects actual browser network beacons during each synthetic run to verify Meta Pixel, Google Tag / GA4, and TikTok Pixel firing. Flags missing event names, dropped currency/value fields, or duplicate triggers before ad algorithms optimize blind for days.</p>
+        </div>
+        <div class="pillar">
+          <h3>3. PCI DSS 4.0.1 Script Integrity Baseline</h3>
+          <p>Inventories every third-party script executing on cart and checkout routes with deterministic SHA-256 hashes (supporting PCI DSS v4.0.1 Requirements 6.4.3 &amp; 11.6.1 review logs). Alerts immediately when a vendor silently mutates a script or injects an unapproved external domain.</p>
+        </div>
+      </div>
+<pre>AUDIT_SIGNAL [2026-12-17T09:14:22Z] store=acme-athletics.com viewport=mobile_390x844
+  checkout_step     : FAIL at add_to_cart -> TypeError: Cannot read properties of null (theme-drawer.js:412)
+  network_failures  : 1 (POST /cart/add.js -> 422 Unprocessable Entity)
+  pixel_check       : Meta InitiateCheckout [MISSING] | GA4 add_to_cart [OK] | TikTok AddToCart [OK]
+  script_baseline   : 14 verified | 1 MUTATED -> cdn.widget-vendor.example/bundle.js (sha256 drift)
+  forensic_bundle   : fullpage_mobile.png · network_errors.json · script_sha256_manifest.json</pre>
+    </section>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2>Transparent Self-Serve Pricing</h2>
+        <span class="meta">Single corporate card · Cancel anytime · Zero sales calls required</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">$99<span> / mo</span></div>
+          <ul>
+            <li>1 storefront (Desktop + Mobile)</li>
+            <li>Hourly synthetic checkout checks</li>
+            <li>Meta / GA4 / TikTok pixel verification</li>
+            <li>Third-party script SHA-256 inventory</li>
+            <li>Email &amp; Slack forensic alert cards</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <div class="plan-name">Growth · Most Chosen</div>
+          <div class="plan-price">$249<span> / mo</span></div>
+          <ul>
+            <li>Up to 3 storefronts or regional locales</li>
+            <li>Every 15-min checkout &amp; pixel checks</li>
+            <li>PCI DSS 4.0.1 script drift ledger &amp; PDF export</li>
+            <li>90-day screenshot &amp; console error archive</li>
+            <li>Priority Slack / webhook routing</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Scale</div>
+          <div class="plan-price">$499<span> / mo</span></div>
+          <ul>
+            <li>Up to 10 storefronts &amp; custom funnels</li>
+            <li>5–15 min high-frequency verification</li>
+            <li>Custom discount-code &amp; shipping-rate flows</li>
+            <li>1-year immutable forensic evidence archive</li>
+            <li>Dedicated onboarding &amp; PagerDuty escalation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="agency-band">
+        <div>
+          <h3>Agency Multi-Store White-Label Fleet</h3>
+          <p>Built for Shopify development studios and paid-media agencies managing dozens of client storefronts. Catch broken client checkouts before your client calls you — and export branded monthly health &amp; script-compliance reports.</p>
+        </div>
+        <div class="agency-tiers">
+          <div>15 client stores · <strong>$299/mo</strong></div>
+          <div>40 client stores · <strong>$599/mo</strong></div>
+          <div>100 client stores · <strong>$999/mo</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="free-audit">
+      <div class="sheet-head">
+        <h2>Request a Free Authorized Single-Store Diagnostic</h2>
+        <span class="meta">Delivered in 24h · Standalone HTML report + screenshots + SHA-256 script JSON</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p>Strictly opt-in and non-destructive: we only run public storefront browser verification on URLs explicitly submitted by the store owner or authorized agency. Never submits real payment details, never probes private backends.</p>
+      <form id="auditForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="storeUrl">Authorized Storefront or Product URL *</label>
+            <input type="url" id="storeUrl" required placeholder="https://yourstore.com/products/hero-item" />
+          </div>
+          <div class="field">
+            <label for="workEmail">Work Email (for Report Delivery) *</label>
+            <input type="email" id="workEmail" required placeholder="ops@yourbrand.com" />
+          </div>
+          <div class="field">
+            <label for="roleType">Your Role</label>
+            <select id="roleType">
+              <option value="Brand Owner / E-commerce Director">Brand Owner / E-commerce Director</option>
+              <option value="Paid Media / Performance Agency">Paid Media / Performance Agency</option>
+              <option value="Shopify / Storefront Dev Agency">Shopify / Storefront Dev Agency</option>
+              <option value="Engineering / Analytics Lead">Engineering / Analytics Lead</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="planInterest">Target Plan Interest</label>
+            <select id="planInterest">
+              <option value="Free 1-Store Diagnostic First">Free 1-Store Diagnostic First</option>
+              <option value="Starter ($99/mo)">Starter ($99/mo)</option>
+              <option value="Growth ($249/mo)">Growth ($249/mo)</option>
+              <option value="Scale ($499/mo)">Scale ($499/mo)</option>
+              <option value="Agency White-Label ($299-$999/mo)">Agency White-Label ($299–$999/mo)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Diagnostic Focus Areas</label>
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" name="focus" value="Mobile + Desktop Checkout Flow" checked />Mobile + Desktop Checkout Flow</label>
+              <label class="check-item"><input type="checkbox" name="focus" value="Meta / GA4 / TikTok Pixel Payload" checked />Meta / GA4 / TikTok Pixel Payload</label>
+              <label class="check-item"><input type="checkbox" name="focus" value="PCI DSS 4.0.1 Script SHA-256 Baseline" checked />PCI DSS 4.0.1 Script SHA-256 Baseline</label>
+              <label class="check-item"><input type="checkbox" name="focus" value="Agency Multi-Store Pilot" />Agency Multi-Store Pilot</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="notes">Optional Notes (key paid landing page, active ad channels, or storefront count)</label>
+            <textarea id="notes" placeholder="e.g. Shopify Plus store running $40k/mo Meta Ads; please inspect mobile drawer cart and checkout entry."></textarea>
+          </div>
+        </div>
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="authConfirm" required />
+            <span>I confirm I am the owner or authorized operator of the storefront URL above and explicitly authorize Past Light to execute a read-only, non-destructive public browser diagnostic (halting prior to payment submission).</span>
+          </label>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Open Pre-Filled Request Email (he2619522@gmail.com)</button>
+          <button type="button" class="btn-secondary" id="copyRequestBtn">Copy Structured Request</button>
+        </div>
+      </form>
+      <div class="preview-label">Live Structured Request Preview (sent to he2619522@gmail.com — zero third-party trackers):</div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · Checkout &amp; Pixel Guard</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./eula.html">EULA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./llms.txt">llms.txt</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeLabel() {
+    themeBtn.textContent = isDark() ? "Light" : "Dark";
+  }
+  syncThemeLabel();
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  var form = document.getElementById("auditForm");
+  var storeUrl = document.getElementById("storeUrl");
+  var workEmail = document.getElementById("workEmail");
+  var roleType = document.getElementById("roleType");
+  var planInterest = document.getElementById("planInterest");
+  var notes = document.getElementById("notes");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var preview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+
+  function selectedFocus() {
+    var checked = form.querySelectorAll('input[name="focus"]:checked');
+    var list = [];
+    checked.forEach(function (el) { list.push(el.value); });
+    return list.length ? list.join(", ") : "Standard full storefront diagnostic";
+  }
+
+  function buildPayload() {
+    var urlVal = storeUrl.value.trim() || "<storefront-url>";
+    var emailVal = workEmail.value.trim() || "<work-email>";
+    var noteVal = notes.value.trim() || "None";
+    return [
+      "Past Light — Authorized Checkout & Pixel Guard Diagnostic Request",
+      "=================================================================",
+      "Authorized URL : " + urlVal,
+      "Contact Email  : " + emailVal,
+      "Role           : " + roleType.value,
+      "Plan Interest  : " + planInterest.value,
+      "Focus Areas    : " + selectedFocus(),
+      "Authorization  : " + (authConfirm.checked ? "CONFIRMED (Owner / Authorized Operator)" : "PENDING CONFIRMATION"),
+      "Notes          : " + noteVal
+    ].join("\n");
+  }
+
+  function renderPreview() {
+    preview.textContent = buildPayload();
+  }
+
+  function validate() {
+    var urlVal = storeUrl.value.trim();
+    var emailVal = workEmail.value.trim();
+    if (!urlVal || !/^https?:\/\/.+/i.test(urlVal)) {
+      statusMsg.textContent = "Please enter a valid storefront URL starting with https:// or http://.";
+      storeUrl.focus();
+      return false;
+    }
+    if (!emailVal || emailVal.indexOf("@") < 1) {
+      statusMsg.textContent = "Please enter a valid work email for diagnostic delivery.";
+      workEmail.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = "Explicit owner/operator authorization is required before we inspect any storefront.";
+      authConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  renderPreview();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var body = buildPayload();
+    var subject = "[Checkout Guard] Authorized Free Diagnostic — " + storeUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    statusMsg.textContent = "Opening your email client. If no mail client opens, click Copy Structured Request and email he2619522@gmail.com.";
+    window.location.href = href;
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var text = "To: he2619522@gmail.com\nSubject: [Checkout Guard] Authorized Free Diagnostic — " + storeUrl.value.trim() + "\n\n" + buildPayload();
+    function done() {
+      var prev = copyBtn.textContent;
+      copyBtn.textContent = "Copied — Send to he2619522@gmail.com";
+      statusMsg.textContent = "Structured request copied to clipboard.";
+      setTimeout(function () { copyBtn.textContent = prev; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
