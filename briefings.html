@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light Monday Regulatory &amp; Funding Trigger Briefings — Direct B2B CSV Feeds ($199–$499/mo)</title>
+<meta name="description" content="Direct Monday 07:00 ET CRM-ready CSV &amp; Markdown intelligence briefings built from official US &amp; EU government filings: Issue #001 covers 35 verified US operating startups ($294.99M SEC Form D) and 206 freshly cleared FDA 510(k)/PMA medical devices (124 named contacts). $199–$499/mo via Payoneer B2B invoice with zero platform fees." />
+<link rel="canonical" href="https://pastlight.dev/briefings.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light — Weekly US/EU Regulatory &amp; Funding Trigger Briefings (Free Issue #001 CSV)" />
+<meta property="og:description" content="Issue #001 live: 35 noise-free US funded startups ($294.99M) + 206 FDA 510(k)/PMA device clearances (124 named RA contacts). Claim the free Issue #001 CSV or subscribe $199–$499/mo." />
+<meta property="og:url" content="https://pastlight.dev/briefings.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Past Light Monday Trigger Briefings — Free Issue #001 CSV" />
+<meta name="twitter:description" content="35 newly funded US operating startups ($294.99M SEC Form D) + 206 FDA 510(k)/PMA clearances delivered every Monday in clean CSV ($199–$499/mo Payoneer B2B)." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 42px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 11px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 29px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.26; margin-bottom: 14px; max-width: 840px; }
+  .lead { color: var(--muted); font-size: 15.5px; max-width: 780px; margin-bottom: 24px; }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { color: var(--surface); border-bottom-color: transparent; opacity: 0.9; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lift);
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn-secondary:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .fact {
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .fact::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .fact.focus::before { background: var(--accent); }
+  .fact strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+  .sheet {
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 28px 28px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 14.5px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .meta-tag { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 16px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--trough);
+    color: var(--ink);
+    padding: 1px 5px;
+    border-radius: 3px;
+    user-select: text;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 4px 12px 10px;
+    margin: 12px 0 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+    text-align: left;
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--subtle);
+    text-transform: uppercase;
+    padding: 10px 8px 8px;
+    border-bottom: 1px solid var(--ink-line);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: 0; }
+  td strong { color: var(--ink); }
+  .mono-cell { font-family: var(--mono); font-size: 12px; color: var(--ink); white-space: nowrap; }
+  .redacted {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--subtle);
+    background: var(--surface);
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .table-foot {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin: 16px 0 10px;
+  }
+  .tier-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .tier-card.featured {
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .tier-name { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .tier-price { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .tier-sub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  ul { list-style: none; display: grid; gap: 7px; font-size: 13px; color: var(--muted); }
+  li { padding-left: 15px; position: relative; }
+  li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--ink);
+    font-family: var(--mono);
+    user-select: none;
+  }
+  .tier-card.featured li::before { color: var(--accent); }
+  .pick-btn {
+    appearance: none;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink);
+    border-radius: 0 4px 4px 0;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+    transition: border-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .tier-card.featured .pick-btn { border-left-color: var(--accent); }
+  .pick-btn:hover { color: var(--accent); border-left-color: var(--accent); }
+  .boundary-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--blue-tick);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .boundary-band strong { color: var(--ink); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); font-weight: 600; }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 9px 11px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus, select:focus, textarea:focus { border-bottom: 2px solid var(--accent); }
+  textarea { min-height: 82px; resize: vertical; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 15px;
+    margin: 14px 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .check-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; cursor: pointer; flex: 0 0 15px; }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: var(--muted);
+    user-select: text;
+    margin: 0;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav aria-label="Primary navigation">
+        <a href="./"><span data-en>Home</span><span data-zh>首页</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./briefings.html"><span data-en>Briefings</span><span data-zh>情报周报</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-citation.html"><span data-en>AI Citation</span><span data-zh>AI 引用工程</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-rescue.html"><span data-en>AI Rescue</span><span data-zh>AI 加固</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html"><span data-en>PDF Check</span><span data-zh>免费 PDF 体检</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>Past Light Weekly Regulatory &amp; Funding Trigger Briefings · Issue #001 Live</div>
+    <div class="kicker" data-zh>Past Light 欧美监管与融资触发情报 · 每周一热线索直供周报（第 001 期已发刊）</div>
+
+    <h1 data-en>Every Monday at 07:00 ET: verified, noise-free US funding &amp; FDA clearance trigger leads — direct to your CRM.</h1>
+    <h1 data-zh>每周一早 7 点（美东）：直供去噪后的美国实体初创融资与 FDA 器械获批热线索 CSV，零平台抽成。</h1>
+
+    <p class="lead" data-en>Raw government APIs drown outbound teams in hedge funds, REITs, SPVs, and unparsed XML. We programmatically strip the noise from official SEC EDGAR Form D and openFDA CDRH feeds and deliver clean CSV + Markdown + optional Webhook feeds every Monday — billed directly via Payoneer B2B invoice (<code>$199–$499/mo</code>) with zero marketplace fees.</p>
+    <p class="lead" data-zh>直接抓官方原始库会被大量对冲基金、REITs、壳公司与杂乱 XML 淹没。我们每周从美国证监会 SEC Form D 与药监局 openFDA 官方源自动剥离噪音，输出可直接导入 CRM 的干净 CSV 与摘要周报，直走派安盈企业账单（<code>$199–$499/月</code>），免平台抽成、随时可停。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#claim-issue-001" data-en>Claim Free Issue #001 Complete CSV →</a>
+      <a class="btn-primary" href="#claim-issue-001" data-zh>免费领取第 001 期完整 CSV 样刊 →</a>
+      <a class="btn-secondary" href="#issue-001-preview" data-en>Inspect Live Issue #001 Redacted Rows</a>
+      <a class="btn-secondary" href="#issue-001-preview" data-zh>查看第 001 期真实脱敏预览行</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact focus"><strong>35 Startups · $294.99M</strong><span data-en>Issue #001 Form D (326 funds stripped)</span><span data-zh>第 001 期去噪实体初创（踢除 326 基金）</span></div>
+      <div class="fact"><strong>206 FDA Clearances</strong><span data-en>124 named 510(k) RA contacts · 90d median</span><span data-zh>含 124 位具名 510(k) 注册联系人</span></div>
+      <div class="fact"><strong>Monday 07:00 ET</strong><span data-en>CRM-ready CSV + Markdown + Webhook</span><span data-zh>干净 CSV + Markdown + 可选 Webhook</span></div>
+      <div class="fact"><strong>$199–$499/mo</strong><span data-en>Direct Payoneer B2B invoice · 0% platform cut</span><span data-zh>派安盈企业账单直付 · 零中间平台抽成</span></div>
+    </div>
+
+    <section class="sheet" id="issue-001-preview">
+      <div class="sheet-head">
+        <h2 data-en>Issue #001 Track A — Newly Funded US Operating Startups (SEC Form D)</h2>
+        <h2 data-zh>第 001 期赛道 A — 近 7 天美国实体初创融资（SEC Form D XML）</h2>
+        <span class="meta-tag">2026-12-10 → 2026-12-17 · 35 Qualified / 364 Screened</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Every hedge fund, VC/PE vehicle, REIT, SPV (<code>Section 3(c)</code>), and non-US issuer is programmatically stripped out. Below are 6 real redacted rows from Issue #001 (top states: CA 9, TX 4, NY 2, MD 2, MN 2, FL 2).</p>
+      <p data-zh>程序自动过滤全部对冲基金、风投基金、地产合伙、SPV 壳公司与非美实体（364 份原件踢除 326 份噪音，精选出 35 家真正在运营的美国初创，总融资 2.95 亿美元）。以下为第 001 期真实脱敏预览行：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th data-en>Operating Company</th>
+              <th data-zh>美国实体初创</th>
+              <th>State</th>
+              <th data-en>Capital Sold</th>
+              <th data-zh>实募资金</th>
+              <th>Sector</th>
+              <th data-en>Decision Makers &amp; Phone</th>
+              <th data-zh>具名高管与电话</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">01</td>
+              <td><strong>Forus Inc.</strong></td>
+              <td class="mono-cell">New York, NY</td>
+              <td class="mono-cell">$176.62M</td>
+              <td>Other Technology</td>
+              <td><span class="redacted">3 named officers · phone in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">02</td>
+              <td><strong>Tractian Inc.</strong></td>
+              <td class="mono-cell">Atlanta, GA</td>
+              <td class="mono-cell">$40.00M</td>
+              <td>Other Technology</td>
+              <td><span class="redacted">3 named officers · phone in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">03</td>
+              <td><strong>SYNDEVRX INC</strong></td>
+              <td class="mono-cell">Cambridge, MA</td>
+              <td class="mono-cell">$12.97M</td>
+              <td>Biotechnology</td>
+              <td><span class="redacted">3 named officers · phone in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">04</td>
+              <td><strong>Tinfoil, Inc.</strong></td>
+              <td class="mono-cell">San Francisco, CA</td>
+              <td class="mono-cell">$12.48M</td>
+              <td>Computers</td>
+              <td><span class="redacted">2 named officers · phone in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">05</td>
+              <td><strong>Acclaim Software, Inc.</strong></td>
+              <td class="mono-cell">Austin, TX</td>
+              <td class="mono-cell">$7.38M</td>
+              <td>Other Technology</td>
+              <td><span class="redacted">3 named officers · phone in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">06</td>
+              <td><strong>SOVRA AI, Inc.</strong></td>
+              <td class="mono-cell">Houston, TX</td>
+              <td class="mono-cell">$6.11M</td>
+              <td>Other Technology</td>
+              <td><span class="redacted">3 named officers · phone in CSV</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span data-en>+ 29 more verified US startups ($100K–$5.72M) with named executives, phone numbers, investor counts &amp; official SEC Form D XML links in the full CSV.</span>
+        <span data-zh>+ 完整 CSV 另含其余 29 家美国实募初创（$100K–$5.72M）、具名高管、联系电话、投资人数及 SEC 官方原件直链。</span>
+        <a href="#claim-issue-001"><span data-en>Unlock all 35 rows →</span><span data-zh>免费领全部 35 行 →</span></a>
+      </div>
+    </section>
+
+    <section class="sheet" id="fda-preview">
+      <div class="sheet-head">
+        <h2 data-en>Issue #001 Track B — US FDA 510(k) &amp; PMA Medical Device Clearances</h2>
+        <h2 data-zh>第 001 期赛道 B — 近 14 天美国 FDA 510(k) 与 PMA 医疗器械获批</h2>
+        <span class="meta-tag">2026-11-23 → 2026-12-06 · 206 Clearances · 124 Named Contacts</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Built for MedTech CMOs/CDMOs, hospital distribution partners, and RA/QA consultancies targeting freshly cleared Class II/III devices entering US commercialization (<code>124</code> 510(k)s · <code>2</code> Original PMAs · <code>80</code> PMA Supplements · <code>128</code> US applicants).</p>
+      <p data-zh>专为医疗器械代工厂（CMO/CDMO）、医院渠道分销商与海外 RA/QA 咨询机构打造：精准锁定刚刚拿下美国 FDA 准入、即将进入商业化放量的 II/III 类器械厂家（含 124 条 510(k)、2 条原研 PMA 与 80 条 PMA 补充获批）。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pathway</th>
+              <th data-en>Applicant</th>
+              <th data-zh>获批厂家</th>
+              <th data-en>Cleared Device</th>
+              <th data-zh>获批器械</th>
+              <th>Specialty</th>
+              <th>Cycle</th>
+              <th data-en>RA Contact</th>
+              <th data-zh>注册联系人</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono-cell">P260014</td>
+              <td class="mono-cell">PMA Orig</td>
+              <td><strong>Life Technologies Corp.</strong> (MD)</td>
+              <td>Oncomine Dx Express Test</td>
+              <td>Pathology</td>
+              <td class="mono-cell">254d</td>
+              <td><span class="redacted">FDA URL in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">P260024</td>
+              <td class="mono-cell">PMA Orig</td>
+              <td><strong>Bolt Medical, Inc.</strong> (CA)</td>
+              <td>SEISMIQ IVL Coronary System</td>
+              <td>Cardiovascular</td>
+              <td class="mono-cell">180d</td>
+              <td><span class="redacted">FDA URL in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">K262771</td>
+              <td class="mono-cell">510(k)</td>
+              <td><strong>A2z Radiology Ai, Inc.</strong> (MA)</td>
+              <td>a2z-Head-Triage</td>
+              <td>Radiology</td>
+              <td class="mono-cell">122d</td>
+              <td><span class="redacted">Named RA in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">K262974</td>
+              <td class="mono-cell">510(k)</td>
+              <td><strong>Biosense Webster, Inc.</strong> (CA)</td>
+              <td>CARTO 3 EP Navigation V8.6</td>
+              <td>Cardiovascular</td>
+              <td class="mono-cell">100d</td>
+              <td><span class="redacted">Named RA in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">K263917</td>
+              <td class="mono-cell">510(k)</td>
+              <td><strong>Beta Bionics</strong> (CA)</td>
+              <td>iLet Dosing Decision Software</td>
+              <td>Clinical Chem</td>
+              <td class="mono-cell">28d</td>
+              <td><span class="redacted">Named RA in CSV</span></td>
+            </tr>
+            <tr>
+              <td class="mono-cell">K260966</td>
+              <td class="mono-cell">510(k)</td>
+              <td><strong>EchoNous, Inc.</strong> (WA)</td>
+              <td>Kosmos</td>
+              <td>Radiology</td>
+              <td class="mono-cell">254d</td>
+              <td><span class="redacted">Named RA in CSV</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span data-en>+ 200 more freshly cleared devices across Cardiovascular (50), Radiology (19), Plastic Surgery (19), Orthopedic (16), Neurology (16) &amp; Urology (16).</span>
+        <span data-zh>+ 完整 CSV 另含其余 200 条最新获批器械（心血管 50、影像 19、整形外科 19、骨科 16、神经科 16、泌尿消化 16）及全部 124 位具名注册联系人。</span>
+        <a href="#claim-issue-001"><span data-en>Unlock all 206 rows →</span><span data-zh>免费领全部 206 行 →</span></a>
+      </div>
+    </section>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>Direct Weekly Subscription Tiers (Payoneer B2B Invoice)</h2>
+        <h2 data-zh>每周直供订阅档位（派安盈企业账单直付 · 免平台抽成）</h2>
+        <span class="meta-tag">Cancel Anytime · Zero Vendor Lock-In</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="pricing-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-name" data-en>FREE SAMPLE · ISSUE #001</div>
+            <div class="tier-name" data-zh>免费验货 · 第 001 期全量样刊</div>
+            <div class="tier-price">$0</div>
+            <div class="tier-sub" data-en>Full Issue #001 CSVs delivered in 24h</div>
+            <div class="tier-sub" data-zh>24 小时内发送第 001 期完整 CSV</div>
+            <ul>
+              <li data-en>All 35 US operating startup rows (SEC Form D XML)</li>
+              <li data-zh>全部 35 家美国实体初创融资行（含高管与电话）</li>
+              <li data-en>All 206 FDA 510(k)/PMA rows (124 named contacts)</li>
+              <li data-zh>全部 206 条 FDA 器械获批行（含 124 位具名联系人）</li>
+              <li data-en>Verify Clay / HubSpot / Apollo import before paying</li>
+              <li data-zh>先导入 CRM 实测线索成色，满意再订阅</li>
+            </ul>
+          </div>
+          <button type="button" class="pick-btn" data-pick-tier="free-issue-001"><span data-en>Claim Free Issue #001 CSV →</span><span data-zh>免费领第 001 期 CSV →</span></button>
+        </div>
+        <div class="tier-card featured">
+          <div>
+            <div class="tier-name" data-en>SINGLE VERTICAL · MONDAY FEED</div>
+            <div class="tier-name" data-zh>单赛道每周一热线索直供</div>
+            <div class="tier-price">$199<span style="font-size:13px;font-weight:500;color:var(--muted)">/mo</span></div>
+            <div class="tier-sub" data-en>Payoneer B2B invoice · Every Monday 07:00 ET</div>
+            <div class="tier-sub" data-zh>派安盈 B2B 账单直付 · 每周一美东 07:00 准点送达</div>
+            <ul>
+              <li data-en>Choose 1 track: SEC Form D, FDA 510(k)/PMA, SAM.gov RFPs, EU/UK Tenders, or SaaS/AI Pricing Diffs</li>
+              <li data-zh>任选 1 条核心触发赛道（Form D / FDA 510(k) / SAM.gov / 欧美招标 / AI 定价）</li>
+              <li data-en>Custom filters (states, min USD raise, NAICS, medical specialties)</li>
+              <li data-zh>支持按州、最低融资金额、NAICS 或临床专科定制过滤</li>
+              <li data-en>CRM-ready CSV + executive Markdown digest + SHA-256 diff log</li>
+              <li data-zh>交付干净 CSV + 高管摘要简报 + SHA-256 去重校验记录</li>
+            </ul>
+          </div>
+          <button type="button" class="pick-btn" data-pick-tier="single-199"><span data-en>Start $199/mo Single Track →</span><span data-zh>订阅 $199/月 单赛道直供 →</span></button>
+        </div>
+        <div class="tier-card">
+          <div>
+            <div class="tier-name" data-en>MULTI-TRACK DESK · CUSTOM PUSH</div>
+            <div class="tier-name" data-zh>多赛道交叉情报席位 + 自动推送</div>
+            <div class="tier-price">$499<span style="font-size:13px;font-weight:500;color:var(--muted)">/mo</span></div>
+            <div class="tier-sub" data-en>Up to 4 cross-linked tracks · Slack / Webhook / Clay</div>
+            <div class="tier-sub" data-zh>任选 4 条交叉关联赛道 · 支持 Slack / Webhook / Clay 推送</div>
+            <ul>
+              <li data-en>Cross-link Wall Street (Form D/4/13D/13F), Life Sciences (Trials/FDA/PubMed/Recalls) or GovCon (SAM/USAspending/Grants)</li>
+              <li data-zh>支持华尔街、生命科学或政企招投标最多 4 条官方数据源交叉关联</li>
+              <li data-en>Monday CSV + mid-week high-priority catalyst webhook alerts</li>
+              <li data-zh>周一全量周报 + 周中重大催化事件即时 Webhook 推送</li>
+              <li data-en>Dedicated custom filter tuning &amp; raw evidence archive</li>
+              <li data-zh>专属过滤条件调优与原始官方单据归档</li>
+            </ul>
+          </div>
+          <button type="button" class="pick-btn" data-pick-tier="desk-499"><span data-en>Request $499/mo Desk Slot →</span><span data-zh>申请 $499/月 多赛道席位 →</span></button>
+        </div>
+      </div>
+      <div class="boundary-band">
+        <strong data-en>Non-Investment &amp; Non-Legal Disclaimer:</strong>
+        <strong data-zh>非投资 / 非法律意见免责声明：</strong>
+        <span data-en>All briefings are compiled exclusively from official public US and European government filings (SEC EDGAR, openFDA, SAM.gov, USAspending, Grants.gov, EU TED, UK FTS, GLEIF) for B2B commercial research and workflow automation. Informational data feed only — not investment, financial, brokerage, medical, or legal advice. Always verify official source links before acting.</span>
+        <span data-zh>全部周报仅汇编自欧美政府官方公开法定数据源（SEC EDGAR、openFDA、SAM.gov、USAspending、Grants.gov、EU TED 等），仅供企业商业调研与自动化流程参考；属于纯信息数据服务，不构成任何投资、证券经纪、医疗或法律意见，决策前请核对官方原始披露文件。</span>
+      </div>
+    </section>
+
+    <section class="sheet" id="claim-issue-001">
+      <div class="sheet-head">
+        <h2 data-en>Claim Free Issue #001 Complete CSV (or Subscribe to Monday Briefings)</h2>
+        <h2 data-zh>免费领取第 001 期完整 CSV（或预约每周一热线索直供）</h2>
+        <span class="meta-tag">No Credit Card Required for Issue #001</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <form id="briefingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="companyDomain" data-en>Company Name or Website</label>
+            <label for="companyDomain" data-zh>公司名称或官网域名</label>
+            <input type="text" id="companyDomain" required placeholder="https://yourcompany.com" />
+          </div>
+          <div class="field">
+            <label for="contactEmail" data-en>Work Email or WeChat ID</label>
+            <label for="contactEmail" data-zh>接收 CSV 的工作邮箱或微信号</label>
+            <input type="text" id="contactEmail" required placeholder="bd@yourcompany.com or WeChat ID" />
+          </div>
+          <div class="field">
+            <label for="trackSelect" data-en>Issue #001 Track</label>
+            <label for="trackSelect" data-zh>领取 / 订阅赛道</label>
+            <select id="trackSelect">
+              <option value="both">Both Issue #001 CSVs (35 Funded Startups + 206 FDA Clearances)</option>
+              <option value="sec-formd">SEC Form D Newly Funded US Startups (35 rows · $294.99M)</option>
+              <option value="fda-510k">US FDA 510(k) &amp; PMA Medical Device Clearances (206 rows)</option>
+              <option value="custom-multi">Custom Multi-Track (SAM.gov / Tenders / Form 4 / Trials / Pricing)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tierSelect" data-en>Request Type</label>
+            <label for="tierSelect" data-zh>意向档位</label>
+            <select id="tierSelect">
+              <option value="free-issue-001">Free Issue #001 Complete CSV Sample ($0)</option>
+              <option value="single-199">Monday Single-Track Subscription ($199/mo Payoneer B2B)</option>
+              <option value="desk-499">Multi-Track Executive Desk + Webhook ($499/mo Payoneer B2B)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notesField" data-en>Custom Filters (Optional: States, Min Raise, Specialties, NAICS)</label>
+            <label for="notesField" data-zh>定制筛选需求（选填：目标州、最低融资额、医疗专科或行业代码）</label>
+            <textarea id="notesField" placeholder="e.g. US tech startups raising $2M+ in CA/NY/TX, or Cardiovascular &amp; Radiology FDA 510(k) clearances."></textarea>
+          </div>
+        </div>
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="disclaimerConfirm" />
+            <span data-en>I understand these briefings are public-record B2B informational feeds only — not investment, financial, or legal advice.</span>
+            <span data-zh>本人知悉周报基于欧美公开官方数据汇编，仅供商业调研与自动化参考，不构成投资或法律意见。</span>
+          </label>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary"><span data-en>Send Me Issue #001 Complete CSV →</span><span data-zh>提交并领取第 001 期完整 CSV →</span></button>
+          <button type="button" class="btn-secondary" id="copyBtn"><span data-en>Copy Structured Request</span><span data-zh>一键复制申请单</span></button>
+        </div>
+        <div class="preview-label" data-en>Live Structured Request Preview (Zero Hidden Trackers)</div>
+        <div class="preview-label" data-zh>结构化申请单实时预览（零第三方追踪脚本）</div>
+        <pre class="preview-pre" id="payloadPreview"></pre>
+      </form>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span data-en>Past Light · Weekly Public-Record Trigger Briefings (Direct B2B Delivery)</span>
+      <span data-zh>Past Light · 欧美官方公开数据每周触发情报直供</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-citation.html">AI Citation</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html">Free PDF Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var form = document.getElementById("briefingForm");
+  var companyDomain = document.getElementById("companyDomain");
+  var contactEmail = document.getElementById("contactEmail");
+  var trackSelect = document.getElementById("trackSelect");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var disclaimerConfirm = document.getElementById("disclaimerConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var preview = document.getElementById("payloadPreview");
+  var copyBtn = document.getElementById("copyBtn");
+
+  var TRACK_LABELS = {
+    "both": { en: "Both Issue #001 CSVs (35 Funded Startups + 206 FDA Clearances)", zh: "两份第 001 期完整 CSV（35 家初创融资 + 206 条 FDA 获批）" },
+    "sec-formd": { en: "SEC Form D Newly Funded US Startups (35 rows · $294.99M)", zh: "SEC Form D 美国实体初创融资（35 行 · $2.95 亿）" },
+    "fda-510k": { en: "US FDA 510(k) & PMA Medical Device Clearances (206 rows)", zh: "美国 FDA 510(k) 与 PMA 医疗器械获批（206 行）" },
+    "custom-multi": { en: "Custom Multi-Track (SAM.gov / Tenders / Form 4 / Trials / Pricing)", zh: "定制多赛道交叉情报（SAM / 招标 / 内部交易 / 临床 / 定价）" }
+  };
+  var TIER_LABELS = {
+    "free-issue-001": { en: "Free Issue #001 Complete CSV Sample ($0)", zh: "免费领取第 001 期完整 CSV 样刊（$0）" },
+    "single-199": { en: "Monday Single-Track Subscription ($199/mo Payoneer B2B)", zh: "每周一单赛道直供订阅（$199/月 派安盈 B2B）" },
+    "desk-499": { en: "Multi-Track Executive Desk + Webhook ($499/mo Payoneer B2B)", zh: "多赛道交叉情报席位 + Webhook（$499/月 派安盈 B2B）" }
+  };
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncSelectOptions() {
+    var lang = getLang();
+    for (var i = 0; i < trackSelect.options.length; i++) {
+      var o = trackSelect.options[i];
+      if (TRACK_LABELS[o.value]) o.textContent = TRACK_LABELS[o.value][lang];
+    }
+    for (var j = 0; j < tierSelect.options.length; j++) {
+      var t = tierSelect.options[j];
+      if (TIER_LABELS[t.value]) t.textContent = TIER_LABELS[t.value][lang];
+    }
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    companyDomain.placeholder = zh ? "公司名或官网（例如 acme.com）" : "https://yourcompany.com";
+    contactEmail.placeholder = zh ? "工作邮箱或微信号（例如 bd@company.com / wxid）" : "bd@yourcompany.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "例如：重点关注加州/德州融资 200 万美元以上 AI 初创，或心血管/影像科 FDA 510(k) 获批厂家。"
+      : "e.g. US tech startups raising $2M+ in CA/NY/TX, or Cardiovascular & Radiology FDA 510(k) clearances.";
+    document.title = zh
+      ? "Past Light 欧美监管与融资触发情报周报 — 免费领第 001 期完整 CSV"
+      : "Past Light Monday Regulatory & Funding Trigger Briefings — Direct B2B CSV Feeds ($199–$499/mo)";
+  }
+  function buildNotes() {
+    var extra = notesField.value.trim();
+    var base = "[BRIEFING-ISSUE-1] track=" + trackSelect.value + " tier=" + tierSelect.value;
+    return extra ? base + " | " + extra : base;
+  }
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var orgVal = companyDomain.value.trim() || (zh ? "<公司名或官网>" : "<company-or-domain>");
+    var cVal = contactEmail.value.trim() || (zh ? "<邮箱或微信号>" : "<email-or-wechat>");
+    var trackLbl = TRACK_LABELS[trackSelect.value] ? TRACK_LABELS[trackSelect.value][getLang()] : trackSelect.value;
+    var tierLbl = TIER_LABELS[tierSelect.value] ? TIER_LABELS[tierSelect.value][getLang()] : tierSelect.value;
+    if (zh) {
+      return [
+        "Past Light 每周一触发情报周报 — 第 001 期 CSV 领取 / 订阅申请",
+        "================================================================",
+        "公司/官网 : " + orgVal,
+        "联系方式  : " + cVal,
+        "意向赛道  : " + trackLbl,
+        "意向档位  : " + tierLbl,
+        "合规声明  : " + (disclaimerConfirm.checked ? "已确认（纯信息数据服务，非投资/法律意见）" : "待勾选确认"),
+        "筛选备注  : " + buildNotes()
+      ].join("\n");
+    }
+    return [
+      "Past Light — Monday Trigger Briefings (Issue #001 CSV / Subscription)",
+      "=====================================================================",
+      "Company/URL : " + orgVal,
+      "Contact     : " + cVal,
+      "Track       : " + trackLbl,
+      "Tier        : " + tierLbl,
+      "Disclaimer  : " + (disclaimerConfirm.checked ? "ACKNOWLEDGED (Informational B2B feed only)" : "PENDING"),
+      "Notes       : " + buildNotes()
+    ].join("\n");
+  }
+  function renderPreview() {
+    preview.textContent = buildPayload();
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncSelectOptions();
+    syncPlaceholders();
+    renderPreview();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+  function validate() {
+    var zh = getLang() === "zh";
+    if (!companyDomain.value.trim() || companyDomain.value.trim().length < 2) {
+      statusMsg.textContent = zh ? "请填写公司名称或官网域名。" : "Please enter your company name or website.";
+      companyDomain.focus();
+      return false;
+    }
+    if (!contactEmail.value.trim() || contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写接收 CSV 的工作邮箱或微信号。" : "Please enter a work email or WeChat ID for delivery.";
+      contactEmail.focus();
+      return false;
+    }
+    if (!disclaimerConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认非投资/非法律意见免责声明。" : "Please acknowledge the informational non-investment / non-legal disclaimer.";
+      disclaimerConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var sec = document.getElementById("claim-issue-001");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      companyDomain.focus();
+    });
+  });
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[周报第001期CSV] 领取/订阅 — " : "[BRIEFING-ISSUE-1] CSV Request — ") + companyDomain.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交领取申请到 Past Light 边缘节点..." : "Submitting Issue #001 request to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "map-guard",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: companyDomain.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        track: trackSelect.value,
+        notes: buildNotes()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将第 001 期完整 CSV 发至 " + contactEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Issue #001 complete CSV will be delivered within 24h to " + contactEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh
+            ? "在线接口暂忙，正在自动切换邮件通道（或点击右侧一键复制发送）。"
+            : "Direct intake busy — opening email fallback (or click Copy Structured Request).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh
+          ? "网络波动，正在唤起邮件客户端；若未弹出请点右侧“一键复制申请单”发往 he2619522@gmail.com。"
+          : "Network fallback — opening your email client. If no mail app opens, copy and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[周报第001期CSV] 领取/订阅 — " : "[BRIEFING-ISSUE-1] CSV Request — ") + companyDomain.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh
+        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。"
+        : "Request copied to clipboard — send to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

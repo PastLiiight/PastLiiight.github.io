@@ -81,7 +81,10 @@
 
 ---
 
-## 3. Commercial Engineering Services & Authorized B2B Guards
+## 3. Commercial Engineering Services, Free Browser Tools & Authorized B2B Guards
+- **B2B AI Search & Agentic Shopping Citation Engineering** (`https://pastlight.dev/ai-citation.html` · Sample PDF: `https://pastlight.dev/samples/sample-ai-citation-teardown.pdf`): 48-hour deterministic code & protocol rescue (measured Airbnb 8/100 vs Stripe 87/100): unblock `robots.txt` AI crawlers, fix zero-JS SPA content loss, ship `/llms.txt`, inline Schema.org entity & commerce policy JSON-LD, and deploy read-only `/api/mcp`. Free 1-page teardown PDF -> $490–$1,200 / ¥3,999–¥8,999.
+- **Monday Regulatory & Funding Trigger Briefings** (`https://pastlight.dev/briefings.html`): Direct Monday 07:00 ET CRM-ready CSV & Markdown feeds billed via Payoneer B2B invoice ($199–$499/mo, zero platform fees). Issue #001 live: 35 verified US operating startups ($294.99M SEC Form D, 326 fund/SPV filings stripped) + 206 US FDA 510(k)/PMA clearances (124 named RA contacts). Free Issue #001 CSV sample available. Informational B2B feed only — not investment or legal advice.
+- **Free Zero-Upload ADA Title II & PDF/UA Browser Checker** (`https://pastlight.dev/pdf-check.html`): 100% browser-local instant PDF/UA readiness audit (200ms, zero file upload) inspecting `/StructTreeRoot`, `/Lang`, `/Alt`, and macOS Quartz/Canva/PowerPoint export traps.
 - **AI-App Production Hardening Rescue** (`https://pastlight.dev/ai-rescue.html`): 72h security hardening for Lovable, Cursor, Bolt & Supabase apps. Free 1-page teardown -> $390 blueprint -> $1,800–$3,500 rescue.
 - **PDF/UA & WCAG 2.1 AA Document Remediation + Accessible HTML5** (`https://pastlight.dev/pdf-accessibility.html`): Complex PDF/UA-1 remediation & semantic HTML5 conversion with PAC 2026 & NVDA QA. Free 1-page diagnostic -> $390 express -> $1,200–$2,400 library.
 - **Shopify ADA Native Code & AI Catalog Cleanup** (`https://pastlight.dev/ada-audit.html`): Native Shopify Liquid WCAG 2.1 AA remediation (zero overlays) + ChatGPT Shopping JSON-LD. Free 1-page diagnostic -> $349 -> $1,500–$3,500.
