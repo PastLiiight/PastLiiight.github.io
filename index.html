@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Past Light — JetBrains Plugins, 6 Live Apify Data Feeds, AI Rescue, PDF/UA &amp; Commerce Engineering</title>
-<meta name="description" content="Live JetBrains Marketplace plugins with stdio MCP (LogSieve &amp; CycleCut), 6 paid Apify public data feeds (SaaS/AI Pricing, EU/UK Tenders, US FDA &amp; EU Recalls, SEC Form D &amp; 8-K, ClinicalTrials.gov Biotech Catalysts, CISA KEV + GitHub GHSA + EPSS Zero-Days) with 6 GitHub starter repos, AI-App Hardening Rescue, PDF/UA Remediation, Shopify ADA &amp; 60fps Launch Films." />
+<title>Past Light — 5 JetBrains Plugins, 11-for-11 Apify Data Feeds, AI Rescue, PDF/UA &amp; Commerce Engineering</title>
+<meta name="description" content="5 local-first JetBrains plugins with zero-port stdio MCP (LogSieve, CycleCut, DiffVise, SchemaBrace, BurnValve), 11-for-11 zero-proxy Apify commercial data feeds paired with daily auto-updated GitHub starters across 4 verticals, plus AI-App Hardening Rescue, PDF/UA Remediation, Shopify ADA &amp; 60fps Launch Films." />
 <link rel="canonical" href="https://pastlight.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Past Light" />
-<meta property="og:title" content="Past Light — Developer Tools, 6 Live Apify Data Feeds &amp; Commercial Engineering" />
-<meta property="og:description" content="Install LogSieve &amp; CycleCut on JetBrains Marketplace, query 6 zero-proxy Apify data feeds with 6 open-source GitHub starters, or book AI-App Hardening Rescue, PDF/UA Remediation, Shopify ADA, 60fps Launch Films &amp; B2B Guards." />
+<meta property="og:title" content="Past Light — 5 JetBrains Plugins, 11-for-11 Apify Data Matrix &amp; Commercial Engineering" />
+<meta property="og:description" content="5 offline JetBrains plugins with stdio MCP, 11 zero-proxy Apify data feeds across Wall Street, Life Sciences, Cloud/AppSec &amp; GovCon paired with daily GitHub starters, plus AI Rescue, PDF/UA, Shopify ADA &amp; 60fps Launch Films." />
 <meta property="og:url" content="https://pastlight.dev/" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Past Light — Developer Tools, 6 Apify Data Feeds &amp; Commercial Engineering" />
-<meta name="twitter:description" content="Live JetBrains plugins with stdio MCP, 6 monetized Apify data feeds + 6 OSS starters, AI-App Hardening Rescue, PDF/UA Remediation, Shopify ADA &amp; 60fps Launch Films." />
+<meta name="twitter:title" content="Past Light — 5 JetBrains Plugins, 11-for-11 Data Feeds &amp; Engineering" />
+<meta name="twitter:description" content="5 offline JetBrains plugins with zero-port stdio MCP, 11-for-11 Apify &amp; daily OSS data feeds, AI-App Hardening Rescue, PDF/UA Remediation, Shopify ADA &amp; 60fps Launch Films." />
 <script>
 (function () {
   try {
@@ -219,8 +219,8 @@
     height: 2px;
     background: var(--blue-tick);
   }
-  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 860px; }
-  .lead { color: var(--muted); font-size: 15px; max-width: 780px; margin-bottom: 28px; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 840px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 760px; margin-bottom: 28px; }
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
@@ -291,6 +291,9 @@
     background: var(--accent);
     flex: 0 0 6px;
   }
+  .status-pill.review::before {
+    background: var(--muted);
+  }
   .status-pill:hover {
     color: var(--accent);
     border-bottom-color: var(--accent);
@@ -344,6 +347,28 @@
     border: 0;
     display: block;
   }
+  .shot-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: var(--bg);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 10px 0 12px;
+  }
+  .shot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .shot-frame img.shot-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .shot-frame img.shot-light { display: none; }
+    :root:not([data-theme="light"]) .shot-frame img.shot-dark { display: block; }
+  }
+  :root[data-theme="dark"] .shot-frame img.shot-light { display: none; }
+  :root[data-theme="dark"] .shot-frame img.shot-dark { display: block; }
   .tier-matrix {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -477,31 +502,193 @@
     font-size: 14px;
     margin-bottom: 2px;
   }
-  .monitor-grid {
+  .suite-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 14px 0 18px;
+    user-select: none;
+  }
+  .suite-tab {
+    appearance: none;
+    background: var(--trough);
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px 4px 0 0;
+    padding: 5px 11px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 105ms var(--ease), border-color 105ms var(--ease), background-color 105ms var(--ease);
+  }
+  .suite-tab:hover { color: var(--ink); }
+  .suite-tab.active {
+    background: var(--bg);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .suite-group { margin-bottom: 20px; }
+  .suite-group[hidden] { display: none; }
+  .suite-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .suite-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .suite-title::before {
+    content: "";
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .suite-sub {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--subtle);
+  }
+  .feed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 12px;
+  }
+  .feed-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .feed-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+    line-height: 1.35;
+  }
+  .feed-card p {
+    font-size: 12.8px;
+    line-height: 1.52;
+    margin-bottom: 0;
+    color: var(--muted);
+  }
+  .feed-links {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+    user-select: none;
+  }
+  .jb-roster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+    gap: 10px;
+    margin: 14px 0 4px;
+  }
+  .jb-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 13px;
+    background: var(--trough);
+    border-radius: 5px;
+    border-bottom: 0;
+  }
+  .jb-tile::before {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 3px;
+  }
+  .jb-tile.live::before {
+    background: var(--accent);
+  }
+  .jb-tile strong {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .jb-tile span {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+  .jb-tile em {
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--subtle);
+    margin-top: 2px;
+  }
+  .jb-tile:hover strong { color: var(--accent); }
+  .gate-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
     gap: 16px;
     margin: 16px 0 18px;
   }
-  .monitor-card {
+  .gate-card {
     background: var(--trough);
     border-radius: 6px;
     padding: 18px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
-  .monitor-card::before {
-    content: "";
-    display: block;
-    width: 16px;
-    height: 2px;
-    background: var(--blue-tick);
+  .gate-card.wide {
+    grid-column: 1 / -1;
   }
-  .monitor-card p { font-size: 13.5px; margin-bottom: 0; color: var(--muted); }
-  .monitor-card ul { margin: 10px 0 0; gap: 6px; font-size: 13px; color: var(--muted); }
-  .monitor-card li::before { color: var(--ink); }
+  .gate-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .gate-card p { font-size: 13.5px; margin-bottom: 8px; color: var(--muted); }
+  .gate-card ul { margin: 4px 0 6px; gap: 6px; font-size: 13px; color: var(--muted); }
+  .gate-card.wide ul {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 8px 18px;
+  }
+  .gate-card li::before { color: var(--ink); }
+  .gate-meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink);
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
   .guards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
@@ -560,21 +747,17 @@
     <header>
       <a class="brand" href="./">Past Light</a>
       <nav aria-label="Primary navigation">
-        <a href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer"><span data-en>Marketplace</span><span data-zh>插件商店</span></a>
+        <a href="#jetbrains"><span data-en>JetBrains (5)</span><span data-zh>插件家族 (5)</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="#data-monitors"><span data-en>Data Feeds</span><span data-zh>数据引擎</span></a>
+        <a href="#data-monitors"><span data-en>Data Matrix (11)</span><span data-zh>数据引擎 (11)</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./ai-rescue.html"><span data-en>AI Rescue</span><span data-zh>AI 应用加固</span></a>
+        <a href="./ai-rescue.html"><span data-en>AI Rescue</span><span data-zh>AI 加固</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./pdf-accessibility.html"><span data-en>PDF/UA</span><span data-zh>PDF 无障碍</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./ada-audit.html"><span data-en>Shopify ADA</span><span data-zh>Shopify 无障碍</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./launch-film.html"><span data-en>Launch Films</span><span data-zh>产品宣传片</span></a>
-        <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./checkout-guard.html"><span data-en>Checkout</span><span data-zh>结账守夜</span></a>
-        <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./map-guard.html"><span data-en>MAP</span><span data-zh>控价取证</span></a>
+        <a href="./launch-film.html"><span data-en>Launch Films</span><span data-zh>宣传片</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
@@ -586,14 +769,14 @@
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
     </header>
 
-    <h1 data-en>Deterministic developer tools, 6 live Apify public data feeds, AI-app hardening, PDF/UA remediation, and commerce engineering.</h1>
-    <h1 data-zh>确定性开发工具、6 款线上 Apify 公开数据引擎、AI 应用生产加固、PDF/UA 无障碍整改与跨境电商工程服务。</h1>
-    <p class="lead" data-en>Live 100% offline JetBrains plugins with zero-port stdio MCP, six zero-proxy Apify data feeds paired 6-for-6 with open-source starter repos (SaaS/AI Pricing, EU/UK Tenders, US FDA &amp; EU Recalls, SEC Form D &amp; 8-K, ClinicalTrials.gov Biotech Catalysts, CISA KEV + GHSA + EPSS Zero-Days), 72-hour Lovable/Cursor/Supabase security rescue, PDF/UA-1 &amp; WCAG 2.1 AA remediation, Shopify ADA engineering, and 60fps bilingual launch films.</p>
-    <p class="lead" data-zh>两款已过审上架 JetBrains 官方商店的纯离线插件（零端口本地 MCP）、六款零代理费 Apify 商业数据流（6 对 6 配套 GitHub 开源启动模板：定价、招投标、欧美召回、SEC 融资、临床试验与 CISA/GHSA 零日漏洞）、72 小时 Lovable/Cursor/Supabase 生产安全加固、PDF/UA-1 与 WCAG 2.1 AA 文档整改、Shopify 原生无障碍代码整改及 60 帧双语产品宣传片。</p>
+    <h1 data-en>Deterministic JetBrains tools, an 11-for-11 public data matrix, and high-trust engineering.</h1>
+    <h1 data-zh>确定性 JetBrains 离线插件家族、11 对 11 商业数据引擎与高确定性工程交付。</h1>
+    <p class="lead" data-en>5 local-first JetBrains plugins with zero-port stdio MCP, 11 zero-proxy Apify commercial feeds paired with daily auto-updated GitHub starters across 4 verticals, plus AI-app production hardening, PDF/UA &amp; Shopify ADA remediation, 60fps launch films, and authorized B2B evidence guards.</p>
+    <p class="lead" data-zh>5 款纯离线 JetBrains 商业插件（全系零端口本地 MCP）、覆盖华尔街/生命科学/云安全/欧美政企四大垂直赛道的 11 对 11 Apify 数据商品与每日自动更新开源库，以及 AI 应用加固、PDF/UA 与 Shopify 无障碍整改、60 帧产品宣传片和电商取证守夜。</p>
 
     <div class="facts">
-      <div class="fact"><strong data-en>2 JetBrains Plugins</strong><strong data-zh>2 款 JetBrains 插件</strong><span data-en>LogSieve &amp; CycleCut live</span><span data-zh>LogSieve 与 CycleCut 已上架</span></div>
-      <div class="fact"><strong data-en>6 Live Apify Feeds</strong><strong data-zh>6 款线上 Apify 数据流</strong><span data-en>Pricing, Tenders, Recalls, SEC, Trials &amp; CVEs</span><span data-zh>定价、招标、召回、SEC、临床与零日漏洞</span></div>
+      <div class="fact"><strong data-en>5 JetBrains Plugins</strong><strong data-zh>5 款 JetBrains 插件</strong><span data-en>2 Live · 3 In Review · Stdio MCP</span><span data-zh>2 款已上架 · 3 款送审 · 零端口 MCP</span></div>
+      <div class="fact"><strong data-en>11-for-11 Data Matrix</strong><strong data-zh>11 对 11 数据矩阵</strong><span data-en>4 Verticals · Daily Auto-Updated</span><span data-zh>4 大垂直套件 · 每日错峰自动刷新</span></div>
       <div class="fact"><strong data-en>AI Rescue &amp; PDF/UA</strong><strong data-zh>AI 加固与 PDF/UA</strong><span data-en>Free 1-page audit · $390+</span><span data-zh>免费 1 页诊断 · $390 起</span></div>
       <div class="fact"><strong data-en>Commerce &amp; Films</strong><strong data-zh>电商工程与宣传片</strong><span data-en>Shopify ADA, Films &amp; Guards</span><span data-zh>无障碍、60 帧大片与取证守夜</span></div>
     </div>
@@ -683,149 +866,385 @@
     <section class="product" id="data-monitors">
       <div class="product-head">
         <div class="product-title">
-          <h2 data-en>Public Data Feeds (Apify Store)</h2>
-          <h2 data-zh>公开商业数据流引擎（Apify 官方商店）</h2>
-          <a class="status-pill" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer"><span data-en>6 Paid Actors Live on Apify Store</span><span data-zh>6 款付费数据引擎已公开发布</span></a>
+          <h2 data-en>11-for-11 Vertical Data Feeds (Apify Store + Daily OSS Matrix)</h2>
+          <h2 data-zh>11 对 11 四大垂直数据矩阵（Apify 商店 + 每日自动更新开源库）</h2>
+          <a class="status-pill" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer"><span data-en>11 Paid Actors Live</span><span data-zh>11 款付费数据商品已上线</span></a>
         </div>
-        <span class="price" data-en>Pay-per-event / result · Zero-Proxy · Custom $199–$299/mo Watchlists</span>
-        <span class="price" data-zh>按结果/事件计费 · 零代理费 · 支持 $199–$299/月 私有盯盘定制</span>
+        <span class="price" data-en>Zero-Proxy · 128 MB RAM · Daily GitHub Live Indexes · Custom $199–$299/mo</span>
+        <span class="price" data-zh>零代理费 · 128 MB 极速运行 · 每日错峰自动更新 · 私有盯盘 $199–$299/月</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
         <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
         <span class="pl-step-line"></span>
         <span class="pl-step-end"></span>
       </div>
-      <p data-en>Six monetized, zero-proxy public data Actors running in 128 MB RAM against official government &amp; public APIs with deterministic <code>snapshot_sha256</code> change tracking — paired 6-for-6 with open-source GitHub starter repos for n8n, Clay, MCP, and CI pipelines.</p>
-      <p data-zh>六款零代理费、128 MB 极简内存直连欧美官方公开接口的商业化 Apify 数据流，全量附带 <code>snapshot_sha256</code> 变更校验，并 6 对 6 配套开箱即用的 GitHub 开源自动化模板（n8n / Clay / MCP / CLI）。</p>
+      <p data-en>Every vertical pairs a hosted, zero-proxy Apify Actor (MCP, Clay, Make &amp; n8n ready with deterministic <code>snapshot_sha256</code> diffs) with a matching MIT Python CLI, 5-node n8n alert template, and daily scheduled GitHub Actions <code>LIVE-*.md</code> index.</p>
+      <p data-zh>四大垂直套件每条数据流均为“商业 Apify 数据引擎 + 零依赖开源 Python CLI / n8n 告警模板 + 每日定时刷新 <code>LIVE-*.md</code> 实时榜单” 11 对 11 成对上线，全部直连欧美无登录墙官方数据源并附带 <code>snapshot_sha256</code> 变更校验。</p>
       <div class="radar-metrics" aria-live="polite">
-        <div class="radar-metric"><strong id="radarVendorCount">25</strong><span data-en>Tracked AI, Cloud &amp; SaaS Vendors</span><span data-zh>实时追踪 AI / 云 / SaaS 厂商数</span></div>
+        <div class="radar-metric"><strong id="radarVendorCount">25</strong><span data-en>Live Pricing Index Vendors</span><span data-zh>实时定价索引追踪厂商数</span></div>
         <div class="radar-metric"><strong id="radarLatestSnapshot">Every 6h (UTC)</strong><span id="radarStatusLabel">Latest Snapshot · Edge Index</span></div>
         <div class="radar-metric"><strong id="radarChangedCount">SHA-256 Diff</strong><span id="radarChangedDetail">Normalized line-level change detection</span></div>
       </div>
-      <div class="monitor-grid">
-        <div class="monitor-card">
-          <div>
-            <h3>SaaS, Cloud &amp; AI API Pricing Diff Monitor</h3>
-            <p data-en>Sub-second structured pricing snapshots and verified SHA-256 diffs across OpenAI, Anthropic, Cloudflare, Vercel, Supabase, Shopify, Stripe, Linear, and 17+ more vendors — served directly from the Past Light Edge Index (<code>api.pastlight.dev</code>).</p>
-            <p data-zh>毫秒级输出 OpenAI、Anthropic、Cloudflare、Vercel、Supabase、Shopify、Stripe、Linear 等 25+ 大厂公开定价页快照与行级 SHA-256 变更差异，直连边缘索引零代理消耗。</p>
-            <ul>
-              <li>Outputs <code>vendor_slug</code>, <code>observed_at_utc</code>, <code>changed_since_prev</code>, <code>diff_excerpt</code> &amp; <code>snapshot_sha256</code></li>
-              <li>Filter by <code>vendors</code>, <code>keywords</code>, or <code>onlyChanged: true</code> with zero proxy burn</li>
-            </ul>
-          </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://github.com/PastLiiight/ai-cloud-pricing-watch" target="_blank" rel="noopener noreferrer">GitHub Starter</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://api.pastlight.dev/v1/radar/public" target="_blank" rel="noopener noreferrer">Live JSON</a>
-          </div>
+
+      <div class="suite-tabs" role="tablist" aria-label="Filter data verticals">
+        <button type="button" class="suite-tab active" data-suite-filter="all"><span data-en>All Verticals (11)</span><span data-zh>全部套件 (11)</span></button>
+        <button type="button" class="suite-tab" data-suite-filter="wallstreet"><span data-en>Wall Street &amp; FinTech (2)</span><span data-zh>华尔街与金融科技 (2)</span></button>
+        <button type="button" class="suite-tab" data-suite-filter="lifesci"><span data-en>Life Sciences Trilogy (3)</span><span data-zh>生命科学三部曲 (3)</span></button>
+        <button type="button" class="suite-tab" data-suite-filter="cloudops"><span data-en>Cloud &amp; AppSec Ops (3)</span><span data-zh>云基础设施与安全 (3)</span></button>
+        <button type="button" class="suite-tab" data-suite-filter="govcon"><span data-en>GovCon &amp; Compliance (3)</span><span data-zh>欧美招投标与合规 (3)</span></button>
+      </div>
+
+      <div class="suite-group" data-suite="wallstreet">
+        <div class="suite-head">
+          <span class="suite-title"><span data-en>01 · Wall Street &amp; FinTech Intelligence</span><span data-zh>01 · 华尔街与金融科技情报</span></span>
+          <span class="suite-sub">SEC EDGAR XML · Form D / 8-K / 13D / 13G / 13F-HR</span>
         </div>
-        <div class="monitor-card">
-          <div>
-            <h3>EU TED &amp; UK Find a Tender Public Procurement Diff Monitor</h3>
-            <p data-en>Direct zero-proxy monitor across official <strong>EU TED v3</strong> (<code>api.ted.europa.eu</code>) and <strong>UK Find a Tender Service OCDS</strong> (<code>find-tender.service.gov.uk</code>) procurement notices, corrigenda, and contract modifications in 128 MB RAM.</p>
-            <p data-zh>直连欧盟 TED v3 与英国 Find a Tender OCDS 官方招标接口，统一输出政府采购公告、更正函与截标延期变更，专为招投标团队与自动化工作流打造。</p>
-            <ul>
-              <li>Unified EU + UK schema: ISO-2 country codes, CPV prefixes, estimated values &amp; UTC deadlines</li>
-              <li>Flags amendments (<code>is_amendment</code>) with deterministic <code>snapshot_sha256</code> for bid alerts</li>
-            </ul>
+        <div class="feed-grid">
+          <div class="feed-card">
+            <div>
+              <h4>SEC Form D Startup Funding &amp; 8-K Deal Feed</h4>
+              <p data-en>Operating startup raises from Form D <code>primary_doc.xml</code> (pooled funds filtered by default) + decoded 8-K M&amp;A, leadership &amp; cyber catalysts.</p>
+              <p data-zh>直连 SEC EDGAR 提取剔除基金噪音的实体创业公司 Form D 融资额、高管名单与解码后的 Form 8-K 重大事件。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/sec-formd-8k-deal-feed" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/sec-formd-8k-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/sec-formd-8k-n8n-starter/blob/main/LIVE-SEC-DEALS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
           </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/eu-uk-public-tender-diff" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://github.com/PastLiiight/eu-uk-tender-mcp-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub MCP/n8n Starter</a>
-          </div>
-        </div>
-        <div class="monitor-card">
-          <div>
-            <h3>US FDA &amp; EU Safety Gate Product Recall &amp; Warning Letters Monitor</h3>
-            <p data-en>Unifies <strong>5 official US &amp; EU compliance feeds</strong> into one normalized alert schema: US openFDA Food, Drug &amp; Medical Device recalls, FDA Warning Letters Solr feed, and European Commission Safety Gate weekly XML alerts.</p>
-            <p data-zh>将欧美 <strong>5 大官方产品安全与召回数据源</strong> 归一为统一结构：美国 openFDA 食品/药品/医疗器械召回、FDA 警告信（补齐 openFDA 缺口）以及欧盟 Safety Gate 每周高危消费品预警。</p>
-            <ul>
-              <li>Sources: <code>OPENFDA_FOOD</code>, <code>OPENFDA_DRUG</code>, <code>OPENFDA_DEVICE</code>, <code>FDA_WARNING_LETTER</code>, <code>EU_SAFETY_GATE</code></li>
-              <li>Normalized 11-field compliance record with severity class, hazard reason &amp; <code>snapshot_sha256</code></li>
-            </ul>
-          </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/us-eu-product-recall-warning-unified" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://github.com/PastLiiight/us-eu-recall-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub n8n Starter</a>
-          </div>
-        </div>
-        <div class="monitor-card">
-          <div>
-            <h3>SEC EDGAR Form D Startup Funding &amp; 8-K Material Events Feed</h3>
-            <p data-en>Queries official U.S. SEC EDGAR endpoints (<code>efts.sec.gov</code> &amp; Form D <code>primary_doc.xml</code>) to surface newly funded operating startups (filtering out pooled investment funds by default) and decoded Form 8-K corporate catalysts for Clay, n8n, and VC workflows.</p>
-            <p data-zh>直连美国证监会 SEC EDGAR 公开库，自动剔除对冲基金/SPV 噪音，提取刚融到钱的实体创业公司 Form D 融资额、高管名单及解码后的 Form 8-K 重大事件（并购/高管变动/安全事件）。</p>
-            <ul>
-              <li>Extracts <code>amount_sold_usd</code>, <code>investor_count</code>, <code>executives</code>, <code>industry</code> &amp; <code>signal_priority</code></li>
-              <li>SEC Fair Access paced in 128 MB RAM with zero proxies &amp; deduplicated <code>accession_number</code></li>
-            </ul>
-          </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/sec-formd-8k-deal-feed" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://github.com/PastLiiight/sec-formd-8k-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub n8n Starter</a>
-          </div>
-        </div>
-        <div class="monitor-card">
-          <div>
-            <h3>ClinicalTrials.gov Biotech &amp; Pharma Trial Diff Monitor</h3>
-            <p data-en>Queries the official <strong>U.S. NIH/NLM ClinicalTrials.gov v2 REST API</strong> to monitor Phase 2/3 biotech catalysts, halted trials (<code>why_stopped</code>), upcoming 90-day readouts, and newly posted clinical results — with <code>industryOnly</code> filtering in 128 MB RAM.</p>
-            <p data-zh>直连美国国立卫生研究院 ClinicalTrials.gov v2 官方接口，追踪 II/III 期创新药与生物医药催化事件、临床中止原因（<code>why_stopped</code>）、90 天内数据读出与新结果披露，支持一键过滤纯商业药企（<code>industryOnly</code>）。</p>
-            <ul>
-              <li>Outputs <code>nct_id</code>, <code>catalyst_signals</code>, <code>signal_priority</code>, <code>days_to_primary_completion</code> &amp; <code>snapshot_sha256</code></li>
-              <li>Built for biotech event-driven funds, pharma BD/licensing scouting &amp; CRO lead workflows</li>
-            </ul>
-          </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/clinicaltrials-biotech-diff" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://github.com/PastLiiight/clinicaltrials-biotech-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub n8n Starter</a>
-          </div>
-        </div>
-        <div class="monitor-card">
-          <div>
-            <h3>CISA KEV, GitHub GHSA &amp; EPSS Zero-Day Diff Monitor</h3>
-            <p data-en>Cross-correlates official <strong>CISA Known Exploited Vulnerabilities</strong>, <strong>GitHub Security Advisories</strong> (<code>npm</code>, <code>pip</code>, <code>go</code>, <code>maven</code>, <code>rust</code>, <code>actions</code>), and live <strong>FIRST.org EPSS</strong> 30-day exploit scores into one zero-proxy DevSecOps feed in 128 MB RAM.</p>
-            <p data-zh>交叉关联美国 <strong>CISA KEV 已知在野利用漏洞库</strong>、<strong>GitHub GHSA 供应链安全公告</strong>（覆盖 <code>npm</code>/<code>pip</code>/<code>go</code>/<code>maven</code>/<code>rust</code> 等）与 <strong>FIRST.org EPSS</strong> 实时 30 天利用概率，零代理极速输出去噪漏洞差异流。</p>
-            <ul>
-              <li>Joins <code>in_cisa_kev</code>, <code>known_ransomware_use</code>, <code>forensic_triage_required</code>, <code>epss_score</code> &amp; BOD 26-04 due dates</li>
-              <li>Zero-noise <code>snapshot_sha256</code> excludes daily EPSS jitter so Slack/SIEM/n8n fires only on real patch or KEV shifts</li>
-            </ul>
-          </div>
-          <div class="links">
-            <a class="primary-link" href="https://apify.com/zhengheee/cisa-kev-ghsa-cve-diff" target="_blank" rel="noopener noreferrer">Run on Apify →</a>
-            <span class="nav-notch" aria-hidden="true"></span>
-            <a href="https://github.com/PastLiiight/cisa-kev-ghsa-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub n8n Starter</a>
+          <div class="feed-card">
+            <div>
+              <h4>SEC 13D/13G Activist &amp; 13F-HR Whale Holdings Diff</h4>
+              <p data-en>Native structured XML parser for Schedule 13D/13G 5%+ activist stakes and 13F-HR institutional top holdings with event-driven signal scoring.</p>
+              <p data-zh>原生解析美国证监会 13D/13G 激进股东举牌与 13F-HR 百亿基金季报持仓变动，输出事件驱动优先级信号。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/sec-13d-13f-whale-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/sec-13d-13f-whale-diff-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/sec-13d-13f-whale-diff-starter/blob/main/LIVE-WHALE-FILINGS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
           </div>
         </div>
       </div>
+
+      <div class="suite-group" data-suite="lifesci">
+        <div class="suite-head">
+          <span class="suite-title"><span data-en>02 · Life Sciences &amp; Regulatory Trilogy</span><span data-zh>02 · 生命科学与医药监管三部曲</span></span>
+          <span class="suite-sub">Trial → Approval → Post-Market Safety</span>
+        </div>
+        <div class="feed-grid">
+          <div class="feed-card">
+            <div>
+              <h4>ClinicalTrials.gov Biotech &amp; Pharma Trial Diff</h4>
+              <p data-en>NIH/NLM v2 Phase 2/3 biotech catalysts, halted trials (<code>why_stopped</code>), 90-day readouts &amp; posted results with <code>industryOnly</code> filter.</p>
+              <p data-zh>直连 NIH v2 追踪 II/III 期临床试验催化、中止原因、90 天内读出与结果披露，支持仅看商业药企。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/clinicaltrials-biotech-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/clinicaltrials-biotech-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/clinicaltrials-biotech-n8n-starter/blob/main/LIVE-BIOTECH-CATALYSTS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div>
+              <h4>FDA 510(k), PMA &amp; Drugs@FDA Approvals Diff</h4>
+              <p data-en>Unifies openFDA 510(k) device clearances, Class III PMA approvals &amp; NDA/BLA/ANDA drug decisions with review-day metrics &amp; FDA letter PDFs.</p>
+              <p data-zh>整合 FDA 510(k) 医疗器械许可、III 类 PMA 审批与新药/仿制药获批记录，附审评天数与官方批文链接。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/fda-approvals-clearances-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/fda-approvals-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/fda-approvals-n8n-starter/blob/main/LIVE-FDA-APPROVALS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div>
+              <h4>US FDA &amp; EU Safety Gate Recalls &amp; Warnings</h4>
+              <p data-en>5 official feeds in one schema: openFDA Food, Drug &amp; Device recalls, FDA Warning Letters Solr feed &amp; EU Safety Gate weekly XML alerts.</p>
+              <p data-zh>五大官方安全源归一：美国 FDA 食/药/器械召回、FDA 警告信及欧盟 Safety Gate 高危消费品周报。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/us-eu-product-recall-warning-unified" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/us-eu-recall-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/us-eu-recall-n8n-starter/blob/main/LIVE-RECALLS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="suite-group" data-suite="cloudops">
+        <div class="suite-head">
+          <span class="suite-title"><span data-en>03 · Cloud, AI &amp; AppSec Ops</span><span data-zh>03 · 云基础设施、AI 价格与安全运维</span></span>
+          <span class="suite-sub">FinOps · Zero-Day Triage · LLM Failover</span>
+        </div>
+        <div class="feed-grid">
+          <div class="feed-card">
+            <div>
+              <h4>SaaS, Cloud &amp; AI API Pricing Diff Monitor</h4>
+              <p data-en>Sub-second SHA-256 pricing baselines &amp; line-level diffs across 25+ AI, cloud, e-commerce &amp; automation vendors via <code>api.pastlight.dev</code>.</p>
+              <p data-zh>毫秒级追踪 25+ AI、云厂商与 SaaS 公开定价页，输出精确行级变更差异与 SHA-256 指纹。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/saas-ai-pricing-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/ai-cloud-pricing-watch" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/ai-cloud-pricing-watch/blob/main/LIVE-PRICING-INDEX.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div>
+              <h4>CISA KEV, GitHub GHSA &amp; EPSS Zero-Day Diff</h4>
+              <p data-en>Cross-correlates CISA KEV active exploits, GitHub supply-chain advisories &amp; live FIRST.org EPSS scores with zero-jitter diff hashes.</p>
+              <p data-zh>交叉关联 CISA 在野漏洞、GitHub 供应链安全公告与 FIRST EPSS 实时利用概率，去噪触发应急告警。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/cisa-kev-ghsa-cve-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/cisa-kev-ghsa-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/cisa-kev-ghsa-n8n-starter/blob/main/LIVE-KEV-GHSA.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div>
+              <h4>AI &amp; Cloud Live Outage &amp; Failover Monitor</h4>
+              <p data-en>Concurrent monitor across 39 official Statuspage v2 APIs (OpenAI, Anthropic, Cloudflare, AWS-adjacent SaaS) with direct <code>routing_action</code> signals.</p>
+              <p data-zh>并发巡检 39 家 AI 与云服务官方状态页接口，直接给出健康分与主备路由切换信号，专为故障转移打造。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/ai-cloud-outage-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/ai-cloud-outage-diff-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/ai-cloud-outage-diff-starter/blob/main/LIVE-CLOUD-STATUS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="suite-group" data-suite="govcon">
+        <div class="suite-head">
+          <span class="suite-title"><span data-en>04 · GovCon, Tenders &amp; Federal Compliance</span><span data-zh>04 · 欧美政企招投标与联邦法规合规</span></span>
+          <span class="suite-sub">EU TED · UK FTS · USAspending · Federal Register</span>
+        </div>
+        <div class="feed-grid">
+          <div class="feed-card">
+            <div>
+              <h4>EU TED &amp; UK Find a Tender Procurement Diff</h4>
+              <p data-en>Direct zero-proxy monitor across EU TED v3 &amp; UK Find a Tender OCDS procurement notices, CPV codes, corrigenda &amp; deadline extensions.</p>
+              <p data-zh>直连欧盟 TED v3 与英国 Find a Tender 官方采购接口，统一输出 CPV 分类、预算与更正延期提醒。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/eu-uk-public-tender-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/eu-uk-tender-mcp-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/eu-uk-tender-mcp-n8n-starter/blob/main/LIVE-TENDERS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div>
+              <h4>US Federal Contract Awards &amp; Recompete Radar</h4>
+              <p data-en>USAspending.gov v2 newly obligated federal awards, NAICS targeting, prime-to-sub teaming signals &amp; 30–540 day recompete windows.</p>
+              <p data-zh>直连美国财政部 USAspending 接口，捕获百万/千万级新授标合同、分包合作线索与续标到期窗口。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/us-govcon-awards-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/us-govcon-awards-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/us-govcon-awards-n8n-starter/blob/main/LIVE-GOVCON-AWARDS.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div>
+              <h4>US Federal Register Compliance Deadlines Diff</h4>
+              <p data-en>EO 12866 significant final &amp; proposed rules across SEC, FDA, EPA, FTC, CFPB &amp; DOJ with exact effective dates &amp; comment-close countdowns.</p>
+              <p data-zh>追踪美国联邦公报重大终规/拟议法规及 SEC/FDA/EPA/CFPB 生效倒计时与公众评议截止日历。</p>
+            </div>
+            <div class="feed-links">
+              <a class="primary-link" href="https://apify.com/zhengheee/us-reg-compliance-diff" target="_blank" rel="noopener noreferrer">Apify →</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/us-reg-compliance-n8n-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <a href="https://github.com/PastLiiight/us-reg-compliance-n8n-starter/blob/main/LIVE-COMPLIANCE-DEADLINES.md" target="_blank" rel="noopener noreferrer">Live Index</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="tier-matrix">
         <div class="tier-col">
-          <div class="tier-tag">Apify Store<span>Self-Serve · Pay-Per-Event / Result</span></div>
+          <div class="tier-tag">Apify Store · 11-for-11<span>Self-Serve · Pay-Per-Event / Result</span></div>
           <ul>
-            <li>Instant API, MCP &amp; dataset access across all 6 live Actors</li>
+            <li>Instant API, MCP &amp; dataset access across all 11 live vertical Actors</li>
             <li>Zero proxy surcharge &amp; 128 MB RAM native fetch execution</li>
-            <li>6 matching open-source GitHub CLI, MCP &amp; n8n starter repos included</li>
+            <li>11 matching daily auto-updated GitHub CLI, MCP &amp; n8n starter repos</li>
             <li>Apify Store volume discounts on scheduled production pipelines</li>
           </ul>
         </div>
         <div class="tier-col pro-col">
           <div class="tier-tag">Private Managed Watchlists<span>$199–$299/mo · Custom Scope</span></div>
           <ul>
-            <li>Custom competitor pricing/ToS matrices or EU/UK CPV bid briefings ($199/mo)</li>
-            <li>Dedicated FDA/EU recalls, ClinicalTrials.gov biotech, or SBOM/CISA zero-day alerts ($299/mo)</li>
+            <li>Custom competitor pricing/ToS matrices or EU/UK/US GovCon bid briefings ($199/mo)</li>
+            <li>Dedicated SEC 13D/13F, FDA/ClinicalTrials, or SBOM/CISA zero-day feeds ($299/mo)</li>
             <li>Daily verified SHA-256 digests to Slack, PagerDuty, Email, Clay, or Webhook</li>
             <li>Raw Markdown &amp; JSON evidence archive with zero vendor lock-in</li>
           </ul>
         </div>
       </div>
       <div class="links">
-        <a class="primary-link" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer"><span data-en>Browse All 6 Actors on Apify Store →</span><span data-zh>查看 Apify 商店全部 6 款数据引擎 →</span></a>
+        <a class="primary-link" href="https://apify.com/zhengheee" target="_blank" rel="noopener noreferrer"><span data-en>Browse All 11 Actors on Apify Store →</span><span data-zh>查看 Apify 商店全部 11 款数据商品 →</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://github.com/PastLiiight" target="_blank" rel="noopener noreferrer"><span data-en>GitHub 11-for-11 OSS Matrix</span><span data-zh>GitHub 11 对 11 开源索引</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="mailto:he2619522@gmail.com?subject=Custom%20Private%20Data%20Watchlist"><span data-en>Request Custom Private Watchlist</span><span data-zh>定制私有盯盘与告警简报</span></a>
+      </div>
+    </section>
+
+    <section class="product" id="jetbrains">
+      <div class="product-head">
+        <div class="product-title">
+          <h2 data-en>JetBrains Plugin Family (5 Local-First Tools + Zero-Port MCP)</h2>
+          <h2 data-zh>JetBrains 离线商业插件家族（5 款本地工具 + 零端口 MCP）</h2>
+          <a class="status-pill" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer"><span data-en>2 Live · 3 In Review</span><span data-zh>2 款已上架 · 3 款审核中</span></a>
+        </div>
+        <span class="price" data-en>100% Offline · Zero Telemetry · Zero HTTP Ports · 30-Day Pro Trial</span>
+        <span class="price" data-zh>100% 纯离线 · 零遥测 · 零端口 stdio MCP · 专业版 30 天免费试用</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Five deterministic engineering gates running natively inside IntelliJ Platform 2025.1+ IDEs and exposing zero-port <code>stdio</code> MCP servers for Claude Code, Cursor, Codex, and Junie — zero cloud uploads, zero secrets in <code>.mcp.json</code>.</p>
+      <p data-zh>五款运行于 IntelliJ Platform 2025.1+ 全系 IDE 内部的纯本地工程门禁，全系自带零端口 <code>stdio</code> MCP 服务供 AI 编程助手直调——源码与日志永不离机，项目配置文件零明文密钥。</p>
+      <div class="jb-roster">
+        <a class="jb-tile live" href="#logsieve">
+          <strong>LogSieve</strong>
+          <span data-en>2GB log triage &amp; burst root-cause MCP</span>
+          <span data-zh>2GB 日志排障与首发根因 MCP</span>
+          <em>Live · $15 / $45 yr</em>
+        </a>
+        <a class="jb-tile live" href="#cyclecut">
+          <strong>CycleCut</strong>
+          <span data-en>Java/Kotlin cycle &amp; cut-edge planner</span>
+          <span data-zh>循环依赖解耦与内存模拟</span>
+          <em>Live · $29 / $79 yr</em>
+        </a>
+        <a class="jb-tile" href="#diffvise">
+          <strong>DiffVise</strong>
+          <span data-en>Pre-commit AI patch &amp; supply-chain gate</span>
+          <span data-zh>AI 补丁安全与供应链门禁</span>
+          <em>In Review · $29 / $79 yr</em>
+        </a>
+        <a class="jb-tile" href="#schemabrace">
+          <strong>SchemaBrace</strong>
+          <span data-en>Zero-downtime SQL lock &amp; ORM N+1 gate</span>
+          <span data-zh>零停机 SQL 锁表与 N+1 门禁</span>
+          <em>In Review · $29 / $79 yr</em>
+        </a>
+        <a class="jb-tile" href="#burnvalve">
+          <strong>BurnValve</strong>
+          <span data-en>Cloud FinOps &amp; AI/LLM spend-leak gate</span>
+          <span data-zh>云成本与大模型防烧钱门禁</span>
+          <em>In Review · $29 / $79 yr</em>
+        </a>
+      </div>
+    </section>
+
+    <section class="product" id="jetbrains-gates">
+      <div class="product-head">
+        <div class="product-title">
+          <h2 data-en>Pre-Commit Security, Migration &amp; FinOps Gates</h2>
+          <h2 data-zh>提交前安全、数据库零停机与云成本防烧钱三连门禁</h2>
+          <a class="status-pill review" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer">In Marketplace Review</a>
+        </div>
+        <span class="price">Free core + stdio MCP · Pro $29/yr Ind / $79/yr Org (30-day trial)</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="gate-grid">
+        <div class="gate-card" id="diffvise">
+          <div>
+            <div class="gate-card-head">
+              <h3>DiffVise — AI Patch Audit &amp; Supply-Chain Gate</h3>
+              <a class="status-pill review" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer">In Marketplace Review</a>
+            </div>
+            <p data-en>Local pre-commit firewall built for AI-assisted diffs across all JetBrains 2025.1+ IDEs: catches leaked credentials, hallucinated packages, RLS bypasses, silent error-swallowing, and copyleft drift before commit.</p>
+            <p data-zh>专为 AI 辅助编码提交打造的纯本地安全防火墙：在提交前拦截泄露密钥、AI 幻觉依赖包投毒、SQL/RLS 权限绕过、空异常吞错与强传染开源协议漂移。</p>
+            <div class="shot-frame">
+              <img class="shot-light" src="./assets/diffvise-light.png" alt="DiffVise light mode IDE interface showing secret leak, AI slopsquatting, and RLS audit findings" width="1280" height="800" loading="lazy" decoding="async" />
+              <img class="shot-dark" src="./assets/diffvise-dark.png" alt="DiffVise dark mode IDE interface showing secret leak, AI slopsquatting, and RLS audit findings" width="1280" height="800" loading="lazy" decoding="async" />
+            </div>
+            <ul>
+              <li><strong>5 Local Audit Pillars</strong>: secret redaction (<code>sk_live_</code>, <code>service_role</code>, AWS/PEM/JWT), AI slopsquatting across <code>package.json</code>/<code>pyproject.toml</code>/<code>build.gradle</code>/<code>go.mod</code>, SQL/RLS/TLS bypass, silent <code>catch</code> stubs &amp; AGPL/SSPL drift.</li>
+              <li><strong>Zero-Port Stdio MCP</strong>: <code>audit_git_diff</code>, <code>check_dependencies_diff</code>, <code>freeze_audit_baseline</code> &amp; SARIF 2.1.0 / strict-CSP HTML exports.</li>
+            </ul>
+          </div>
+          <div class="gate-meta">
+            <span>Free core · Pro $29/yr Ind / $79/yr Org · ID #37455</span>
+            <a class="primary-link" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer">Vendor Hub →</a>
+          </div>
+        </div>
+
+        <div class="gate-card" id="schemabrace">
+          <div>
+            <div class="gate-card-head">
+              <h3>SchemaBrace — Zero-Downtime Migration &amp; Lock Gate</h3>
+              <a class="status-pill review" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer">In Marketplace Review</a>
+            </div>
+            <p data-en>Grades Flyway, Liquibase, Prisma, Supabase, Alembic, Django &amp; Rails SQL migrations by real lock blast radius and generates Expand-Contract zero-downtime SQL rewrites locally.</p>
+            <p data-zh>精准评估 Flyway、Liquibase、Prisma、Supabase、Alembic 与 Rails 数据库迁移的锁表爆炸半径，自动生成零停机分阶段安全 SQL 改写并拦截 ORM N+1 隐患。</p>
+            <div class="shot-frame">
+              <img class="shot-light" src="./assets/schemabrace-light.png" alt="SchemaBrace light mode IDE interface showing table-lock blast radius and Expand-Contract SQL rewrite plan" width="1280" height="800" loading="lazy" decoding="async" />
+              <img class="shot-dark" src="./assets/schemabrace-dark.png" alt="SchemaBrace dark mode IDE interface showing table-lock blast radius and Expand-Contract SQL rewrite plan" width="1280" height="800" loading="lazy" decoding="async" />
+            </div>
+            <ul>
+              <li><strong>Lock &amp; Expand-Contract Engine</strong>: catches <code>ACCESS EXCLUSIVE</code>/<code>SHARE</code> scans, missing <code>lock_timeout</code>, unsafe <code>ADD COLUMN NOT NULL</code>, destructive DDL, missing Postgres RLS &amp; ORM N+1 loops.</li>
+              <li><strong>7-Tool Zero-Port MCP</strong>: <code>audit_migrations_diff</code>, <code>check_schema_lock_risk</code>, <code>plan_zero_downtime_rewrite</code> &amp; SARIF/HTML exports.</li>
+            </ul>
+          </div>
+          <div class="gate-meta">
+            <span>Free core · Pro $29/yr Ind / $79/yr Org · ID #37458</span>
+            <a class="primary-link" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer">Vendor Hub →</a>
+          </div>
+        </div>
+
+        <div class="gate-card wide" id="burnvalve">
+          <div>
+            <div class="gate-card-head">
+              <h3>BurnValve — Cloud FinOps, AI/LLM Spend Gate &amp; MCP</h3>
+              <a class="status-pill review" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer">In Marketplace Review</a>
+            </div>
+            <p data-en>Local-first FinOps &amp; AI spend-leak pre-commit gate catching runaway LLM token loops, prompt-cache busting, cloud IaC cost bombs, and serverless self-trigger traps before a single bill spikes — 100% offline with zero-port stdio MCP and <code>.burnvalve.yml</code> budget caps.</p>
+            <p data-zh>面向大模型调用与云基础设施的提交前防烧钱门禁：在代码合入前精准拦下 AI 失控循环、无上限 token/重试、提示词缓存失效、Terraform/K8s 天价资源配置与无服务器自触发账单炸弹，全离线附带零端口 MCP。</p>
+            <ul>
+              <li><strong>AI/LLM Runaway Loops</strong>: flags unguarded loop calls (<code>BV-AI-LOOP-CALL</code>), missing <code>max_tokens</code>, missing timeouts &amp; unbounded retries.</li>
+              <li><strong>Model Tier &amp; Prompt Cache Waste</strong>: detects legacy high-cost model pins &amp; dynamic prefix cache-busting patterns.</li>
+              <li><strong>Cloud IaC Cost Bombs</strong>: catches oversized compute instances, stray NAT gateways, infinite CloudWatch logs, missing S3 lifecycles &amp; unbounded K8s replicas/limits.</li>
+              <li><strong>Serverless &amp; Data Scan Traps</strong>: intercepts recursive Lambda/S3 self-triggers, maxed memory defaults, full table scans &amp; custom <code>.burnvalve.yml</code> monthly USD ceilings.</li>
+            </ul>
+          </div>
+          <div class="gate-meta">
+            <span>Free core + stdio MCP · Pro $29/yr Ind / $79/yr Org (30-day trial)</span>
+            <a class="primary-link" href="https://plugins.jetbrains.com/vendor/past-light" target="_blank" rel="noopener noreferrer">Track Release on JetBrains Vendor Hub →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -966,8 +1385,8 @@ redaction_enforced: true · scrubbed: 19</pre>
 
     <footer>
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
-      <span data-en>Past Light · Deterministic Tools, Data Feeds &amp; Commercial Engineering</span>
-      <span data-zh>Past Light · 确定性开发工具、商业数据流与高毛利工程交付</span>
+      <span data-en>Past Light · 5 JetBrains Plugins, 11-for-11 Data Matrix &amp; Commercial Engineering</span>
+      <span data-zh>Past Light · 5 款 JetBrains 插件、11 对 11 数据矩阵与高毛利工程交付</span>
       <span class="footer-links">
         <a href="./ai-rescue.html">AI Rescue</a>
         <span class="nav-notch" aria-hidden="true"></span>
@@ -976,6 +1395,10 @@ redaction_enforced: true · scrubbed: 19</pre>
         <a href="./ada-audit.html">Shopify ADA</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./checkout-guard.html">Checkout</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./map-guard.html">MAP</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://www.youtube.com/@PastLiiight" target="_blank" rel="noopener noreferrer">YouTube</a>
         <span class="nav-notch" aria-hidden="true"></span>
@@ -1016,8 +1439,8 @@ redaction_enforced: true · scrubbed: 19</pre>
     if (btnEn) btnEn.classList.toggle("active", lang === "en");
     if (btnZh) btnZh.classList.toggle("active", lang === "zh");
     document.title = lang === "zh"
-      ? "Past Light — JetBrains 插件、6 款 Apify 数据流、AI 应用加固、PDF/UA 与电商工程"
-      : "Past Light — JetBrains Plugins, 6 Live Apify Data Feeds, AI Rescue, PDF/UA & Commerce Engineering";
+      ? "Past Light — 5 款 JetBrains 插件、11 对 11 Apify 数据矩阵与工程服务"
+      : "Past Light — 5 JetBrains Plugins, 11-for-11 Apify Data Feeds, AI Rescue, PDF/UA & Commerce Engineering";
     syncThemeLabel();
   }
   function setLang(lang) {
@@ -1050,6 +1473,17 @@ redaction_enforced: true · scrubbed: 19</pre>
         { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
       );
     }).catch(function () {});
+  });
+  var suiteTabs = document.querySelectorAll("[data-suite-filter]");
+  var suiteGroups = document.querySelectorAll("[data-suite]");
+  suiteTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var target = tab.getAttribute("data-suite-filter");
+      suiteTabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
+      suiteGroups.forEach(function (g) {
+        g.hidden = target !== "all" && g.getAttribute("data-suite") !== target;
+      });
+    });
   });
   var copyButtons = document.querySelectorAll("[data-copy-target]");
   copyButtons.forEach(function (button) {
