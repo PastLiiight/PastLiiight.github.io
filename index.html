@@ -894,9 +894,130 @@
     padding: 0;
   }
   .jb-pick-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .router-sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 22px 24px 24px;
+    margin-bottom: 22px;
+  }
+  .router-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .router-head h2 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .router-sub {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--subtle);
+  }
+  .router-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 8px;
+    margin: 12px 0 16px;
+    user-select: none;
+  }
+  .router-tab {
+    appearance: none;
+    text-align: left;
+    background: var(--trough);
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 5px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .router-tab .rt-num {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--subtle);
+    letter-spacing: 0.04em;
+  }
+  .router-tab .rt-label {
+    font-family: var(--sans);
+    font-size: 12.8px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.32;
+  }
+  .router-tab.active {
+    background: var(--surface);
+    box-shadow: var(--shadow-lift);
+    border-bottom-color: var(--accent);
+  }
+  .router-tab.active .rt-num { color: var(--accent); font-weight: 700; }
+  .router-pane[hidden] { display: none; }
+  .router-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 10px;
+  }
+  .route-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--trough);
+    border-radius: 5px;
+    padding: 12px 13px;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 120ms var(--ease), transform 105ms var(--ease);
+  }
+  .route-item:hover {
+    border-bottom-color: var(--accent);
+    color: var(--ink);
+  }
+  .route-item strong {
+    font-size: 13.2px;
+    color: var(--ink);
+    line-height: 1.32;
+  }
+  .route-item span {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .route-item .route-price {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--subtle);
+    margin-top: 2px;
+  }
+  .route-item.accent-route {
+    border-left: 2.5px solid var(--accent);
+  }
+  .router-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--subtle);
+  }
   @media (max-width: 640px) {
     .wrap { padding: 24px 14px 56px; }
     .product { padding: 18px 16px 20px; }
+    .router-sheet { padding: 18px 14px 18px; }
     h1 { font-size: 23px; }
   }
 </style>
@@ -906,6 +1027,10 @@
     <header>
       <a class="brand" href="./">Past Light</a>
       <nav aria-label="Primary navigation">
+        <a href="#buyer-router"><span data-en>Tracks</span><span data-zh>选通道</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./intelligence.html"><span data-en>Intelligence</span><span data-zh>专精情报</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="#jetbrains"><span data-en>JetBrains (8)</span><span data-zh>插件 (8)</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="#data-monitors"><span data-en>Data (16)</span><span data-zh>数据 (16)</span></a>
@@ -939,8 +1064,247 @@
       <div class="fact"><strong data-en>8/8 JetBrains Live</strong><strong data-zh>8/8 JetBrains 全上架</strong><span data-en>Stdio MCP · 6 Free MIT Actions</span><span data-zh>零端口 MCP · 6 款免费 Action</span></div>
       <div class="fact"><strong data-en>16 Daily Data Feeds</strong><strong data-zh>16 套每日实况数据仓</strong><span data-en>5 Apify Live · 50 SEO Tasks</span><span data-zh>5 款 Apify · 50 个公开示例页</span></div>
       <div class="fact"><strong data-en>3 Free Local Checkers</strong><strong data-zh>3 款免费本地自查</strong><span data-en>0-Upload RLS, AI Citation &amp; PDF/UA</span><span data-zh>零上传 RLS、AI 引用与 PDF/UA</span></div>
-      <div class="fact"><strong data-en>Engineering &amp; Films</strong><strong data-zh>工程整改与宣传片</strong><span data-en>Agency $390/site · 60fps Showreel</span><span data-zh>代理商白标 $390 · 60 帧大片</span></div>
+      <div class="fact"><strong data-en>4 Buyer Tracks</strong><strong data-zh>四大专精业务通道</strong><span data-en>Outbound · Agencies · Intel · Dev</span><span data-zh>出海 · 白标 · 情报 · 离线开发工具</span></div>
     </div>
+
+    <section class="router-sheet" id="buyer-router" aria-labelledby="router-title">
+      <div class="router-head">
+        <h2 id="router-title">
+          <span data-en>Select Your Track — Direct 3-Second Router</span>
+          <span data-zh>选择您的业务通道 — 3 秒直达对应方案</span>
+        </h2>
+        <span class="router-sub" data-en>4 focused buyer tracks · Zero clutter · Direct pricing</span>
+        <span class="router-sub" data-zh>按买家角色精准分流 · 拒绝信息堆砌 · 明码标价直达</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="router-tabs" role="tablist" aria-label="Buyer tracks">
+        <button type="button" class="router-tab" role="tab" aria-selected="false" data-route-tab="outbound">
+          <span class="rt-num">01 · RMB DIRECT</span>
+          <span class="rt-label" data-en>China Outbound &amp; Global Expos</span>
+          <span class="rt-label" data-zh>中国出海与国际大展急单（人民币直收）</span>
+        </button>
+        <button type="button" class="router-tab active" role="tab" aria-selected="true" data-route-tab="agencies">
+          <span class="rt-num">02 · WHITE-LABEL</span>
+          <span class="rt-label" data-en>US Agencies &amp; Fractional CTOs</span>
+          <span class="rt-label" data-zh>美国代理商与前 CTO 白标代工</span>
+        </button>
+        <button type="button" class="router-tab" role="tab" aria-selected="false" data-route-tab="intelligence">
+          <span class="rt-num">03 · PRIMARY RECORDS</span>
+          <span class="rt-label" data-en>Specialized Intelligence Dossiers</span>
+          <span class="rt-label" data-zh>专精情报卷宗（能源 · 生物医药 · 合规）</span>
+        </button>
+        <button type="button" class="router-tab" role="tab" aria-selected="false" data-route-tab="devtools">
+          <span class="rt-num">04 · OFFLINE SUITE</span>
+          <span class="rt-label" data-en>Local-First Developer Tools</span>
+          <span class="rt-label" data-zh>离线开发者工具（8 插件 + 3 自检）</span>
+        </button>
+      </div>
+
+      <div class="router-pane" data-route-pane="outbound" hidden>
+        <div class="router-grid">
+          <a class="route-item accent-route" href="./ces-2027.html">
+            <strong data-en>CES 2027 48h Booth Armory</strong>
+            <strong data-zh>CES 2027 48 小时登机前加急包</strong>
+            <span data-en>60fps silent-readable booth loop + 0.18s LVCC QR Press Kit</span>
+            <span data-zh>60 帧展位循环大片 + LVCC 弱网 0.18s 扫码 Press Kit</span>
+            <span class="route-price">¥4,999–¥14,800 · 数电普票</span>
+          </a>
+          <a class="route-item accent-route" href="./brand-launch-cn.html">
+            <strong data-en>Outbound Brand Growth &amp; EcoVadis</strong>
+            <strong data-zh>中国品牌出海商业增长与 EcoVadis 建库</strong>
+            <span data-en>Overseas distributors, zero-Chinglish Amazon/KS copy, Expo packs &amp; EcoVadis ESG vaults</span>
+            <span data-zh>海外经销商名录、零中式英语详情、大展招商包与出口工厂 EcoVadis 佐证建库</span>
+            <span class="route-price">¥4,999–¥16,800 · 顾问白标 ¥2,999 起</span>
+          </a>
+          <a class="route-item" href="./hardware-guide.html">
+            <strong data-en>Hardware Anti-Return QR Manual</strong>
+            <strong data-zh>智能硬件防退货扫码 H5 手册</strong>
+            <span data-en>Native English QSG + zero-rent QR troubleshooting tree + 60fps setup film</span>
+            <span data-zh>母语英文纸质卡 + 永久零月租扫码排障 H5 + 60 帧安装指引片</span>
+            <span class="route-price">¥6,800–¥19,800 买断 · 72h</span>
+          </a>
+          <a class="route-item" href="./launch-film.html">
+            <strong data-en>60fps Launch Films &amp; Dubbing</strong>
+            <strong data-zh>60 帧发布大片与出海多语配音</strong>
+            <span data-en>Native 60fps HTML5 showreel + off-platform voice-cloned dubbing</span>
+            <span data-zh>60 帧实机混剪宣传片 + 跨平台独立母版术语锁定多语配音</span>
+            <span class="route-price">¥3,999–¥12,000 / $590–$1,800</span>
+          </a>
+        </div>
+        <div class="router-foot">
+          <span data-en>50% RMB deposit (WeChat / Alipay / Wire) · Official China Tax Bureau e-Fapiao</span>
+          <span data-zh>微信/支付宝/对公 50% 定金开工 · 支持国内正规数电普票</span>
+          <a href="./brand-launch-cn.html"><span data-en>Open Full CN Outbound Hub →</span><span data-zh>进入完整出海非代码专页 →</span></a>
+        </div>
+      </div>
+
+      <div class="router-pane" data-route-pane="agencies">
+        <div class="router-grid">
+          <a class="route-item accent-route" href="./tech-dd.html">
+            <strong data-en>48h Pre-LOI SaaS Tech DD</strong>
+            <strong data-zh>48 小时并购前 SaaS 技术尽调</strong>
+            <span data-en>8 deterministic code gates + human triage for Acquire.com buyers &amp; fractional CTOs</span>
+            <span data-zh>面向 Search Fund 与独立 CTO：8 大引擎红旗预扫 + 交割后成本估算</span>
+            <span class="route-price">$950 CTO White-Label · $1,290–$1,950</span>
+          </a>
+          <a class="route-item accent-route" href="./shopify-functions.html">
+            <strong data-en>Shopify Scripts → Functions</strong>
+            <strong data-zh>Shopify Scripts 退场买断迁移</strong>
+            <span data-en>Zero-rent Wasm Shopify Functions before June 30, 2026 shutdown + 20 cart checks</span>
+            <span data-zh>2026-06-30 停服前平滑重写零月租原生 Wasm Functions</span>
+            <span class="route-price">$1,190 Agency · $1,490–$2,490</span>
+          </a>
+          <a class="route-item accent-route" href="./jan-2027-cutoff.html">
+            <strong data-en>Jan 2027 Mandatory Cutoffs</strong>
+            <strong data-zh>2027 年 1 月强制断代急救</strong>
+            <span data-en>CA visible Sec-GPC: 1 confirmation + Shopify Jan 1/15 Expiring Tokens &amp; IP Allowlist</span>
+            <span data-zh>加州可见 GPC 回执 + Shopify 过期令牌与 IP 白名单防下架</span>
+            <span class="route-price">$490/store Agency · $790–$1,800</span>
+          </a>
+          <a class="route-item" href="./podcast-clips.html">
+            <strong data-en>Minimalist B2B Podcast Clips</strong>
+            <strong data-zh>B2B 极简数据卡片播客切片</strong>
+            <span data-en>3 live 24s 1080×1920 Economist-style samples + founder LinkedIn posts</span>
+            <span data-zh>直看 3 条 24 秒竖屏样片 + 高管领英配文 + 可选多语配音</span>
+            <span class="route-price">$750 Pilot · $1,500–$2,200/mo</span>
+          </a>
+          <a class="route-item" href="./interactive-demo.html">
+            <strong data-en>Buyout Interactive Sandboxes</strong>
+            <strong data-zh>买断制交互式 HTML5 产品沙盒</strong>
+            <span data-en>Live 8-step clickable HTML5 tours replacing $6K–$14K/yr Navattic rent</span>
+            <span data-zh>8 步可点击自托管沙盒，永久平替 Navattic/Storylane 高额年费</span>
+            <span class="route-price">$890–$2,190 Buyout</span>
+          </a>
+          <a class="route-item" href="./roi-calculator.html">
+            <strong data-en>B2B ROI Calculator + CFO PDF</strong>
+            <strong data-zh>买断制 B2B ROI 计算器 + PDF</strong>
+            <span data-en>Self-hosted interactive quote/ROI engine with 1-click browser CFO PDF export</span>
+            <span data-zh>纯前端多变量测算 + 一键导出高管 PDF 报告，支持代理商白标</span>
+            <span class="route-price">$1,190 Agency · $1,490–$3,500</span>
+          </a>
+          <a class="route-item" href="./scorm-training.html">
+            <strong data-en>Zero-Rent WCAG SCORM Courses</strong>
+            <strong data-zh>零订阅无障碍 SCORM 课件买断</strong>
+            <span data-en>SCORM 1.2/2004 HTML5 source tested on SCORM Cloud — zero Articulate rent</span>
+            <span data-zh>通过 SCORM Cloud 验收的 WCAG 2.1 AA 互动课件源码买断</span>
+            <span class="route-price">$1,290–$2,990 Buyout</span>
+          </a>
+          <a class="route-item" href="./trust-center.html">
+            <strong data-en>72h HECVAT &amp; $0/mo Trust Center</strong>
+            <strong data-zh>72h HECVAT 救火与零月租信任中心</strong>
+            <span data-en>Evidence-grounded questionnaire drafts + static Trust Center replacing Vanta rent</span>
+            <span data-zh>100% 溯源问卷底稿 + 零月租静态安全信任中心</span>
+            <span class="route-price">$790 · $1,490 · $2,400</span>
+          </a>
+        </div>
+        <div class="router-foot">
+          <span data-en>Zero Past Light branding on wholesale tiers · Direct B2B invoice &amp; NDA ready</span>
+          <span data-zh>白标档位全程去品牌交付 · 支持 NDA 与直接对公账单</span>
+          <a href="#b2b-guards"><span data-en>Browse All Commercial Offers ↓</span><span data-zh>浏览全部商业服务清单 ↓</span></a>
+        </div>
+      </div>
+
+      <div class="router-pane" data-route-pane="intelligence" hidden>
+        <div class="router-grid">
+          <a class="route-item accent-route" href="./intelligence.html">
+            <strong data-en>Energy, Biotech &amp; Prior-Art Dossiers</strong>
+            <strong data-zh>算力审批 · 生物医药法证 · 在先技术检索</strong>
+            <span data-en>US Data Center/BESS county records, US-EU-CN GLP-1 trial forensics &amp; Pre-Mold/APEX matrices</span>
+            <span data-zh>美国县级数据中心暂停令、美欧中临床终止法证与开模前/APEX 公开文献矩阵</span>
+            <span class="route-price">$590–$2,490 · ¥3,999–¥16,800</span>
+          </a>
+          <a class="route-item" href="./briefings.html">
+            <strong data-en>Monday Trigger CSV Briefings</strong>
+            <strong data-zh>每周一融资与 FDA 热线索 CSV</strong>
+            <span data-en>35 verified US operating startups ($295M Form D) + 206 FDA 510(k)/PMA clearances</span>
+            <span data-zh>去噪美国实体初创融资 + FDA 器械获批含具名联系人 CSV 直供</span>
+            <span class="route-price">Free Issue #001 · $199–$499/mo</span>
+          </a>
+          <a class="route-item" href="./ada-audit.html">
+            <strong data-en>Shopify ADA &amp; AI Catalog Rescue</strong>
+            <strong data-zh>Shopify 原生无障碍与 AI 目录清洗</strong>
+            <span data-en>Native Liquid WCAG 2.1 AA fixes (zero overlays) + Alexa/ChatGPT Shopping JSON-LD</span>
+            <span data-zh>原生修改 Liquid 主题达标 WCAG 2.1 AA，拒绝廉价遮罩插件</span>
+            <span class="route-price">$349–$3,500 · $390/site Agency</span>
+          </a>
+          <a class="route-item" href="./pdf-accessibility.html">
+            <strong data-en>PDF/UA &amp; Title II Remediation</strong>
+            <strong data-zh>PDF/UA 与 ADA Title II 文档整改</strong>
+            <span data-en>PAC 2026 &amp; NVDA verified PDF/UA-1 tagging + semantic WCAG HTML5 conversion</span>
+            <span data-zh>攻克复杂表格与报告的 PDF/UA-1 标签整改与无障碍 HTML5 重构</span>
+            <span class="route-price">$390 Express · $1,200–$2,400</span>
+          </a>
+          <a class="route-item" href="./ai-rescue.html">
+            <strong data-en>AI-App 72h Security Hardening</strong>
+            <strong data-zh>AI 应用 72 小时生产安全加固</strong>
+            <span data-en>Lovable/Cursor/Supabase RLS lockdown, key scrubbing &amp; Stripe webhook signing</span>
+            <span data-zh>修补 Supabase 行级权限漏洞、泄露密钥与未签名支付回调</span>
+            <span class="route-price">$390 Blueprint · $1,800–$3,500</span>
+          </a>
+          <a class="route-item" href="./ai-citation.html">
+            <strong data-en>AI Search &amp; Shopping Citation Fix</strong>
+            <strong data-zh>AI 搜索与购物底层引用工程</strong>
+            <span data-en>48h robots.txt, zero-JS HTML, /llms.txt, Schema.org &amp; /api/mcp engineering</span>
+            <span data-zh>48 小时修通 AI 爬虫、零脚本正文、llms.txt 与商品结构化图谱</span>
+            <span class="route-price">$490–$1,200 · $390/site Agency</span>
+          </a>
+        </div>
+        <div class="router-foot">
+          <span data-en>Factual public-records &amp; engineering execution ONLY — not legal, medical, or investment advice</span>
+          <span data-zh>严守客观事实检索与纯工程交付边界——非法律、医疗或投资建议</span>
+          <a href="./intelligence.html"><span data-en>Inspect Live Loudoun &amp; GLP-1 Sample PDFs →</span><span data-zh>查看数据中心与 GLP-1 实测样卷 →</span></a>
+        </div>
+      </div>
+
+      <div class="router-pane" data-route-pane="devtools" hidden>
+        <div class="router-grid">
+          <a class="route-item accent-route" href="#team-invoice">
+            <strong data-en>Team Licensing &amp; MCP Docker</strong>
+            <strong data-zh>团队商业开票与私有 MCP Docker</strong>
+            <span data-en>Direct B2B Team Invoice, custom YAML/RE2 rules &amp; VPC Streamable-HTTP MCP Docker</span>
+            <span data-zh>直接 B2B 开票、定制规则包与企业内网 Streamable-HTTP MCP 网关</span>
+            <span class="route-price">$490 Rules · $1,800–$3,500 Docker</span>
+          </a>
+          <a class="route-item accent-route" href="#jetbrains">
+            <strong data-en>8 Live JetBrains Plugins + 6 Actions</strong>
+            <strong data-zh>8/8 全上架 JetBrains 插件 + 6 款 Action</strong>
+            <span data-en>LogSieve, CycleCut, DiffVise, SchemaBrace, BurnValve, SpecCinch, PiiWeir, FaultChoke</span>
+            <span data-zh>全离线零遥测 IDE 门禁 + 零端口 stdio MCP + 免费 MIT GitHub Action</span>
+            <span class="route-price">Free Core + MCP · Pro $15–$79/yr</span>
+          </a>
+          <a class="route-item" href="./pdf-check.html">
+            <strong data-en>Free 0-Upload PDF/UA Checker</strong>
+            <strong data-zh>免费零上传 PDF/UA 无障碍体检</strong>
+            <span data-en>200ms browser-RAM audit for /StructTreeRoot, /Lang, /Alt &amp; Canva export traps</span>
+            <span data-zh>200 毫秒纯本地浏览器内存查标签树、语言与导出陷阱</span>
+            <span class="route-price">Free · 0 Bytes Uploaded</span>
+          </a>
+          <a class="route-item" href="./rls-check.html">
+            <strong data-en>Free 0-Upload Supabase RLS Checker</strong>
+            <strong data-zh>免费零上传 Supabase RLS 安全自查</strong>
+            <span data-en>1ms browser-local scanner for missing RLS, USING(true), service_role &amp; locking SQL</span>
+            <span data-zh>1 毫秒扫描 SQL 迁移、密钥泄漏与锁表语句并生成加固补丁</span>
+            <span class="route-price">Free · 0 Bytes Uploaded</span>
+          </a>
+          <a class="route-item" href="./ai-check.html">
+            <strong data-en>Free 0-Upload AI Citation Checker</strong>
+            <strong data-zh>免费零上传 AI 引用与购物图谱体检</strong>
+            <span data-en>Audit robots.txt AI bots, zero-JS HTML, commerce JSON-LD &amp; Shopify /api/mcp</span>
+            <span data-zh>本地排查 AI 爬虫拦截、零脚本正文留存与电商政策结构化补丁</span>
+            <span class="route-price">Free · 0 Bytes Uploaded</span>
+          </a>
+        </div>
+        <div class="router-foot">
+          <span data-en>100% local execution · Zero source code uploaded · Zero telemetry</span>
+          <span data-zh>100% 本地离线运行 · 源码与文件零上传 · 零遥测</span>
+          <a href="#data-monitors"><span data-en>Explore 16 Daily Open-Source Data Feeds ↓</span><span data-zh>查看 16 套每日开源数据仓 ↓</span></a>
+        </div>
+      </div>
+    </section>
 
     <div class="jb-banner">
       <div>
@@ -998,6 +1362,23 @@
         </div>
       </div>
       <div class="guards-grid">
+        <div class="guard-card featured">
+          <div>
+            <h3 data-en>Specialized Public-Records Intelligence Dossiers (Energy · Biotech · Prior-Art)</h3>
+            <h3 data-zh>专精一手公开记录情报卷宗（美国数据中心审批 · 美欧中生物医药法证 · 在先技术检索）</h3>
+            <p data-en>Primary-source 48–72h dossiers with clickable official citations and UTF-8-BOM CSV matrices: US AI Data Center &amp; BESS county moratorium/permitting records (Loudoun VA live sample), US-EU-China GLP-1 &amp; clinical failed-trial forensics (24 live NCT/ChiCTR/CTR trials), and Pre-Mold / Amazon APEX technical prior-art matrices. Factual indexing only — not legal, medical, or investment advice.</p>
+            <p data-zh>48–72 小时交付带官方档案直链与 UTF-8-BOM CSV 矩阵的一手公开情报卷宗：美国县级 AI 数据中心/储能暂停令核查、美欧中跨注册库 GLP-1 与临床终止试验法证（JPM 2027 BD 专配）、开模前与亚马逊 APEX 公开在先技术要素检索（纯客观事实检索，非法律/医疗/投资建议）。</p>
+          </div>
+          <div class="guard-meta" data-en>$990/county Data Center · $1,290–$2,490 Biotech (¥6,800–¥16,800) · ¥3,999–¥8,999 Prior-Art</div>
+          <div class="guard-meta" data-zh>$990/县 算力审批卷宗 · ¥6,800–¥16,800 美欧中临床法证 · ¥3,999–¥8,999 开模/APEX 检索</div>
+          <div class="links">
+            <a class="primary-link" href="./intelligence.html"><span data-en>Open Scope Estimator &amp; Live Dossiers →</span><span data-zh>打开专精情报与报价测算器 →</span></a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="./samples/sample-us-county-datacenter-moratorium-dossier.pdf" target="_blank" rel="noopener noreferrer"><span data-en>Loudoun PDF</span><span data-zh>数据中心样卷</span></a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="./samples/sample-glp1-us-eu-cn-trial-forensics.pdf" target="_blank" rel="noopener noreferrer"><span data-en>GLP-1 PDF</span><span data-zh>GLP-1 法证</span></a>
+          </div>
+        </div>
         <div class="guard-card featured">
           <div>
             <h3 data-en>Jan 2027 Mandatory Cutoff Fixes (CA Visible GPC + Shopify Jan 1/15)</h3>
@@ -2135,6 +2516,8 @@ redaction_enforced: true · scrubbed: 19</pre>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./brand-launch-cn.html">Brand Launch CN</a>
         <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./intelligence.html">Intelligence</a>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="./podcast-clips.html">Podcast Clips</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./tech-dd.html">Pre-LOI Tech DD</a>
@@ -2219,6 +2602,26 @@ redaction_enforced: true · scrubbed: 19</pre>
       );
     }).catch(function () {});
   });
+  var routerTabs = document.querySelectorAll("[data-route-tab]");
+  var routerPanes = document.querySelectorAll("[data-route-pane]");
+  function setActiveRoute(route) {
+    routerTabs.forEach(function (t) {
+      var act = t.getAttribute("data-route-tab") === route;
+      t.classList.toggle("active", act);
+      t.setAttribute("aria-selected", act ? "true" : "false");
+    });
+    routerPanes.forEach(function (p) {
+      p.hidden = p.getAttribute("data-route-pane") !== route;
+    });
+  }
+  routerTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      setActiveRoute(tab.getAttribute("data-route-tab"));
+    });
+  });
+  if (getLang() === "zh") {
+    setActiveRoute("outbound");
+  }
   var suiteTabs = document.querySelectorAll("[data-suite-filter]");
   var suiteGroups = document.querySelectorAll("[data-suite]");
   suiteTabs.forEach(function (tab) {
