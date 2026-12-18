@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light — Lemon Squeezy Sunset (Mar 31, 2027) Migration Sprint &amp; Self-Hosted Ed25519 License API</title>
+<meta name="description" content="Migrate off Lemon Squeezy before the March 31, 2027 permanent shutdown (official mid-January 2027 latest safe start). Escape Stripe Managed Payments' 37-country limit, migrate PayPal/lifetime subscribers to Paddle/Polar/Dodo/Creem, and buy out a drop-in Cloudflare Workers + D1 Ed25519 License Key API. Fixed fees: $390 / $1,490 / $2,490 (¥2,800 / ¥9,800 / ¥16,800)." />
+<link rel="canonical" href="https://pastlight.dev/lemonsqueezy-migration.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='8' width='3' height='16' rx='1' fill='%23F0415E'/%3E%3Crect x='13' y='15' width='12' height='2' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Lemon Squeezy March 31, 2027 Sunset Migration Sprint + Zero-Rent Ed25519 License API" />
+<meta property="og:description" content="Official mid-Jan 2027 safe start deadline. Bypass the 96-country Stripe Managed lock-out, preserve legacy License Keys on Cloudflare Workers + D1, and cut over cleanly to Paddle, Polar, Dodo, or Creem." />
+<meta property="og:url" content="https://pastlight.dev/lemonsqueezy-migration.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lemon Squeezy Sunset (2027-03-31) Migration Sprint — Past Light" />
+<meta name="twitter:description" content="30-second migration risk self-check + fixed-price cutover ($390 / $1,490 / $2,490) including drop-in Cloudflare Workers + D1 Ed25519 License Key validation API buyout." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Past Light Lemon Squeezy Sunset Migration Sprint & Self-Hosted Ed25519 License API",
+  "provider": { "@type": "Organization", "name": "Past Light", "url": "https://pastlight.dev/" },
+  "url": "https://pastlight.dev/lemonsqueezy-migration.html",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "390",
+    "highPrice": "2490",
+    "priceCurrency": "USD"
+  },
+  "description": "Fixed-price engineering migration off Lemon Squeezy ahead of the March 31, 2027 permanent shutdown: Merchant-of-Record cutover to Paddle, Polar, Dodo Payments, Creem, or Stripe, PayPal and lifetime subscriber preservation, webhook rewiring, and zero-rent Cloudflare Workers + D1 Ed25519 legacy-compatible license key validation API buyout."
+}
+</script>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : (localStorage.getItem("pl_lang") || "en");
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 38px 20px 68px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 32px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: none;
+    user-select: none;
+  }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 15px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  nav { display: flex; align-items: center; gap: 10px; font-size: 13px; flex-wrap: wrap; user-select: none; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+    user-select: none;
+  }
+  .kicker::before {
+    content: "";
+    width: 16px;
+    height: 2px;
+    background: var(--accent);
+  }
+  h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+    margin-bottom: 14px;
+    max-width: 870px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 800px;
+    margin-bottom: 22px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .btn-primary {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    border: 0;
+    border-bottom: 2.5px solid var(--accent);
+    border-radius: 5px;
+    padding: 10px 18px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    transition: opacity 120ms var(--ease), transform 105ms var(--ease);
+  }
+  .btn-primary:hover { color: var(--bg); border-bottom-color: var(--accent); opacity: 0.9; }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-secondary {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 5px;
+    box-shadow: var(--shadow-lift);
+    padding: 10px 16px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .countdown-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .cd-card {
+    background: var(--surface);
+    border-radius: 7px;
+    box-shadow: var(--shadow-lift);
+    padding: 18px 20px;
+    border-left: 2.5px solid var(--accent);
+  }
+  .cd-card.blue-rule {
+    border-left-color: var(--blue-tick);
+  }
+  .cd-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--subtle);
+    margin-bottom: 8px;
+  }
+  .cd-digits {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    margin-bottom: 6px;
+  }
+  .cd-unit strong {
+    display: block;
+    font-size: 26px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .cd-unit span {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .cd-note {
+    font-size: 12.6px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .cd-redline-title {
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 26px 28px;
+    margin-bottom: 24px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .sheet-sub {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .pl-step-divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 8px 0 18px;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 auto; stroke: var(--blue-tick); }
+  .pl-step-line { flex: 1 1 auto; height: 1px; background: var(--blue-axis); margin-top: 6px; }
+  .pl-step-end { flex: 0 0 1px; height: 5px; background: var(--blue-tick); margin-top: 6px; }
+  .gap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 14px;
+  }
+  .gap-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 17px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gap-card.highlight {
+    border-left: 2.5px solid var(--accent);
+  }
+  .gap-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .gap-card h3 {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--ink);
+  }
+  .gap-card p {
+    font-size: 13.2px;
+    color: var(--muted);
+    line-height: 1.58;
+  }
+  .gap-card code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .risk-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .risk-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .risk-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 12px 14px;
+    cursor: pointer;
+    border-left: 2.5px solid transparent;
+    transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .risk-opt.checked {
+    background: var(--surface);
+    box-shadow: var(--shadow-lift);
+    border-left-color: var(--accent);
+  }
+  .risk-opt input {
+    margin-top: 4px;
+    accent-color: var(--accent);
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+  }
+  .risk-opt strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .risk-opt span {
+    display: block;
+    font-size: 12.2px;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+  .risk-result {
+    background: var(--trough);
+    border-left: 2.5px solid var(--blue-tick);
+    border-radius: 6px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .risk-result.critical {
+    border-left-color: var(--accent);
+  }
+  .risk-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .risk-badge {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .risk-price {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .risk-stack {
+    background: var(--surface);
+    border-radius: 5px;
+    padding: 11px 13px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .risk-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .risk-bullets li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .risk-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 1.5px;
+    background: var(--blue-tick);
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(268px, 100%), 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .tier-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 20px 18px 18px;
+    gap: 14px;
+  }
+  .tier-card.featured {
+    background: var(--surface);
+    box-shadow: var(--shadow-lift);
+    border-left: 2.5px solid var(--accent);
+  }
+  .tier-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--subtle);
+    margin-bottom: 6px;
+  }
+  .tier-card.featured .tier-eyebrow { color: var(--ink); font-weight: 600; }
+  .tier-card h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .tier-price {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .tier-cadence {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--subtle);
+    margin-bottom: 12px;
+  }
+  .tier-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tier-list li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .tier-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 1.5px;
+    background: var(--blue-tick);
+  }
+  .tier-card.featured .tier-list li::before { background: var(--accent); }
+  .tier-pick-btn {
+    width: 100%;
+    appearance: none;
+    background: var(--ink);
+    color: var(--bg);
+    border: 0;
+    border-bottom: 2px solid var(--accent);
+    border-radius: 5px;
+    padding: 9px 14px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .tier-pick-btn:hover { opacity: 0.9; }
+  .tier-pick-btn.quiet {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink-line);
+    box-shadow: var(--shadow-lift);
+  }
+  .tier-pick-btn.quiet:hover { color: var(--accent); border-bottom-color: var(--accent); opacity: 1; }
+  .ed25519-pre {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 11.8px;
+    color: var(--ink);
+    overflow-x: auto;
+    line-height: 1.55;
+    margin-top: 14px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+    background: var(--surface);
+  }
+  textarea { min-height: 88px; resize: vertical; }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12.8px;
+    color: var(--muted);
+    margin: 12px 0 14px;
+  }
+  .check-row input { margin-top: 4px; accent-color: var(--accent); flex: 0 0 auto; }
+  .status-msg {
+    min-height: 20px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .preview-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--subtle);
+    margin-bottom: 6px;
+  }
+  .preview-pre {
+    background: var(--trough);
+    border-radius: 5px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.8px;
+    color: var(--muted);
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.55;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--subtle);
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .wrap { padding: 24px 14px 52px; }
+    .sheet { padding: 20px 16px 22px; }
+    header { margin-bottom: 22px; }
+    .cd-unit strong { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav aria-label="Primary navigation">
+        <a href="#gaps"><span data-en>4 Migration Traps</span><span data-zh>四大官方断口</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="#risk-checker"><span data-en>30s Risk Check</span><span data-zh>30 秒风险自测</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="#pricing"><span data-en>Fixed Pricing</span><span data-zh>三档报价</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./shopify-functions.html"><span data-en>Shopify Functions</span><span data-zh>Shopify 迁移</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn">EN</button>
+          <button type="button" class="lang-btn" id="btnZh">中文</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle">Dark</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <section aria-labelledby="hero-title">
+      <div class="kicker">
+        <span data-en>Lemon Squeezy Permanent Shutdown: March 31, 2027 · Official Latest Safe Start: Mid-January 2027</span>
+        <span data-zh>Lemon Squeezy 永久停服日：2027-03-31 · 官方最晚安全启动红线：2027 年 1 月中旬</span>
+      </div>
+      <h1 id="hero-title">
+        <span data-en>Migrate Off Lemon Squeezy Before March 31, 2027 — Without Breaking License Keys or Losing Non-US Entities</span>
+        <span data-zh>在 2027-03-31 停服前平滑迁出 Lemon Squeezy——保住授权码验签与 96 国收款主体</span>
+      </h1>
+      <p class="lead" data-en>Based directly on official <code>docs.lemonsqueezy.com/migration</code> specifications: Stripe Managed Payments locks out 96 countries, permanently drops the License Key API and file delivery, and breaks PayPal/lifetime cohorts and webhook IDs. We execute fixed-price MoR cutovers to Paddle, Polar, Dodo, Creem, or Stripe — plus a zero-rent Cloudflare Workers + D1 Ed25519 drop-in license server you own forever.</p>
+      <p class="lead" data-zh>基于官方迁移文档 <code>docs.lemonsqueezy.com/migration</code> 一手口径：Stripe Managed Payments 仅支持 37 国（96 国被拒签），彻底砍掉 License Key 授权码接口与文件交付，且 PayPal 订阅、按量计费与买断老户无法自动迁出、Webhook ID 全量重置。我们提供一口价平滑割接至 Paddle / Polar / Dodo / Creem / Stripe，并可连带交付源码买断、零佣金的 Cloudflare Workers + D1 Ed25519 原串兼容授权码验签 API。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#risk-checker"><span data-en>Run 30-Second Migration Risk Self-Check →</span><span data-zh>30 秒迁出风险自测与路由推荐 →</span></a>
+        <a class="btn-secondary" href="#pricing"><span data-en>View Fixed-Price Cutover Tiers ($390–$2,490)</span><span data-zh>查看透明一口价方案（$390–$2,490）</span></a>
+      </div>
+
+      <div class="countdown-strip" aria-live="polite">
+        <div class="cd-card">
+          <div class="cd-eyebrow">
+            <span data-en>Hard Cutoff · Lemon Squeezy Permanent Shutdown (2027-03-31 UTC)</span>
+            <span data-zh>硬截止倒计时 · Lemon Squeezy 永久停服（2027-03-31 UTC）</span>
+          </div>
+          <div class="cd-digits" id="countdownDigits">
+            <div class="cd-unit"><strong id="cdDays">--</strong><span data-en>Days</span><span data-zh>天</span></div>
+            <div class="cd-unit"><strong id="cdHours">--</strong><span data-en>Hours</span><span data-zh>时</span></div>
+            <div class="cd-unit"><strong id="cdMins">--</strong><span data-en>Mins</span><span data-zh>分</span></div>
+            <div class="cd-unit"><strong id="cdSecs">--</strong><span data-en>Secs</span><span data-zh>秒</span></div>
+          </div>
+          <div class="cd-note" data-en>After March 31, 2027, Lemon Squeezy checkouts, subscription renewals, webhooks, file downloads, and License Key validation endpoints cease operating.</div>
+          <div class="cd-note" data-zh>2027 年 3 月 31 日后，Lemon Squeezy 结账页、订阅续费、Webhook 推送、文件下载与 License Key 验签接口将永久停服。</div>
+        </div>
+        <div class="cd-card blue-rule">
+          <div class="cd-eyebrow">
+            <span data-en>Official Engineering Lead-Time Warning</span>
+            <span data-zh>官方最晚安全启动红线警示</span>
+          </div>
+          <div class="cd-redline-title" data-en>Latest Safe Start: Mid-January 2027</div>
+          <div class="cd-redline-title" data-zh>最晚安全启动日：2027 年 1 月中旬</div>
+          <div class="cd-note" data-en>Official migration timelines require a mandatory <strong>14-day subscriber notice window</strong> plus <strong>4–8 weeks</strong> for MoR KYC approval, webhook rewiring, PayPal/lifetime re-capture, and full billing-cycle verification. Starting in February leaves zero margin for KYB delays.</div>
+          <div class="cd-note" data-zh>官方明确提示迁移需预留强制 <strong>14 天老客户通知期</strong> 与 <strong>4–8 周</strong>的收款主体审核、Webhook 切换、PayPal/买断老户召回及完整账单周期回归验收。拖到 2 月才启动极易撞上 KYC 排队与停服断档。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="gaps" aria-labelledby="gaps-title">
+      <div class="sheet-head">
+        <h2 id="gaps-title">
+          <span data-en>4 Official Migration Breakages That Break Real Production Apps</span>
+          <span data-zh>直击官方迁移工具的四大致命断口</span>
+        </h2>
+        <span class="sheet-sub" data-en>Verified directly against docs.lemonsqueezy.com/migration</span>
+        <span class="sheet-sub" data-zh>全部基于 docs.lemonsqueezy.com/migration 一手官方文档核实</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="gap-grid">
+        <article class="gap-card highlight">
+          <span class="gap-num">BREAKAGE 01 · GEO LOCK-OUT</span>
+          <h3 data-en>Stripe Managed Payments Supports Only 37 Countries — 96 Countries Rejected</h3>
+          <h3 data-zh>Stripe Managed Payments 仅支持 37 国——96 国出海主体直接被拒签</h3>
+          <p data-en>The built-in Stripe Managed Payments path excludes founders and companies outside its 37-country whitelist. SaaS teams and indie studios registered across the remaining 96+ jurisdictions must re-platform to <strong>Paddle, Polar, Dodo Payments, or Creem</strong> — with clean tax-ID and product-catalog parity.</p>
+          <p data-zh>官方推荐的 Stripe Managed Payments 白名单仅覆盖 37 个国家/地区，其余 96 国主体（含大量亚洲、拉美与出海独立开发者主体）无法走内置直迁通道，必须提前改道迁入 <strong>Paddle / Polar / Dodo Payments / Creem</strong> 并完成商品目录与税务口径对齐。</p>
+        </article>
+
+        <article class="gap-card highlight">
+          <span class="gap-num">BREAKAGE 02 · LICENSE KEY &amp; FILE DEATH</span>
+          <h3 data-en>Stripe Permanently Drops License Key APIs &amp; Hosted File Delivery</h3>
+          <h3 data-zh>Stripe 彻底砍掉 License Key 授权码接口与数字文件交付</h3>
+          <p data-en>Stripe Managed Payments has no equivalent for <code>/v1/licenses/validate</code>, <code>/activate</code>, instance-seat limits, or hosted binary delivery. Installed macOS/Windows desktop apps, IDE plugins, CLI binaries, and WordPress tools hard-coded to Lemon Squeezy will fail activation on April 1 unless routed through a compatible replacement API.</p>
+          <p data-zh>Stripe 不提供任何替代 <code>/v1/licenses/validate</code>、激活设备数限制或安装包托管的原生接口。桌面客户端、IDE 插件、命令行工具与 WordPress 插件若继续直连原接口，3/31 停服后存量付费用户的本地验签将大面积报错瘫痪。</p>
+        </article>
+
+        <article class="gap-card">
+          <span class="gap-num">BREAKAGE 03 · SUBSCRIBER &amp; WEBHOOK BREAK</span>
+          <h3 data-en>PayPal, Usage-Based &amp; Lifetime Cohorts Cannot Auto-Migrate + Webhook IDs Reset</h3>
+          <h3 data-zh>PayPal 订阅、按量计费与买断老户无法自动迁移且 Webhook ID 全重置</h3>
+          <p data-en>Active PayPal recurring billing, metered/usage-based subscriptions, and historical one-time/lifetime buyers do not seamlessly transfer via automated bridges. Every customer ID, subscription ID, and webhook HMAC schema resets — silently breaking entitlement checks and causing involuntary churn without a deterministic ID-mapping table.</p>
+          <p data-zh>PayPal 循环扣款、按量计费方案及历史买断（Lifetime）老客户无法靠一键工具无损迁移；且切到新平台后客户 ID、订阅 ID 与 Webhook 签名结构全量重置，若无确定性 ID 映射表与老户平滑召回流，会直接造成静默掉权与续费断崖。</p>
+        </article>
+
+        <article class="gap-card">
+          <span class="gap-num">BREAKAGE 04 · ZERO-RENT LICENSE BUYOUT</span>
+          <h3 data-en>Drop-In Cloudflare Workers + D1 Ed25519 License API (100% Source Buyout)</h3>
+          <h3 data-zh>连带交付 Cloudflare Workers + D1 零佣金 Ed25519 原串兼容验签 API</h3>
+          <p data-en>Rather than strapping your app to another `$99–$299/mo` third-party licensing SaaS, our Desktop/Plugin tier deploys a <strong>Cloudflare Workers + D1 Ed25519 License Validation API</strong> inside your own account — preserving every legacy Lemon Squeezy key string verbatim, adding offline Ed25519 grace leases, and cutting ongoing licensing fees to `$0`.</p>
+          <p data-zh>不必再被第三方授权码 SaaS 每月收割 `$99–$299` 月租：我们在您的自有 Cloudflare 账号内一次性交付基于 <strong>Workers + D1 的 Ed25519 授权码验签服务源码</strong>，100% 兼容历史 Lemon Squeezy 原始授权码字符串（存量用户无需重填），零抽成、零月租永久自托管。</p>
+        </article>
+      </div>
+
+      <pre class="ed25519-pre">POST https://license.yourdomain.com/v1/licenses/validate
+{ "license_key": "LEGACY-LS-3894-A9F1-C02D", "instance_name": "macbook-pro" }
+-&gt; 200 OK { "valid": true, "legacy_preserved": true, "offline_lease_ed25519": "ed25519:v1:...", "seats_used": 1, "seats_limit": 3 }</pre>
+    </section>
+
+    <section class="sheet" id="risk-checker" aria-labelledby="risk-title">
+      <div class="sheet-head">
+        <h2 id="risk-title">
+          <span data-en>30-Second Migration Risk Self-Check &amp; Target Stack Router</span>
+          <span data-zh>30 秒迁出风险自测器与推荐路由</span>
+        </h2>
+        <span class="sheet-sub" data-en>100% browser-local · Instant risk grade &amp; fixed-price tier match</span>
+        <span class="sheet-sub" data-zh>纯浏览器本地测算 · 实时输出风险评级与对应固定价档位</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="risk-layout">
+        <div class="risk-checks" role="group" aria-label="Migration risk factors">
+          <label class="risk-opt" id="optGeo">
+            <input type="checkbox" id="chkGeo" />
+            <div>
+              <strong data-en>1. Entity registered outside Stripe Managed Payments' 37 countries</strong>
+              <strong data-zh>1. 收款主体位于 Stripe Managed Payments 37 国白名单之外</strong>
+              <span data-en>e.g. China, Hong Kong, Singapore, India, Brazil, Turkey, Eastern Europe — requires Paddle, Polar, Dodo, or Creem.</span>
+              <span data-zh>例如中国大陆、香港、新加坡、印度、拉美等 96 国主体——必须改道迁至 Paddle / Polar / Dodo / Creem。</span>
+            </div>
+          </label>
+
+          <label class="risk-opt" id="optLicense">
+            <input type="checkbox" id="chkLicense" />
+            <div>
+              <strong data-en>2. App depends on Lemon Squeezy License Keys or activation seats</strong>
+              <strong data-zh>2. 产品依赖 Lemon Squeezy License Key 授权码或设备激活数校验</strong>
+              <span data-en>Stripe drops license endpoints completely; legacy keys will fail validation on April 1 without a compatible API.</span>
+              <span data-zh>Stripe 不提供授权码接口；若不迁移原串兼容验签 API，3/31 停服后所有存量授权码立即失效。</span>
+            </div>
+          </label>
+
+          <label class="risk-opt" id="optPaypal">
+            <input type="checkbox" id="chkPaypal" />
+            <div>
+              <strong data-en>3. Active PayPal subscriptions, usage-based plans, or Lifetime buyers</strong>
+              <strong data-zh>3. 存在 PayPal 订阅、按量计费或历史买断（Lifetime）老客户</strong>
+              <span data-en>Cannot auto-transfer cleanly; requires deterministic ID mapping, 14-day customer notice, and re-capture links.</span>
+              <span data-zh>无法一键自动迁出，需重建客户 ID 映射表、跑 14 天老客户通知并搭建无痛续费召回流。</span>
+            </div>
+          </label>
+
+          <label class="risk-opt" id="optDesktop">
+            <input type="checkbox" id="chkDesktop" />
+            <div>
+              <strong data-en>4. Ships desktop installers, IDE plugins, or downloadable binaries</strong>
+              <strong data-zh>4. 分发桌面软件安装包、IDE 插件或离线二进制数字文件</strong>
+              <span data-en>Requires hosted signed-URL file delivery (Cloudflare R2) plus offline-capable Ed25519 license verification.</span>
+              <span data-zh>需替换托管下载链路（Cloudflare R2 签名直链）并为已安装客户端提供可离线容错的 Ed25519 验签。</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="risk-result" id="riskResultBox" aria-live="polite">
+          <div class="risk-top">
+            <span class="risk-badge" id="riskGradeLabel">STANDARD RISK</span>
+            <span class="risk-price" id="riskPriceLabel">$390 / ¥2,800</span>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--ink);" id="riskTierTitle"></div>
+          <div class="risk-stack" id="riskStackBox"></div>
+          <ul class="risk-bullets" id="riskBullets"></ul>
+          <button type="button" class="btn-primary" id="applyRiskBtn">
+            <span data-en>Load Diagnosis Into Brief Form →</span>
+            <span data-zh>一键将诊断与推荐档位填入下方表单 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="pricing" aria-labelledby="pricing-title">
+      <div class="sheet-head">
+        <h2 id="pricing-title">
+          <span data-en>Three Fixed-Price Cutover Tiers (USD &amp; RMB Direct)</span>
+          <span data-zh>透明三档固定价迁出方案（美元账单 / 人民币直付）</span>
+        </h2>
+        <span class="sheet-sub" data-en>No hourly billing surprises · 100% source code ownership on your infra</span>
+        <span class="sheet-sub" data-zh>全包一口价 · 零按小时加价 · 源码 100% 移交至您的自有账号</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-eyebrow" data-en>Tier 01 · 48-Hour Diagnostic Sprint</div>
+            <div class="tier-eyebrow" data-zh>档位 01 · 48 小时迁出诊断与路由表</div>
+            <h3 data-en>Migration Risk Audit &amp; Target Routing Table</h3>
+            <h3 data-zh>48 小时迁出风险审计与目标路由表</h3>
+            <div class="tier-price">$390 <span style="font-size:14px;font-weight:500;">/ ¥2,800</span></div>
+            <div class="tier-cadence" data-en>48h delivery · 100% credited toward full cutover within 14 days</div>
+            <div class="tier-cadence" data-zh>48 小时交付 · 14 天内升级全包割接可全额抵扣</div>
+            <ul class="tier-list">
+              <li data-en>37-country vs 96-country entity routing matrix (Stripe Managed vs Paddle / Polar / Dodo / Creem)</li>
+              <li data-zh>主体国籍与费率路由核验（Stripe Managed 37 国 vs Paddle / Polar / Dodo / Creem）</li>
+              <li data-en>Full Lemon Squeezy webhook, PayPal, lifetime &amp; License Key blast-radius inventory</li>
+              <li data-zh>全量盘点 Webhook、PayPal 订阅、买断老户与 License Key 停服爆炸半径</li>
+              <li data-en>Zero-downtime cutover checklist + 14-day subscriber notice timeline</li>
+              <li data-zh>零停机割接排期表 + 强制 14 天客户通知节奏设计</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-pick-btn quiet" data-pick-tier="ls-audit-390">
+            <span data-en>Select 48h Risk Audit ($390 / ¥2,800) →</span>
+            <span data-zh>选择 48h 风险审计（$390 / ¥2,800）→</span>
+          </button>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <div class="tier-eyebrow" data-en>Tier 02 · Web SaaS &amp; Recurring Subscriptions</div>
+            <div class="tier-eyebrow" data-zh>档位 02 · 标准 SaaS 与订阅全包割接</div>
+            <h3 data-en>Standard SaaS &amp; Subscription Full Cutover</h3>
+            <h3 data-zh>标准 SaaS / 订阅全包割接</h3>
+            <div class="tier-price">$1,490 <span style="font-size:14px;font-weight:500;">/ ¥9,800</span></div>
+            <div class="tier-cadence" data-en>5–10 business days · Paddle / Polar / Dodo / Creem / Stripe</div>
+            <div class="tier-cadence" data-zh>5–10 个工作日交付 · 覆盖 Paddle / Polar / Dodo / Creem / Stripe</div>
+            <ul class="tier-list">
+              <li data-en>Complete checkout, customer portal &amp; idempotent HMAC webhook PR on your repo</li>
+              <li data-zh>完整重构结账、客户自助门户与幂等 HMAC Webhook 验签代码 PR</li>
+              <li data-en>Deterministic legacy-to-new customer &amp; subscription ID migration mapping table</li>
+              <li data-zh>新旧平台客户 ID / 订阅 ID 确定性映射表与权限无损过渡脚本</li>
+              <li data-en>PayPal, usage-based &amp; lifetime cohort preservation + automated payment re-capture links</li>
+              <li data-zh>PayPal / 按量计费 / 买断老户保权与零摩擦续费召回链接</li>
+              <li data-en>End-to-end sandbox billing, renewal, cancellation &amp; refund regression suite</li>
+              <li data-zh>全链路沙盒支付、续费、取消与退款自动化回归验收</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-pick-btn quiet" data-pick-tier="ls-saas-1490">
+            <span data-en>Select SaaS Cutover ($1,490 / ¥9,800) →</span>
+            <span data-zh>选择 SaaS 全包割接（$1,490 / ¥9,800）→</span>
+          </button>
+        </div>
+
+        <div class="tier-card featured">
+          <div>
+            <div class="tier-eyebrow" data-en>Tier 03 · Desktop Apps, Plugins &amp; License Keys</div>
+            <div class="tier-eyebrow" data-zh>档位 03 · 桌面软件/插件全包 + 授权码买断</div>
+            <h3 data-en>Desktop / Plugin Cutover + Cloudflare Ed25519 License API Buyout</h3>
+            <h3 data-zh>桌面软件/插件全包割接 + 自托管 Ed25519 授权码 API 买断</h3>
+            <div class="tier-price">$2,490 <span style="font-size:14px;font-weight:500;">/ ¥16,800</span></div>
+            <div class="tier-cadence" data-en>7–14 business days · Zero monthly license-server fees forever</div>
+            <div class="tier-cadence" data-zh>7–14 个工作日交付 · 源码买断永久零月租、零抽成</div>
+            <ul class="tier-list">
+              <li data-en>Everything in Tier 02 (full Paddle / Polar / Dodo / Creem / Stripe MoR cutover + webhooks)</li>
+              <li data-zh>包含档位 02 全套支付割接、Webhook 重写与老户无缝迁移</li>
+              <li data-en>Drop-in <strong>Cloudflare Workers + D1 Ed25519 License Key Validation API</strong> deployed on YOUR account</li>
+              <li data-zh>部署于您自有账号的 <strong>Cloudflare Workers + D1 Ed25519 授权码验签 API</strong></li>
+              <li data-en>100% legacy Lemon Squeezy key-string import &amp; seat-limit parity (existing users keep working)</li>
+              <li data-zh>100% 原始授权码字符串全量导入与设备数上限对齐（老用户零重填）</li>
+              <li data-en>Signed Cloudflare R2 binary/installer delivery + offline Ed25519 grace-lease verification</li>
+              <li data-zh>Cloudflare R2 签名安装包下载替换 + 客户端离线 Ed25519 宽限期验签</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-pick-btn" data-pick-tier="ls-desktop-2490">
+            <span data-en>Select Desktop + Ed25519 Buyout ($2,490 / ¥16,800) →</span>
+            <span data-zh>选择桌面/插件全包＋验签买断（$2,490 / ¥16,800）→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="intake-form" aria-labelledby="form-title">
+      <div class="sheet-head">
+        <h2 id="form-title">
+          <span data-en>Lock Your Pre-Shutdown Cutover Slot</span>
+          <span data-zh>提交迁出架构需求并锁定停服前排期</span>
+        </h2>
+        <span class="sheet-sub" data-en>Instant confirmation receipt via Resend · Direct engineering response within 24h</span>
+        <span class="sheet-sub" data-zh>提交即触发实时邮件确认回执 · 24 小时内回传精确迁移排期</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <form id="lsForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="appUrl">
+              <span data-en>Product Website or Repo / Store URL</span>
+              <span data-zh>产品官网或待迁出店铺链接</span>
+            </label>
+            <input type="text" id="appUrl" name="appUrl" required placeholder="https://yourapp.com" />
+          </div>
+          <div class="field">
+            <label for="contactEmail">
+              <span data-en>Work Email (for instant receipt &amp; cutover plan) or WeChat ID</span>
+              <span data-zh>工作邮箱（收即时确认回执）或微信号</span>
+            </label>
+            <input type="text" id="contactEmail" name="contactEmail" required placeholder="founder@yourapp.com" />
+          </div>
+          <div class="field">
+            <label for="tierSelect">
+              <span data-en>Migration Package</span>
+              <span data-zh>迁出方案档位</span>
+            </label>
+            <select id="tierSelect" name="tierSelect">
+              <option value="ls-audit-390">48h Migration Risk Audit &amp; Routing Table ($390 / ¥2,800)</option>
+              <option value="ls-saas-1490">Standard SaaS &amp; Subscription Full Cutover ($1,490 / ¥9,800)</option>
+              <option value="ls-desktop-2490" selected>Desktop / Plugin Cutover + Cloudflare Ed25519 License API Buyout ($2,490 / ¥16,800)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="targetMor">
+              <span data-en>Preferred Target Merchant of Record / Processor</span>
+              <span data-zh>意向迁入目标收款平台</span>
+            </label>
+            <select id="targetMor" name="targetMor">
+              <option value="recommend">Recommend Best Fit for My Entity Country</option>
+              <option value="paddle">Paddle (Global MoR)</option>
+              <option value="polar">Polar.sh (Developer SaaS MoR)</option>
+              <option value="dodo">Dodo Payments (96-Country Friendly MoR)</option>
+              <option value="creem">Creem (Global MoR + License Keys)</option>
+              <option value="stripe">Stripe / Stripe Managed Payments (37 Countries)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notesField">
+              <span data-en>Entity Country, Active Subscribers, License Keys &amp; Tech Stack (Optional)</span>
+              <span data-zh>主体所在国、活跃订阅量、授权码与技术栈备注（选填）</span>
+            </label>
+            <textarea id="notesField" name="notesField" placeholder="e.g. Hong Kong entity, ~420 active subscribers (18% PayPal), Electron desktop app calling /v1/licenses/validate on Next.js + Supabase."></textarea>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="scopeConfirm" checked />
+          <span data-en>I confirm I own or represent this product and understand Past Light provides fixed-scope software, webhook, and license-server engineering (Merchant-of-Record KYB account approval and tax/legal filings remain governed by the chosen provider and your advisors).</span>
+          <span data-zh>我确认代表该产品所有方，并知悉 Past Light 提供固定范围的支付代码、Webhook 与自托管授权码接口工程交付（收款平台开户 KYC 审批及税务法务申报以所选平台与专业顾问为准）。</span>
+        </label>
+
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <span data-en>Submit Migration Brief &amp; Lock Slot →</span>
+            <span data-zh>提交迁出需求并锁定排期 →</span>
+          </button>
+          <button type="button" class="btn-secondary" id="copyBtn">
+            <span data-en>Copy Structured Brief</span>
+            <span data-zh>一键复制需求单</span>
+          </button>
+        </div>
+        <div class="preview-label" data-en>Live Structured Brief Preview (Direct to Past Light Edge Intake)</div>
+        <div class="preview-label" data-zh>结构化迁出需求单实时预览（直连 Past Light 边缘接单通道）</div>
+        <pre class="preview-pre" id="payloadPreview"></pre>
+      </form>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span data-en>Past Light · Payment Cutover &amp; Zero-Rent License Engineering</span>
+      <span data-zh>Past Light · 支付割接与零月租授权码验签工程</span>
+      <span class="footer-links">
+        <a href="./"><span data-en>Home</span><span data-zh>首页</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./shopify-functions.html"><span data-en>Shopify Functions</span><span data-zh>Shopify Functions</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./jan-2027-cutoff.html"><span data-en>Jan 2027 Cutoffs</span><span data-zh>1 月断代急救</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-rescue.html"><span data-en>AI Security Rescue</span><span data-zh>AI 安全加固</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html"><span data-en>Privacy</span><span data-zh>隐私政策</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var cdDays = document.getElementById("cdDays");
+  var cdHours = document.getElementById("cdHours");
+  var cdMins = document.getElementById("cdMins");
+  var cdSecs = document.getElementById("cdSecs");
+  var chkGeo = document.getElementById("chkGeo");
+  var chkLicense = document.getElementById("chkLicense");
+  var chkPaypal = document.getElementById("chkPaypal");
+  var chkDesktop = document.getElementById("chkDesktop");
+  var riskResultBox = document.getElementById("riskResultBox");
+  var riskGradeLabel = document.getElementById("riskGradeLabel");
+  var riskPriceLabel = document.getElementById("riskPriceLabel");
+  var riskTierTitle = document.getElementById("riskTierTitle");
+  var riskStackBox = document.getElementById("riskStackBox");
+  var riskBullets = document.getElementById("riskBullets");
+  var applyRiskBtn = document.getElementById("applyRiskBtn");
+  var form = document.getElementById("lsForm");
+  var appUrl = document.getElementById("appUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var targetMor = document.getElementById("targetMor");
+  var notesField = document.getElementById("notesField");
+  var scopeConfirm = document.getElementById("scopeConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var payloadPreview = document.getElementById("payloadPreview");
+  var copyBtn = document.getElementById("copyBtn");
+
+  var DEADLINE_MS = Date.UTC(2027, 2, 31, 23, 59, 59);
+
+  var TIER_LABELS = {
+    "ls-audit-390": {
+      en: "48h Migration Risk Audit & Routing Table ($390 / ¥2,800)",
+      zh: "48 小时迁出风险审计与目标路由表（$390 / ¥2,800）"
+    },
+    "ls-saas-1490": {
+      en: "Standard SaaS & Subscription Full Cutover ($1,490 / ¥9,800)",
+      zh: "标准 SaaS / 订阅全包割接（$1,490 / ¥9,800）"
+    },
+    "ls-desktop-2490": {
+      en: "Desktop / Plugin Cutover + Cloudflare Ed25519 License API Buyout ($2,490 / ¥16,800)",
+      zh: "桌面软件/插件全包割接 + Cloudflare Ed25519 授权码 API 买断（$2,490 / ¥16,800）"
+    }
+  };
+
+  var MOR_LABELS = {
+    "recommend": { en: "Recommend Best Fit for My Entity Country", zh: "按主体所在国推荐最优收款平台" },
+    "paddle": { en: "Paddle (Global MoR)", zh: "Paddle（全球 MoR 主力）" },
+    "polar": { en: "Polar.sh (Developer SaaS MoR)", zh: "Polar.sh（开发者 SaaS 首选）" },
+    "dodo": { en: "Dodo Payments (96-Country Friendly MoR)", zh: "Dodo Payments（96 国友好 MoR）" },
+    "creem": { en: "Creem (Global MoR + License Keys)", zh: "Creem（全球 MoR + 授权码支持）" },
+    "stripe": { en: "Stripe / Stripe Managed Payments (37 Countries)", zh: "Stripe / Stripe Managed Payments（限 37 国）" }
+  };
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function tickCountdown() {
+    var diff = Math.max(0, DEADLINE_MS - Date.now());
+    var totalSec = Math.floor(diff / 1000);
+    var d = Math.floor(totalSec / 86400);
+    var h = Math.floor((totalSec % 86400) / 3600);
+    var m = Math.floor((totalSec % 3600) / 60);
+    var s = totalSec % 60;
+    cdDays.textContent = String(d);
+    cdHours.textContent = pad2(h);
+    cdMins.textContent = pad2(m);
+    cdSecs.textContent = pad2(s);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+
+  function computeRisk() {
+    var geo = chkGeo.checked;
+    var lic = chkLicense.checked;
+    var pp = chkPaypal.checked;
+    var desk = chkDesktop.checked;
+    var score = (geo ? 2 : 0) + (lic ? 3 : 0) + (pp ? 2 : 0) + (desk ? 3 : 0);
+    var flags = [];
+    if (geo) flags.push("outside-37-countries");
+    if (lic) flags.push("license-keys");
+    if (pp) flags.push("paypal-or-lifetime");
+    if (desk) flags.push("desktop-installers");
+
+    var tier = "ls-audit-390";
+    var gradeEn = "STANDARD · AUDIT FIRST";
+    var gradeZh = "常规风险 · 建议先做 48h 路由审计";
+    var price = "$390 / ¥2,800";
+    var critical = false;
+
+    if (lic || desk) {
+      tier = "ls-desktop-2490";
+      gradeEn = score >= 6 ? "CRITICAL · LICENSE + CUTOVER BREAK" : "HIGH · LICENSE KEY SHUTDOWN";
+      gradeZh = score >= 6 ? "极高风险 · 授权码断链＋跨国主体受阻" : "高风险 · 授权码接口 3/31 失效";
+      price = "$2,490 / ¥16,800";
+      critical = true;
+    } else if (geo || pp) {
+      tier = "ls-saas-1490";
+      gradeEn = score >= 4 ? "HIGH · NON-AUTO CUTOVER REQUIRED" : "ELEVATED · MANUAL MOR CUTOVER";
+      gradeZh = score >= 4 ? "高风险 · 必须手工全包割接与老户保权" : "中高风险 · 官方直迁路径受限";
+      price = "$1,490 / ¥9,800";
+      critical = score >= 4;
+    }
+
+    var morRecEn = geo
+      ? "Recommended MoR: Paddle / Polar / Dodo Payments / Creem (Stripe Managed blocked outside 37 countries)"
+      : "Recommended MoR: Paddle / Polar / Dodo / Creem or Stripe Managed (verify 37-country entity match)";
+    var morRecZh = geo
+      ? "推荐目标平台：Paddle / Polar / Dodo Payments / Creem（37 国外无法用 Stripe Managed）"
+      : "推荐目标平台：Paddle / Polar / Dodo / Creem 或 Stripe（需复核主体归属与费率）";
+    if (lic || desk) {
+      morRecEn += "\n+ Self-Hosted Stack: Cloudflare Workers + D1 Ed25519 License Key API (0% commission, legacy key parity)";
+      morRecZh += "\n+ 授权码自托管方案：Cloudflare Workers + D1 Ed25519 原串兼容验签 API（零佣金、零月租）";
+    }
+    if (desk) {
+      morRecEn += "\n+ Binary Delivery: Cloudflare R2 Signed Download URLs replacing Lemon Squeezy files";
+      morRecZh += "\n+ 安装包分发替换：Cloudflare R2 签名直链替代原文件托管";
+    }
+
+    var bulletsEn = [];
+    var bulletsZh = [];
+    if (geo) {
+      bulletsEn.push("Start MoR KYB onboarding before mid-January 2027 to absorb 2–4 week approval queues.");
+      bulletsZh.push("务必在 2027 年 1 月中旬前提交新 MoR 主体 KYB 审核，留足 2–4 周审批缓冲。");
+    }
+    if (lic) {
+      bulletsEn.push("Import all existing Lemon Squeezy license keys into Cloudflare D1 so installed apps never break on April 1.");
+      bulletsZh.push("全量导入历史授权码至自有 Cloudflare D1，确保 4 月 1 日存量用户验签零中断。");
+    }
+    if (pp) {
+      bulletsEn.push("Map PayPal, usage-based & lifetime IDs cleanly and run the mandatory 14-day subscriber notice flow.");
+      bulletsZh.push("建立 PayPal / 按量 / 买断老户 ID 映射表，并按官方要求提前跑完 14 天客户通知。");
+    }
+    if (desk) {
+      bulletsEn.push("Ship offline-resilient Ed25519 signed leases alongside signed R2 installer downloads.");
+      bulletsZh.push("为桌面/插件客户端补齐 Ed25519 离线宽限租约与 R2 签名安装包下载。");
+    }
+    if (!bulletsEn.length) {
+      bulletsEn.push("Start with a 48h $390 / ¥2,800 Audit & Target Routing Table (100% credited if you upgrade within 14 days).");
+      bulletsEn.push("Confirm whether your Stripe entity is inside the 37-country whitelist and audit all active webhook handlers.");
+      bulletsZh.push("建议先跑 48 小时 $390 / ¥2,800 迁出审计与路由表（14 天内升级全包割接可全额抵扣）。");
+      bulletsZh.push("确认收款主体是否在 37 国白名单内，并全量盘点旧 Webhook 与老客户权限逻辑。");
+    }
+
+    return {
+      tier: tier,
+      gradeEn: gradeEn,
+      gradeZh: gradeZh,
+      price: price,
+      critical: critical,
+      stackEn: morRecEn,
+      stackZh: morRecZh,
+      bulletsEn: bulletsEn,
+      bulletsZh: bulletsZh,
+      flags: flags
+    };
+  }
+
+  function renderRisk() {
+    var r = computeRisk();
+    var zh = getLang() === "zh";
+    document.getElementById("optGeo").classList.toggle("checked", chkGeo.checked);
+    document.getElementById("optLicense").classList.toggle("checked", chkLicense.checked);
+    document.getElementById("optPaypal").classList.toggle("checked", chkPaypal.checked);
+    document.getElementById("optDesktop").classList.toggle("checked", chkDesktop.checked);
+    riskResultBox.classList.toggle("critical", r.critical);
+    riskGradeLabel.textContent = zh ? r.gradeZh : r.gradeEn;
+    riskPriceLabel.textContent = r.price;
+    riskTierTitle.textContent = TIER_LABELS[r.tier][zh ? "zh" : "en"];
+    riskStackBox.textContent = zh ? r.stackZh : r.stackEn;
+    var list = zh ? r.bulletsZh : r.bulletsEn;
+    riskBullets.innerHTML = list.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    renderPreview();
+  }
+
+  function syncSelects() {
+    var lang = getLang();
+    var i, opt, cfg;
+    for (i = 0; i < tierSelect.options.length; i++) {
+      opt = tierSelect.options[i];
+      cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+    for (i = 0; i < targetMor.options.length; i++) {
+      opt = targetMor.options[i];
+      cfg = MOR_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    appUrl.placeholder = zh ? "例如：https://yourapp.com 或产品主页" : "https://yourapp.com";
+    contactEmail.placeholder = zh ? "founder@yourapp.com 或微信号" : "founder@yourapp.com";
+    notesField.placeholder = zh
+      ? "例如：香港公司主体，约 420 位订阅老户（含 18% PayPal），Electron 桌面端调用了 /v1/licenses/validate，想迁至 Polar 或 Paddle + Cloudflare 验签。"
+      : "e.g. Hong Kong entity, ~420 active subscribers (18% PayPal), Electron desktop app calling /v1/licenses/validate on Next.js + Supabase.";
+    document.title = zh
+      ? "Past Light — Lemon Squeezy 2027-03-31 停服迁出冲刺与 Ed25519 自托管授权码 API"
+      : "Past Light — Lemon Squeezy Sunset (Mar 31, 2027) Migration Sprint & Self-Hosted Ed25519 License API";
+  }
+  function buildNotes() {
+    var r = computeRisk();
+    var raw = notesField.value.trim();
+    var flagsStr = r.flags.length ? r.flags.join(",") : "standard";
+    return "[LS-SUNSET] [tier:" + tierSelect.value + "] [target-mor:" + targetMor.value + "] [risk-flags:" + flagsStr + "] " + (raw || "Lemon Squeezy 2027-03-31 sunset cutover inquiry");
+  }
+  function buildPayload() {
+    var lang = getLang();
+    var zh = lang === "zh";
+    var uVal = appUrl.value.trim() || (zh ? "<产品链接>" : "<product-url>");
+    var cVal = contactEmail.value.trim() || (zh ? "<工作邮箱或微信号>" : "<work-email>");
+    var tLabel = TIER_LABELS[tierSelect.value] ? TIER_LABELS[tierSelect.value][lang] : tierSelect.value;
+    var mLabel = MOR_LABELS[targetMor.value] ? MOR_LABELS[targetMor.value][lang] : targetMor.value;
+    if (zh) {
+      return [
+        "Past Light Lemon Squeezy 2027-03-31 停服迁出需求单",
+        "===================================================",
+        "产品链接  : " + uVal,
+        "联系方式  : " + cVal,
+        "迁出档位  : " + tLabel,
+        "目标平台  : " + mLabel,
+        "范围确认  : " + (scopeConfirm.checked ? "已确认（固定范围代码/Webhook/授权码工程交付）" : "待勾选确认"),
+        "诊断备注  : " + buildNotes()
+      ].join("\n");
+    }
+    return [
+      "Past Light — Lemon Squeezy 2027-03-31 Sunset Migration Brief",
+      "============================================================",
+      "Product URL : " + uVal,
+      "Contact     : " + cVal,
+      "Package     : " + tLabel,
+      "Target MoR  : " + mLabel,
+      "Scope Ack   : " + (scopeConfirm.checked ? "CONFIRMED (Fixed-scope cutover & license engineering)" : "PENDING"),
+      "Notes       : " + buildNotes()
+    ].join("\n");
+  }
+  function renderPreview() {
+    payloadPreview.textContent = buildPayload();
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncSelects();
+    syncPlaceholders();
+    renderRisk();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  [chkGeo, chkLicense, chkPaypal, chkDesktop].forEach(function (el) {
+    el.addEventListener("change", renderRisk);
+  });
+  applyRiskBtn.addEventListener("click", function () {
+    var r = computeRisk();
+    tierSelect.value = r.tier;
+    if (chkGeo.checked && targetMor.value === "stripe") {
+      targetMor.value = "recommend";
+    }
+    renderPreview();
+    var sec = document.getElementById("intake-form");
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+    appUrl.focus();
+  });
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var sec = document.getElementById("intake-form");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      appUrl.focus();
+    });
+  });
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) { apply(); return; }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  function validate() {
+    var zh = getLang() === "zh";
+    if (!appUrl.value.trim() || appUrl.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写待迁出产品官网或店铺链接。" : "Please enter your product website or store URL.";
+      appUrl.focus();
+      return false;
+    }
+    if (!contactEmail.value.trim() || contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写工作邮箱（用于接收实时确认回执）或微信号。" : "Please enter your work email (for instant receipt) or WeChat ID.";
+      contactEmail.focus();
+      return false;
+    }
+    if (!scopeConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认工程交付范围说明。" : "Please confirm the fixed-scope engineering boundary before submitting.";
+      scopeConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = "[LS-SUNSET] " + tierSelect.value + " — " + appUrl.value.trim();
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交迁出需求并触发确认回执..." : "Submitting cutover brief to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "ai-rescue",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: appUrl.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: buildNotes()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已收到需求（单号 #" + res.d.id.slice(0, 8) + "），系统已向 " + contactEmail.value.trim() + " 触发确认回执；24 小时内回传精确迁移路线。"
+            : "Received (#" + res.d.id.slice(0, 8) + "). Confirmation dispatched to " + contactEmail.value.trim() + " — expect your cutover slot within 24h.";
+        } else {
+          statusMsg.textContent = zh ? "在线通道暂忙，正在切换邮件发送（或点右侧一键复制）。" : "Direct intake busy — opening email fallback (or click Copy Structured Brief).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；也可复制需求单直接发至 hello@pastlight.dev。" : "Network fallback — opening email client. You may also copy and send to hello@pastlight.dev.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = "[LS-SUNSET] " + tierSelect.value + " — " + appUrl.value.trim();
+    var text = "To: hello@pastlight.dev\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh ? "已复制到剪贴板，可直接发至 hello@pastlight.dev。" : "Structured brief copied — send directly to hello@pastlight.dev.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
