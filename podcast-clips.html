@@ -464,6 +464,23 @@
     color: var(--muted);
     line-height: 1.55;
   }
+  .clip-audio-badge {
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 7px 9px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .clip-audio-badge.voiced {
+    border-left: 2.5px solid var(--accent);
+    font-weight: 600;
+  }
+  .clip-audio-badge.silent {
+    border-left: 2px solid var(--blue-tick);
+    color: var(--muted);
+  }
   .clip-links {
     display: flex;
     align-items: center;
@@ -818,10 +835,11 @@
     <section class="sheet" id="samples" aria-labelledby="samples-title">
       <div class="sheet-head">
         <h2 id="samples-title">
-          <span data-en>Screening Deck: 3 Live 24-Second Editorial Data-Card Cuts</span>
-          <span data-zh>在线试映台：3 条 24 秒极简数据卡片实测样片</span>
+          <span data-en>Screening Deck: 3 Live Editorial Data-Card Cuts</span>
+          <span data-zh>在线试映台：3 条极简数据卡片实测样片</span>
         </h2>
-        <span class="sheet-sub">1080×1920 · H.264/AAC · Muted by default (click speaker to unmute)</span>
+        <span class="sheet-sub" data-en>1080×1920 · H.264/AAC · Sample 01 voiced (click play with sound) · Samples 02 &amp; 03 silent layout previews</span>
+        <span class="sheet-sub" data-zh>1080×1920 · H.264/AAC · 样片 01 含广播级配音（开声播放）· 样片 02/03 为静音领英排版预览</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
         <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
@@ -829,26 +847,30 @@
         <span class="pl-step-end"></span>
       </div>
       <div class="disclosure-bar">
-        <span data-en><strong>Editorial Demonstration Notice:</strong> These three 24-second clips are independent studio demonstration cuts derived from public B2B episode topics to illustrate Past Light's minimalist data-card visual format. Zero affiliation, endorsement, or client relationship with any referenced podcast or host is claimed or implied.</span>
-        <span data-zh><strong>独立演示样片声明：</strong>以下 3 条 24 秒竖屏短片均为 Past Light 基于公开 B2B 播客讨论议题制作的独立视觉格式样片，仅用于展示极简数据卡片剪辑水准，不代表亦不暗示与任何外部播客节目或主持人存在合作、背书或授权关系。</span>
+        <span data-en><strong>Editorial Demonstration Notice:</strong> These three vertical clips are independent studio demonstration cuts derived from public B2B episode topics to illustrate Past Light's minimalist data-card visual format. Sample 01 pairs an anonymized studio voiceover with our Revenue Benchmark Briefing card; Samples 02 &amp; 03 preview silent LinkedIn autoplay typography ready for your original episode audio. Zero affiliation, endorsement, or client relationship with any external show or host is claimed or implied.</span>
+        <span data-zh><strong>独立演示样片声明：</strong>以下 3 条竖屏短片均为 Past Light 基于公开 B2B 议题制作的独立视觉格式样片，仅用于展示极简数据卡片剪辑水准。样片 01 采用匿名棚级配音与营收基准数据卡同步呈现；样片 02/03 展示领英静音自动播放排版（实单直接接入您本人节目原声）。不代表亦不暗示与任何外部播客或主持人存在合作、背书或授权关系。</span>
       </div>
 
       <div class="clips-grid">
         <article class="clip-card">
           <div class="clip-top">
             <span class="clip-index">SAMPLE 01</span>
-            <span>24s · 1080×1920</span>
+            <span>22s · 1080×1920</span>
+          </div>
+          <div class="clip-audio-badge voiced">
+            <span data-en>🎙️ Studio Voiceover Synced (Click Play With Sound) — Anonymized Executive Benchmark Demo</span>
+            <span data-zh>🎙️ 棚级播音同步配音（点击开声播放）— 匿名高管基准数据演示</span>
           </div>
           <div class="video-shell">
-            <video controls playsinline muted preload="metadata" width="1080" height="1920" aria-label="Sample 01 GTM Science CRO AI productivity data-card vertical clip">
+            <video controls playsinline preload="metadata" width="1080" height="1920" aria-label="Sample 01 Revenue Benchmark Briefing voiced executive data-card vertical clip">
               <source src="./samples/clips/01-gtm-science-sample.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="clip-meta">
-            <h3 data-en>CRO AI Productivity Benchmarks</h3>
-            <h3 data-zh>CRO 营收团队 AI 提效基准数据卡</h3>
-            <p data-en>Editorial demonstration cut modeled on public B2B GTM survey discussions: turns dense CRO productivity percentages into a scannable executive chart card built for silent LinkedIn feeds.</p>
-            <p data-zh>基于公开 B2B 营收调研议题制作的演示切片：将零散的 CRO 调研百分比重构为高对比度数据卡片，适配领英静音刷屏场景。</p>
+            <h3 data-en>Revenue Benchmark Briefing</h3>
+            <h3 data-zh>CRO 营收基准简报（有声同步版）</h3>
+            <p data-en>Anonymized executive benchmark cut with broadcast-grade studio narration synced to minimalist CRO productivity data cards — click play with sound to hear exact audio-visual pacing.</p>
+            <p data-zh>匿名高管营收基准演示片，配齐广播级棚录旁白与极简数据卡片节奏同步——点击开声播放即可试听完整音画卡点。</p>
           </div>
           <div class="clip-links">
             <span data-en>Topic: B2B Revenue &amp; GTM</span>
@@ -862,16 +884,20 @@
             <span class="clip-index">SAMPLE 02</span>
             <span>24s · 1080×1920</span>
           </div>
+          <div class="clip-audio-badge silent">
+            <span data-en>🔇 Silent LinkedIn Autoplay Layout Preview (Ready for Your Original Episode Audio)</span>
+            <span data-zh>🔇 领英静音自动播放排版预览（实单接入您的原声播客音轨）</span>
+          </div>
           <div class="video-shell">
-            <video controls playsinline muted preload="metadata" width="1080" height="1920" aria-label="Sample 02 Scaling Executive boardroom AI strategy data-card vertical clip">
+            <video controls playsinline muted preload="metadata" width="1080" height="1920" aria-label="Sample 02 Boardroom AI Strategy silent LinkedIn autoplay layout preview">
               <source src="./samples/clips/04-scaling-executive-sample.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="clip-meta">
             <h3 data-en>Boardroom AI Strategy Briefing</h3>
             <h3 data-zh>CEO 与董事会 AI 战略决策简报卡</h3>
-            <p data-en>Editorial demonstration cut modeled on public executive-coaching briefings: pairs restrained typographic hierarchy with clear board-level decision cues instead of hype captions.</p>
-            <p data-zh>基于公开高管教练与董事会 AI 议题制作的演示切片：用克制的纸媒层级与决策锚点替代廉价网红字幕，贴合 CEO/董事受众审美。</p>
+            <p data-en>Silent-scroll typographic layout preview modeled on executive-coaching briefings: pairs restrained typographic hierarchy with clear board-level decision cues ready for your host audio track.</p>
+            <p data-zh>面向高管教练与董事会 AI 议题的静音排版预览：用克制的纸媒层级与决策锚点替代网红字幕，实单直接对齐您的原声节目音轨。</p>
           </div>
           <div class="clip-links">
             <span data-en>Topic: CEO &amp; Board Advisory</span>
@@ -885,16 +911,20 @@
             <span class="clip-index">SAMPLE 03</span>
             <span>24s · 1080×1920</span>
           </div>
+          <div class="clip-audio-badge silent">
+            <span data-en>🔇 Silent LinkedIn Autoplay Layout Preview (Ready for Your Original Episode Audio)</span>
+            <span data-zh>🔇 领英静音自动播放排版预览（实单接入您的原声播客音轨）</span>
+          </div>
           <div class="video-shell">
-            <video controls playsinline muted preload="metadata" width="1080" height="1920" aria-label="Sample 03 WYTPod make-on-demand unit economics data-card vertical clip">
+            <video controls playsinline muted preload="metadata" width="1080" height="1920" aria-label="Sample 03 Make-on-Demand Unit Economics silent LinkedIn autoplay layout preview">
               <source src="./samples/clips/06-wytpod-sample.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="clip-meta">
             <h3 data-en>Make-on-Demand Unit Economics</h3>
             <h3 data-zh>按需制造库存周转与单位经济模型卡</h3>
-            <p data-en>Editorial demonstration cut modeled on public SaaS &amp; commerce operator interviews: highlights dead-inventory risk and cash-conversion mechanics in crisp, save-worthy numbers.</p>
-            <p data-zh>基于公开电商与 SaaS 操盘手访谈议题制作的演示切片：将呆滞库存风险与现金周转结构提炼为一眼可收藏的财务数字卡片。</p>
+            <p data-en>Silent-scroll typographic layout preview modeled on SaaS &amp; commerce operator interviews: highlights dead-inventory risk and cash-conversion mechanics ready for your original audio.</p>
+            <p data-zh>面向电商与 SaaS 操盘手访谈的静音排版预览：将呆滞库存风险与现金周转结构提炼为高收藏率财务数字卡片，实单同步对齐原声。</p>
           </div>
           <div class="clip-links">
             <span data-en>Topic: Commerce &amp; Ops Margins</span>
