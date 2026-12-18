@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>48-Hour Pre-LOI SaaS Technical Due Diligence Red-Flag Audit — Past Light</title>
+<meta name="description" content="48-hour fixed-price Pre-LOI SaaS Technical Due Diligence Red-Flag Audit ($1,290 / $1,950 direct, $950 white-label for independent CTOs). Catch RLS leaks, AI spend bombs, schema locks, circular debt &amp; hardcoded secrets before signing LOI." />
+<link rel="canonical" href="https://pastlight.dev/tech-dd.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141414'/%3E%3Cpath d='M7 23V9h9.5c3.2 0 5.5 2 5.5 4.8S19.7 18.6 16.5 18.6H11V23H7zm4-8h5.2c1.2 0 2-.7 2-1.7s-.8-1.7-2-1.7H11V15z' fill='%23EEEEEE'/%3E%3Crect x='23' y='9' width='2.5' height='14' fill='%23C72043'/%3E%3C/svg%3E" />
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("pl_theme");
+    if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+    var p = new URLSearchParams(window.location.search).get("lang");
+    if (p === "zh" || p === "en") document.documentElement.setAttribute("data-lang", p);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg-base: #F3F1ED;
+  --bg-recess: #ECE9E2;
+  --bg-card: #FFFFFF;
+  --ink-1: #191919;
+  --ink-2: #4E4E4E;
+  --ink-3: #6E6E6E;
+  --divider: #123C70;
+  --divider-soft: rgba(18, 60, 112, 0.24);
+  --focus: #C72043;
+  --focus-soft: rgba(199, 32, 67, 0.12);
+  --hairline: rgba(25, 25, 25, 0.14);
+  --sheet-shadow: 0 2px 10px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-base: #141414;
+    --bg-recess: #191919;
+    --bg-card: #1E1E1E;
+    --ink-1: #EEEEEE;
+    --ink-2: #B4B4B4;
+    --ink-3: #888888;
+    --divider: #7CB0EE;
+    --divider-soft: rgba(124, 176, 238, 0.26);
+    --focus: #F0415E;
+    --focus-soft: rgba(240, 65, 94, 0.16);
+    --hairline: rgba(238, 238, 238, 0.14);
+    --sheet-shadow: 0 4px 16px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.36);
+  }
+}
+:root[data-theme="dark"] {
+  --bg-base: #141414;
+  --bg-recess: #191919;
+  --bg-card: #1E1E1E;
+  --ink-1: #EEEEEE;
+  --ink-2: #B4B4B4;
+  --ink-3: #888888;
+  --divider: #7CB0EE;
+  --divider-soft: rgba(124, 176, 238, 0.26);
+  --focus: #F0415E;
+  --focus-soft: rgba(240, 65, 94, 0.16);
+  --hairline: rgba(238, 238, 238, 0.14);
+  --sheet-shadow: 0 4px 16px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.36);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg-base); color: var(--ink-1); scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.62;
+  background: var(--bg-base);
+  color: var(--ink-1);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+html[data-lang="en"] [data-zh] { display: none !important; }
+html[data-lang="zh"] [data-en] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 22px 72px; }
+header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 30px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 17px;
+  color: var(--ink-1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand-dot { width: 8px; height: 8px; border-radius: 1px; background: var(--focus); display: inline-block; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; font-size: 13px; }
+nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--ink-1); }
+nav a.nav-active { color: var(--ink-1); font-weight: 700; border-bottom: 2px solid var(--focus); padding-bottom: 2px; }
+.nav-notch { width: 1px; height: 11px; background: var(--divider); transform: skewX(-16deg); display: inline-block; opacity: 0.72; }
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: var(--bg-card);
+  color: var(--ink-1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.ctrl-btn:hover { border-color: var(--divider); }
+.lang-group { display: inline-flex; border: 1px solid var(--hairline); border-radius: 3px; overflow: hidden; }
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: var(--bg-card);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.lang-btn.active { background: var(--ink-1); color: var(--bg-base); font-weight: 700; }
+.caliper-horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; pointer-events: none; }
+.caliper-horizon::before { content: ""; position: absolute; left: 10px; right: 10px; top: 3px; height: 1px; background: var(--divider); }
+.caliper-horizon::after { content: ""; position: absolute; left: 10px; right: 10px; top: 1px; height: 5px; border-left: 1px solid var(--divider); border-right: 1px solid var(--divider); }
+.caliper-origin { position: absolute; left: 26%; top: 0; width: 9px; height: 7px; border-top: 1px solid var(--divider); }
+.caliper-origin::after { content: ""; position: absolute; left: 4px; top: 0; width: 1px; height: 7px; background: var(--divider); }
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--focus);
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kicker::before { content: ""; width: 16px; height: 2px; background: var(--focus); display: inline-block; }
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  max-width: 920px;
+}
+.lead { color: var(--ink-2); font-size: 16px; max-width: 820px; margin: 0 0 22px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+}
+.btn-primary { background: var(--focus); color: #FFFFFF; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-secondary { background: var(--bg-card); color: var(--ink-1); border-color: var(--hairline); }
+.btn-secondary:hover { border-color: var(--divider); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.fact {
+  background: var(--bg-recess);
+  padding: 13px 14px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  min-width: 0;
+}
+.fact strong { display: block; color: var(--ink-1); font-family: var(--font-mono); font-size: 14px; margin-bottom: 3px; }
+
+.sheet {
+  background: var(--bg-card);
+  box-shadow: var(--sheet-shadow);
+  border-radius: 4px;
+  padding: 26px 24px;
+  margin-bottom: 26px;
+}
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sheet-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.sheet-head h2::before { content: ""; width: 14px; height: 2px; background: var(--divider); display: inline-block; flex-shrink: 0; }
+.meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+.pl-step-divider { display: flex; align-items: flex-end; margin: 12px 0 20px; height: 8px; }
+.pl-step-cap { stroke: var(--divider); flex-shrink: 0; }
+.pl-step-line { flex: 1; height: 1px; background: var(--divider); margin-bottom: 0.5px; }
+.pl-step-end { width: 1px; height: 5px; background: var(--divider); flex-shrink: 0; }
+
+.est-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: start;
+}
+.preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.preset-btn {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: var(--bg-base);
+  color: var(--ink-1);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--divider); }
+.flag-list { display: grid; gap: 9px; margin-bottom: 16px; }
+.flag-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--bg-recess);
+  border-radius: 3px;
+  border-left: 2.5px solid transparent;
+  cursor: pointer;
+}
+.flag-item.checked {
+  border-left-color: var(--focus);
+  background: var(--focus-soft);
+}
+.flag-item input { margin-top: 3px; accent-color: var(--focus); flex-shrink: 0; }
+.flag-main { min-width: 0; flex: 1; }
+.flag-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.flag-title { font-weight: 700; font-size: 13.5px; color: var(--ink-1); }
+.flag-hrs { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
+.flag-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+.slider-box {
+  background: var(--bg-recess);
+  padding: 12px 14px;
+  border-radius: 3px;
+}
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.slider-val { font-family: var(--font-mono); color: var(--divider); }
+input[type="range"] { width: 100%; accent-color: var(--focus); cursor: pointer; }
+
+.result-panel {
+  background: var(--bg-recess);
+  border-radius: 4px;
+  padding: 18px;
+  border-left: 3px solid var(--focus);
+  min-width: 0;
+}
+.result-panel.clean { border-left-color: var(--divider); }
+.r-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--focus);
+  margin-bottom: 6px;
+}
+.result-panel.clean .r-badge { color: var(--divider); }
+.r-title { font-size: 17px; font-weight: 700; margin: 0 0 12px; line-height: 1.3; }
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi-card {
+  background: var(--bg-card);
+  padding: 12px;
+  border-radius: 3px;
+  min-width: 0;
+}
+.kpi-lbl { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); text-transform: uppercase; }
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-1);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.loi-box {
+  background: var(--bg-card);
+  padding: 11px 13px;
+  border-radius: 3px;
+  border-left: 2px solid var(--divider);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-bottom: 14px;
+}
+.loi-box strong { color: var(--ink-1); }
+.engine-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.eng-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: var(--bg-card);
+  color: var(--ink-1);
+  border: 1px solid var(--hairline);
+}
+.est-cta { width: 100%; }
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.pillar {
+  background: var(--bg-recess);
+  padding: 14px;
+  border-radius: 3px;
+  border-top: 2px solid var(--divider);
+  min-width: 0;
+}
+.pillar-code { font-family: var(--font-mono); font-size: 11px; color: var(--focus); font-weight: 700; margin-bottom: 4px; }
+.pillar h3 { margin: 0 0 6px; font-size: 14.5px; }
+.pillar p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.plan {
+  background: var(--bg-recess);
+  border-radius: 4px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 2.5px solid var(--divider);
+  min-width: 0;
+}
+.plan.featured {
+  background: var(--bg-card);
+  box-shadow: var(--sheet-shadow);
+  border-top-color: var(--focus);
+}
+.plan-name { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; }
+.plan-title { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+.plan-price { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--ink-1); margin-bottom: 12px; }
+.plan-price span { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.plan ul { margin: 0 0 18px; padding-left: 17px; font-size: 13.5px; color: var(--ink-2); display: grid; gap: 7px; }
+.plan-pick {
+  appearance: none;
+  width: 100%;
+  border: 1px solid var(--divider);
+  background: var(--bg-card);
+  color: var(--ink-1);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.plan.featured .plan-pick { background: var(--focus); border-color: var(--focus); color: #FFFFFF; }
+
+.scope-box {
+  margin-top: 18px;
+  background: var(--bg-recess);
+  padding: 16px 18px;
+  border-radius: 3px;
+  border-left: 2.5px solid var(--divider);
+  font-size: 13px;
+  color: var(--ink-2);
+  display: grid;
+  gap: 8px;
+}
+.scope-box strong { color: var(--ink-1); }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.fld-lbl { font-size: 13px; font-weight: 600; color: var(--ink-1); }
+input[type="text"], select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: var(--bg-base);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+textarea { min-height: 92px; resize: vertical; }
+.status-msg { font-family: var(--font-mono); font-size: 13px; color: var(--focus); min-height: 22px; margin: 12px 0; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.preview-pre {
+  background: var(--bg-recess);
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+footer {
+  position: relative;
+  padding-top: 22px;
+  margin-top: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+footer .caliper-horizon { top: 0; bottom: auto; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.footer-links a { color: var(--ink-2); text-decoration: none; }
+.footer-links a:hover { color: var(--ink-1); }
+@media (max-width: 860px) {
+  .est-grid, .pricing-grid, .facts, .pillars-grid, .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 18px 14px 56px; }
+  .sheet { padding: 18px 14px; }
+  .kpi-row { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span>Past Light</a>
+    <nav>
+      <a href="./">Home</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a class="nav-active" href="./tech-dd.html">Pre-LOI Tech DD</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ai-rescue.html">AI Rescue</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./rls-check.html">Free RLS Check</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./trust-center.html">Trust Center</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <span class="lang-group" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btnEn">EN</button>
+        <button type="button" class="lang-btn" id="btnZh">中文</button>
+      </span>
+      <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Toggle theme">Dark</button>
+    </nav>
+    <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+  </header>
+
+  <div class="kicker">
+    <span data-en>PAST LIGHT PRE-LOI TECH DD · SEARCH FUNDS, MICRO-PE &amp; FRACTIONAL CTOS</span>
+    <span data-zh>PAST LIGHT 并购前技术尽调 · SEARCH FUND / 小微并购与独立 CTO 白标中台</span>
+  </div>
+
+  <h1 data-en>48-Hour Pre-LOI SaaS Technical Due Diligence Red-Flag Audit — Without the $15,000 Consulting Delay.</h1>
+  <h1 data-zh>48 小时并购前 SaaS 技术尽调红旗预扫——省去 $15,000 机构报价与 3 周等待。</h1>
+
+  <p class="lead" data-en>Built for self-funded searchers, $100K–$3M Acquire.com &amp; micro-PE buyers, and independent fractional CTOs closing year-end and Q1 deals. We combine 8 deterministic code-audit engines with senior engineering triage to surface hidden RLS leaks, unbounded AI API bills, schema lock bombs, and bus-factor debt in 48 hours — complete with line-level proof and post-close remediation cost ranges.</p>
+  <p class="lead" data-zh>专为自筹资金 Search Fund、$100K–$3M 微型 SaaS 买家及独立前 CTO 尽调顾问打造。复用 Past Light 8 大确定性静态审计引擎加一线工程师复核，48 小时交付代码行级红旗证据与交割后修复工时/美元报价表，支持独立顾问零品牌白标转售。</p>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="#dd-form"><span data-en>Start 48h Red-Flag Audit ($1,290) →</span><span data-zh>启动 48h 技术尽调红旗预扫（$1,290）→</span></a>
+    <a class="btn-secondary" href="#risk-estimator"><span data-en>Estimate Post-Close Remediation Cost</span><span data-zh>测算交割后修复成本</span></a>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><strong>48 Hours</strong><span data-en>Pre-LOI turnaround (year-end open)</span><span data-zh>48 小时交付（年底不休）</span></div>
+    <div class="fact"><strong>$1,290 / $1,950</strong><span data-en>vs $5K–$30K legacy Tech DD firms</span><span data-zh>对比传统机构 $5K–$30K</span></div>
+    <div class="fact"><strong>$950 White-Label</strong><span data-en>Zero branding for fractional CTOs</span><span data-zh>独立 CTO 零品牌白标中台</span></div>
+    <div class="fact"><strong>NDA + 7-Day Wipe</strong><span data-en>Cryptographic source destruction</span><span data-zh>签 NDA ＋ 7 日销毁源码</span></div>
+  </div>
+
+  <section class="sheet" id="risk-estimator">
+    <div class="sheet-head">
+      <h2 data-en>Interactive Red-Flag Risk &amp; Post-Close Remediation Cost Estimator</h2>
+      <h2 data-zh>交互式红旗风险与交割后工程修复成本测算器</h2>
+      <span class="meta" data-en>Assumes $150/hr US senior engineering remediation benchmark</span>
+      <span class="meta" data-zh>按美国高级工程师 $150/小时修复基准实时估算</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="est-grid">
+      <div>
+        <div class="preset-bar">
+          <button type="button" class="preset-btn" id="presetAiSaas">Preset: AI-Built Micro-SaaS</button>
+          <button type="button" class="preset-btn" id="presetLegacy">Preset: Legacy B2B Monolith</button>
+          <button type="button" class="preset-btn" id="presetClean">Preset: Clean Baseline</button>
+        </div>
+
+        <div class="flag-list">
+          <label class="flag-item checked" id="lblRls">
+            <input type="checkbox" id="chkRls" checked />
+            <div class="flag-main">
+              <div class="flag-top">
+                <span class="flag-title">Supabase / Postgres RLS &amp; Multi-Tenant Auth Bypass</span>
+                <span class="flag-hrs">40–90 hrs · $6K–$13.5K</span>
+              </div>
+              <div class="flag-sub">Missing RLS policies, permissive <code>USING (true)</code>, leaked <code>service_role</code> keys, or cross-tenant IDOR.</div>
+            </div>
+          </label>
+
+          <label class="flag-item checked" id="lblAiCost">
+            <input type="checkbox" id="chkAiCost" checked />
+            <div class="flag-main">
+              <div class="flag-top">
+                <span class="flag-title">Unbounded AI / LLM API Cost Blowup &amp; FinOps Leaks</span>
+                <span class="flag-hrs">24–60 hrs · $3.6K–$9K</span>
+              </div>
+              <div class="flag-sub">Missing <code>max_tokens</code>, retry loops without backoff, uncached prompts, or margin-crushing token spikes.</div>
+            </div>
+          </label>
+
+          <label class="flag-item" id="lblDeps">
+            <input type="checkbox" id="chkDeps" />
+            <div class="flag-main">
+              <div class="flag-top">
+                <span class="flag-title">Unpinned Dependencies, Critical CVEs &amp; Copyleft Drift</span>
+                <span class="flag-hrs">20–50 hrs · $3K–$7.5K</span>
+              </div>
+              <div class="flag-sub">Floating package ranges, EOL runtimes, slopsquatted AI packages, or unvetted AGPL/GPL contamination.</div>
+            </div>
+          </label>
+
+          <label class="flag-item" id="lblArch">
+            <input type="checkbox" id="chkArch" />
+            <div class="flag-main">
+              <div class="flag-top">
+                <span class="flag-title">Circular Architecture &amp; Single-Dev Bus Factor</span>
+                <span class="flag-hrs">60–140 hrs · $9K–$21K</span>
+              </div>
+              <div class="flag-sub">Tangled circular modules, zero CI tests, undocumented manual deploy scripts, or founder-only tribal knowledge.</div>
+            </div>
+          </label>
+
+          <label class="flag-item" id="lblSchema">
+            <input type="checkbox" id="chkSchema" />
+            <div class="flag-main">
+              <div class="flag-top">
+                <span class="flag-title">Locking SQL Migrations &amp; Fragile API Contracts</span>
+                <span class="flag-hrs">25–65 hrs · $3.8K–$9.8K</span>
+              </div>
+              <div class="flag-sub"><code>ACCESS EXCLUSIVE</code> migration traps, N+1 query storms, or unversioned breaking client endpoints.</div>
+            </div>
+          </label>
+
+          <label class="flag-item checked" id="lblSecrets">
+            <input type="checkbox" id="chkSecrets" checked />
+            <div class="flag-main">
+              <div class="flag-top">
+                <span class="flag-title">Hardcoded Secrets &amp; PII / PCI Telemetry Leakage</span>
+                <span class="flag-hrs">30–70 hrs · $4.5K–$10.5K</span>
+              </div>
+              <div class="flag-sub">Live API keys committed in Git history, unredacted customer PII in logs/Sentry, or missing webhook signatures.</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-row">
+            <span data-en>Target Acquisition Enterprise Value (Deal Size)</span>
+            <span data-zh>标的收购估值规模（Deal Size）</span>
+            <span class="slider-val" id="dealVal">$750,000</span>
+          </div>
+          <input type="range" id="inDealSize" min="150000" max="3000000" step="50000" value="750000" />
+        </div>
+      </div>
+
+      <div class="result-panel" id="resultPanel">
+        <div class="r-badge" id="rBadge">ELEVATED RISK · PRE-LOI PRICE ADJUSTMENT</div>
+        <h3 class="r-title" id="rTitle">3 Red-Flag Classes Selected — Quantify Before Signing LOI</h3>
+
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="kpi-lbl">Post-Close Engineering Hours</div>
+            <div class="kpi-val" id="kHours">94 – 220 hrs</div>
+            <div class="kpi-sub">Deterministic estimate range</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Remediation Cost ($150/hr)</div>
+            <div class="kpi-val" id="kCost">$14,100 – $33,000</div>
+            <div class="kpi-sub" id="kEvPct">1.9% – 4.4% of $750K deal</div>
+          </div>
+        </div>
+
+        <div class="loi-box" id="loiGuidance">
+          <strong>Suggested LOI Negotiation Lever:</strong> Request seller-funded pre-close remediation or an escrow holdback matching the upper remediation bound before waiving technical diligence.
+        </div>
+
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-bottom:6px">PAST LIGHT AUDIT ENGINES TRIGGERED:</div>
+        <div class="engine-tags" id="engineTags"></div>
+
+        <button type="button" class="btn-primary est-cta" id="estCtaBtn">Lock $1,290 Pre-LOI Red-Flag Audit →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head">
+      <h2 data-en>Why We Deliver in 48 Hours: 8 Production Code Gates + Senior Human Verification</h2>
+      <h2 data-zh>为什么 48 小时能出深度报告：8 大自研确定性引擎＋高级工程师人工复核</h2>
+      <span class="meta">Zero $49 shallow linter fluff · File-and-line proof</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-code">DIFFVISE + PIIWEIR</div>
+        <h3>Security, RLS &amp; Secret Hygiene</h3>
+        <p>Audits Supabase/Postgres RLS gaps, Git-history credential leaks, PII/PCI/HIPAA log exposure, Stripe webhook verification, and AI package slopsquatting.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-code">BURNVALVE</div>
+        <h3>Cloud FinOps &amp; AI Margin Risks</h3>
+        <p>Flags unbounded LLM loops, missing token caps, prompt-cache busting, runaway serverless/NAT costs, and true gross-margin erosion hidden in code.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-code">CYCLECUT + SCHEMABRACE</div>
+        <h3>Architecture &amp; Migration Debt</h3>
+        <p>Maps circular dependency clusters, dangerous table-locking migrations, ORM N+1 bottlenecks, and single-maintainer operational bus factor.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-code">SPECCINCH + FAULTCHOKE</div>
+        <h3>Reliability &amp; Payment Integrity</h3>
+        <p>Detects missing payment <code>Idempotency-Key</code> guards, retry storms, missing external HTTP timeouts, and breaking API/webhook contracts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="pricing">
+    <div class="sheet-head">
+      <h2 data-en>Fixed-Price Pre-LOI Tech DD &amp; White-Label Wholesale Tiers</h2>
+      <h2 data-zh>明码标价 · 直客尽调与独立 CTO 白标批发</h2>
+      <span class="meta">Payoneer B2B invoice or Upwork contract · Zero retainer lock-in</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <div>
+          <div class="plan-name">TIER 01 · DIRECT PRE-LOI</div>
+          <h3 class="plan-title">Standard Single-App Red-Flag Audit</h3>
+          <div class="plan-price">$1,290 <span>· 48h delivery</span></div>
+          <ul>
+            <li>Full 8-pillar audit across 1 primary repository (monolith or full-stack SaaS)</li>
+            <li>Executive Red-Flag Report PDF with file-and-line code evidence</li>
+            <li>Post-close engineering remediation hours &amp; USD budget table</li>
+            <li>License/CVE inventory + bus-factor &amp; deployability scorecard</li>
+            <li>Mutual NDA + signed 7-day source-code destruction certificate</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="dd-single-1290">Select Standard Audit ($1,290) →</button>
+      </div>
+
+      <div class="plan featured">
+        <div>
+          <div class="plan-name">TIER 02 · MULTI-SERVICE + STAGING · MOST CHOSEN</div>
+          <h3 class="plan-title">Multi-Service Audit + Live Staging Scan</h3>
+          <div class="plan-price">$1,950 <span>· 48–72h delivery</span></div>
+          <ul>
+            <li>Covers up to 3 repos (backend, frontend, infra/Terraform/migrations)</li>
+            <li>Authorized non-destructive staging security, RLS, headers &amp; API probe</li>
+            <li>AI/Cloud unit-economics &amp; hidden gross-margin risk appendix</li>
+            <li>LOI price-adjustment &amp; escrow holdback engineering memo</li>
+            <li>Async Q&amp;A follow-up with buyer or seller engineering lead</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="dd-multi-1950">Select Multi-Service + Staging ($1,950) →</button>
+      </div>
+
+      <div class="plan">
+        <div>
+          <div class="plan-name">TIER 03 · FRACTIONAL CTO WHOLESALE</div>
+          <h3 class="plan-title">White-Label Tech DD Engine (Zero Branding)</h3>
+          <div class="plan-price">$950 <span>/ engagement wholesale</span></div>
+          <ul>
+            <li>Built for independent fractional CTOs &amp; boutique M&amp;A tech advisors</li>
+            <li><strong>Zero Past Light branding</strong> — editable Markdown/DOCX + raw evidence</li>
+            <li>Drop directly into your $8,000–$15,000 client Tech DD deliverable</li>
+            <li>Strict non-solicitation agreement — we never contact buyer or seller</li>
+            <li>36–48h turnaround even during late-December tax-year closings</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="dd-whitelabel-950">Select CTO White-Label ($950) →</button>
+      </div>
+    </div>
+
+    <div class="scope-box">
+      <div><strong>Strict Engineering Scope (Non-Legal / Non-CPA):</strong> Past Light delivers deterministic source-code, architecture, security, and cloud-cost engineering red-flag evidence only. This audit is <strong>not legal advice, not IP ownership/title counsel, and not a CPA or Quality-of-Earnings financial audit</strong>. Engagement liability is strictly capped at fees paid for the audit.</div>
+      <div><strong>Confidentiality, NDA &amp; 7-Day Source Destruction:</strong> We execute a standard mutual NDA prior to read-only repository access (or zipped snapshot transfer). All analysis runs inside an isolated single-tenant environment, zero customer code is sent to third-party training APIs, and <strong>all source code copies are permanently wiped within 7 days of report delivery</strong> with written confirmation.</div>
+    </div>
+  </section>
+
+  <section class="sheet" id="dd-form">
+    <div class="sheet-head">
+      <h2 data-en>Initiate Confidential 48-Hour Pre-LOI Tech DD Intake</h2>
+      <h2 data-zh>启动保密 48 小时并购前技术尽调排期</h2>
+      <span class="meta">Mutual NDA sent within 4 hours · Zero automated repo scraping</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <form id="ddForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label class="fld-lbl" for="targetUrl">Deal Codename, Stack, or Public Target URL *</label>
+          <input type="text" id="targetUrl" required placeholder="Project Atlas (Next.js + Supabase + OpenAI) or https://..." />
+        </div>
+        <div class="field">
+          <label class="fld-lbl" for="contactEmail">Buyer / Advisor Work Email *</label>
+          <input type="text" id="contactEmail" required placeholder="partner@searchfund.com" />
+        </div>
+        <div class="field full">
+          <label class="fld-lbl" for="tierSelect">Audit Tier</label>
+          <select id="tierSelect">
+            <option value="dd-single-1290">Direct Pre-LOI Single-App Red-Flag Audit ($1,290 · 48h)</option>
+            <option value="dd-multi-1950" selected>Multi-Service + Live Staging Scan ($1,950 · 48–72h)</option>
+            <option value="dd-whitelabel-950">Independent Fractional CTO White-Label Wholesale ($950 · Zero Branding)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label class="fld-lbl" for="notesField">Deal Timeline, Repo Stack &amp; Priority Concerns (NDA instructions)</label>
+          <textarea id="notesField" placeholder="e.g. LOI deadline Dec 28, ~$850K EV SaaS on Supabase + Node + Stripe; suspect AI margin creep and missing RLS. Need mutual NDA before read-only GitHub invite."></textarea>
+        </div>
+      </div>
+      <div class="status-msg" id="statusMsg" role="status"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Request NDA &amp; Lock 48h Audit Slot →</button>
+        <button type="button" class="btn-secondary" id="copyBtn">Copy Structured Intake Brief</button>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </form>
+  </section>
+
+  <footer>
+    <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    <span>Past Light · 48-Hour Pre-LOI SaaS Technical Due Diligence</span>
+    <span class="footer-links">
+      <a href="./">Home</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ai-rescue.html">AI Rescue</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./rls-check.html">Free RLS Check</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./trust-center.html">Trust Center</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ces-2027.html">CES 2027</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./llms.txt">llms.txt</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+    </span>
+  </footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var themeToggle = document.getElementById("themeToggle");
+
+  var flags = [
+    { id: "chkRls", lbl: "lblRls", minH: 40, maxH: 90, sev: 3, name: "RLS/Auth Bypass", eng: "DiffVise + RLS Probe" },
+    { id: "chkAiCost", lbl: "lblAiCost", minH: 24, maxH: 60, sev: 2, name: "AI API Cost Blowup", eng: "BurnValve" },
+    { id: "chkDeps", lbl: "lblDeps", minH: 20, maxH: 50, sev: 2, name: "Unpinned Deps / CVEs", eng: "DiffVise Supply-Chain" },
+    { id: "chkArch", lbl: "lblArch", minH: 60, maxH: 140, sev: 2, name: "Circular Debt / Bus Factor", eng: "CycleCut" },
+    { id: "chkSchema", lbl: "lblSchema", minH: 25, maxH: 65, sev: 2, name: "Schema Lock / API Drift", eng: "SchemaBrace + SpecCinch" },
+    { id: "chkSecrets", lbl: "lblSecrets", minH: 30, maxH: 70, sev: 3, name: "Hardcoded Secrets / PII", eng: "PiiWeir + FaultChoke" }
+  ];
+
+  var inDealSize = document.getElementById("inDealSize");
+  var dealVal = document.getElementById("dealVal");
+  var resultPanel = document.getElementById("resultPanel");
+  var rBadge = document.getElementById("rBadge");
+  var rTitle = document.getElementById("rTitle");
+  var kHours = document.getElementById("kHours");
+  var kCost = document.getElementById("kCost");
+  var kEvPct = document.getElementById("kEvPct");
+  var loiGuidance = document.getElementById("loiGuidance");
+  var engineTags = document.getElementById("engineTags");
+  var estCtaBtn = document.getElementById("estCtaBtn");
+
+  var form = document.getElementById("ddForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var statusMsg = document.getElementById("statusMsg");
+  var requestPreview = document.getElementById("requestPreview");
+
+  var recTier = "dd-multi-1950";
+
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function isDark() {
+    var a = root.getAttribute("data-theme");
+    if (a === "dark") return true;
+    if (a === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeLabel() {
+    var d = isDark();
+    themeToggle.textContent = getLang() === "zh" ? (d ? "亮色" : "暗色") : (d ? "Light" : "Dark");
+  }
+
+  function selectedNames() {
+    var out = [];
+    flags.forEach(function (f) {
+      if (document.getElementById(f.id).checked) out.push(f.name);
+    });
+    return out;
+  }
+
+  function fmtUsd(n) {
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+
+  function renderEstimator() {
+    var minH = 0;
+    var maxH = 0;
+    var count = 0;
+    var sevSum = 0;
+    var engines = [];
+
+    flags.forEach(function (f) {
+      var cb = document.getElementById(f.id);
+      var lb = document.getElementById(f.lbl);
+      lb.className = "flag-item" + (cb.checked ? " checked" : "");
+      if (cb.checked) {
+        minH += f.minH;
+        maxH += f.maxH;
+        count += 1;
+        sevSum += f.sev;
+        engines.push(f.eng);
+      }
+    });
+
+    var ev = Number(inDealSize.value);
+    dealVal.textContent = fmtUsd(ev);
+
+    var minCost = minH * 150;
+    var maxCost = maxH * 150;
+    var pctMin = ev > 0 ? ((minCost / ev) * 100).toFixed(1) : "0.0";
+    var pctMax = ev > 0 ? ((maxCost / ev) * 100).toFixed(1) : "0.0";
+
+    kHours.textContent = count === 0 ? "0 hrs" : (minH + " – " + maxH + " hrs");
+    kCost.textContent = count === 0 ? "$0" : (fmtUsd(minCost) + " – " + fmtUsd(maxCost));
+    kEvPct.textContent = count === 0 ? "0.0% of deal EV" : (pctMin + "% – " + pctMax + "% of " + fmtUsd(ev) + " deal");
+
+    engineTags.innerHTML = "";
+    var list = engines.length ? engines : ["Baseline 8-Pillar Verification"];
+    list.forEach(function (name) {
+      var sp = document.createElement("span");
+      sp.className = "eng-tag";
+      sp.textContent = name;
+      engineTags.appendChild(sp);
+    });
+
+    if (count === 0) {
+      recTier = "dd-single-1290";
+      resultPanel.className = "result-panel clean";
+      rBadge.textContent = "CLEAN BASELINE · VERIFY BEFORE CLOSE";
+      rTitle.textContent = "No Suspected Flags Selected — Run a $1,290 Confirmatory Audit";
+      loiGuidance.innerHTML = "<strong>Suggested LOI Lever:</strong> Even clean-looking targets frequently hide undocumented secrets or missing RLS policies. A 48-hour $1,290 single-app pass confirms zero undisclosed debt before close.";
+      estCtaBtn.textContent = "Lock $1,290 Confirmatory Pre-LOI Audit →";
+    } else if (sevSum <= 4) {
+      recTier = "dd-single-1290";
+      resultPanel.className = "result-panel";
+      rBadge.textContent = "MODERATE EXPOSURE · ESCROW HOLDBACK";
+      rTitle.textContent = count + " Red-Flag Class(es) — Quantify Exact Hours Before LOI";
+      loiGuidance.innerHTML = "<strong>Suggested LOI Lever:</strong> Hold back " + fmtUsd(maxCost) + " in closing escrow or require seller remediation of verified line-level findings prior to wire release.";
+      estCtaBtn.textContent = "Lock $1,290 Single-App Red-Flag Audit →";
+    } else {
+      recTier = "dd-multi-1950";
+      resultPanel.className = "result-panel";
+      rBadge.textContent = sevSum >= 9 ? "SEVERE EXPOSURE · STOP & VERIFY PRE-LOI" : "ELEVATED EXPOSURE · PRICE ADJUSTMENT";
+      rTitle.textContent = count + " Critical / High Red Flags — " + fmtUsd(minCost) + " to " + fmtUsd(maxCost) + " Remediation Risk";
+      loiGuidance.innerHTML = "<strong>Suggested LOI Lever:</strong> Use a 48h line-level evidence dossier to negotiate a " + fmtUsd(minCost) + "–" + fmtUsd(maxCost) + " purchase-price reduction or mandatory pre-close security fix.";
+      estCtaBtn.textContent = "Lock $1,950 Multi-Service + Staging Audit →";
+    }
+
+    renderPreview();
+  }
+
+  flags.forEach(function (f) {
+    document.getElementById(f.id).addEventListener("change", renderEstimator);
+  });
+  inDealSize.addEventListener("input", renderEstimator);
+
+  document.getElementById("presetAiSaas").addEventListener("click", function () {
+    document.getElementById("chkRls").checked = true;
+    document.getElementById("chkAiCost").checked = true;
+    document.getElementById("chkDeps").checked = true;
+    document.getElementById("chkArch").checked = false;
+    document.getElementById("chkSchema").checked = false;
+    document.getElementById("chkSecrets").checked = true;
+    inDealSize.value = "650000";
+    renderEstimator();
+  });
+  document.getElementById("presetLegacy").addEventListener("click", function () {
+    document.getElementById("chkRls").checked = false;
+    document.getElementById("chkAiCost").checked = false;
+    document.getElementById("chkDeps").checked = true;
+    document.getElementById("chkArch").checked = true;
+    document.getElementById("chkSchema").checked = true;
+    document.getElementById("chkSecrets").checked = true;
+    inDealSize.value = "1800000";
+    renderEstimator();
+  });
+  document.getElementById("presetClean").addEventListener("click", function () {
+    flags.forEach(function (f) { document.getElementById(f.id).checked = false; });
+    inDealSize.value = "500000";
+    renderEstimator();
+  });
+
+  estCtaBtn.addEventListener("click", function () {
+    tierSelect.value = recTier;
+    renderPreview();
+    var sec = document.getElementById("dd-form");
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+    targetUrl.focus();
+  });
+
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var sec = document.getElementById("dd-form");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  function buildPayload() {
+    var u = targetUrl.value.trim() || "<deal-codename-or-url>";
+    var c = contactEmail.value.trim() || "<work-email>";
+    var n = notesField.value.trim() || "None provided";
+    var sel = selectedNames();
+    return [
+      "[tech-dd-page] Past Light — 48h Pre-LOI Technical Due Diligence Intake",
+      "======================================================================",
+      "Target / Codename : " + u,
+      "Contact Email     : " + c,
+      "Selected Tier     : " + tierSelect.options[tierSelect.selectedIndex].text,
+      "Deal Size EV      : " + dealVal.textContent,
+      "Flagged Concerns  : " + (sel.length ? sel.join(", ") : "Confirmatory baseline"),
+      "Estimated Range   : " + kHours.textContent + " (" + kCost.textContent + ")",
+      "Notes / NDA       : " + n
+    ].join("\n");
+  }
+  function renderPreview() {
+    requestPreview.textContent = buildPayload();
+  }
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+  }
+  function setLang(l) {
+    root.setAttribute("data-lang", l);
+    try { localStorage.setItem("pl_lang", l); } catch (e) {}
+    syncLangUI();
+  }
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  themeToggle.addEventListener("click", function () {
+    var nxt = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", nxt);
+    try { localStorage.setItem("pl_theme", nxt); } catch (e) {}
+    syncThemeLabel();
+  });
+
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+
+  function validateForm() {
+    if (targetUrl.value.trim().length < 3) {
+      statusMsg.textContent = "Please enter a deal codename, tech stack, or target URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = "Please enter your buyer or advisor work email.";
+      contactEmail.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validateForm()) return;
+    var subject = "[Pre-LOI Tech DD 48h] " + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = "Submitting confidential Pre-LOI Tech DD request to Past Light Edge...";
+    var summaryNotes = "[tech-dd-page] flags=" + (selectedNames().join("+") || "baseline") + " | ev=" + dealVal.textContent + " | est=" + kCost.textContent + " | " + (notesField.value.trim() || "NDA requested");
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "ai-rescue",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: getLang(),
+        tier: tierSelect.value,
+        notes: summaryNotes
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = "Queued (#" + res.d.id.slice(0, 8) + "). Mutual NDA & onboarding steps will arrive within 4 hours at " + contactEmail.value.trim();
+        } else {
+          statusMsg.textContent = "Intake endpoint busy — opening email fallback.";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = "Network fallback — opening email client or click Copy Structured Intake Brief.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    if (!validateForm()) return;
+    var text = "To: he2619522@gmail.com\nSubject: [Pre-LOI Tech DD 48h] " + targetUrl.value.trim() + "\n\n" + buildPayload();
+    function ok() {
+      statusMsg.textContent = "Confidential intake brief copied — send directly to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { ok(); });
+    } else {
+      ok();
+    }
+  });
+
+  renderEstimator();
+  syncLangUI();
+})();
+</script>
+</body>
+</html>
