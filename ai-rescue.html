@@ -525,6 +525,22 @@
   }
   footer .caliper-horizon { top: 0; bottom: auto; }
   .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+  .tool-strip {
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 15px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .tool-strip strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+  .tool-strip span { font-size: 13px; color: var(--muted); }
+  .tool-strip-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -532,17 +548,17 @@
     <header>
       <a class="brand" href="./">Past Light</a>
       <nav>
-        <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
+        <a href="./"><span data-en>Home</span><span data-zh>首页</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./launch-film.html">Launch Films</a>
+        <a class="nav-active" href="./ai-rescue.html"><span data-en>AI App Rescue</span><span data-zh>AI 安全加固</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a class="nav-active" href="./ai-rescue.html">AI App Rescue</a>
+        <a href="./rls-check.html"><span data-en>Free RLS Check</span><span data-zh>免费 RLS 自查</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./ada-audit.html">Shopify ADA</a>
+        <a href="./ai-check.html"><span data-en>AI Check</span><span data-zh>AI 体检</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./checkout-guard.html">Checkout Guard</a>
+        <a href="./pdf-check.html"><span data-en>PDF Check</span><span data-zh>PDF 体检</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./map-guard.html">MAP Guard</a>
+        <a href="./launch-film.html"><span data-en>Launch Films</span><span data-zh>发布片</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
@@ -564,12 +580,28 @@
     <p class="lead" data-zh>AI 编程工具几小时就能跑出漂亮原型，但极易遗留致命生产隐患：Supabase 数据表没开行级安全（RLS）、<code>service_role</code> 或私钥被打进前端 JS 包、Stripe/Paddle 支付回调未验签被伪造白嫖、AI 接口裸奔一夜刷爆账单。我们先跑 15 分钟授权体检出实锤，再在 72 小时内以干净 PR 一次性加固交接。</p>
 
     <div class="hero-actions">
-      <a class="btn-primary" href="#free-teardown" data-en>Request Free 1-Page Security &amp; RLS Teardown →</a>
-      <a class="btn-primary" href="#free-teardown" data-zh>免费领取 1 页安全与 RLS 体检拆解 PDF →</a>
-      <a class="btn-secondary" href="./samples/sample-ai-rescue-teardown.pdf" target="_blank" rel="noopener" data-en>Preview Real 1-Page Sample PDF ↗</a>
-      <a class="btn-secondary" href="./samples/sample-ai-rescue-teardown.pdf" target="_blank" rel="noopener" data-zh>查看真实 1 页拆解样例 PDF ↗</a>
-      <a class="btn-secondary" href="#pricing" data-en>View Fixed-Scope Rescue Pricing</a>
-      <a class="btn-secondary" href="#pricing" data-zh>查看透明加固报价（美元 / 人民币）</a>
+      <a class="btn-primary" href="./rls-check.html" data-en>Run Free 0-Upload RLS &amp; Security Checker (1ms Local) →</a>
+      <a class="btn-primary" href="./rls-check.html" data-zh>打开免费零上传 Supabase RLS 安全自查（1ms 本地）→</a>
+      <a class="btn-secondary" href="#free-teardown" data-en>Request Free 1-Page Teardown (24h)</a>
+      <a class="btn-secondary" href="#free-teardown" data-zh>免费领取 1 页安全体检拆解 PDF（24h）</a>
+      <a class="btn-secondary" href="./samples/sample-ai-rescue-teardown.pdf" target="_blank" rel="noopener" data-en>Sample PDF ↗</a>
+      <a class="btn-secondary" href="./samples/sample-ai-rescue-teardown.pdf" target="_blank" rel="noopener" data-zh>查看 1 页样例 PDF ↗</a>
+    </div>
+
+    <div class="tool-strip">
+      <div>
+        <strong data-en>Three Free 0-Upload Browser Checkers — Audit SQL, AI Citations &amp; PDFs 100% Locally</strong>
+        <strong data-zh>三大零上传免费浏览器本地自检工具 —— 源码、网页与文档零外传秒出加固补丁</strong>
+        <span data-en>Paste SQL migrations, <code>.env</code> configs &amp; Stripe webhooks in browser RAM for instant RLS &amp; hardening patches — zero bytes uploaded.</span>
+        <span data-zh>在本地浏览器内存直接扫描 Supabase RLS 策略、<code>service_role</code> 泄露与支付回调漏洞，并可同步自查 AI 引用与 PDF/UA 无障碍。</span>
+      </div>
+      <div class="tool-strip-links">
+        <a href="./rls-check.html" style="font-weight:600"><span data-en>Free RLS Checker →</span><span data-zh>免费 RLS 自查 →</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-check.html"><span data-en>Free AI Checker →</span><span data-zh>免费 AI 体检 →</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html"><span data-en>Free PDF Checker →</span><span data-zh>免费 PDF 体检 →</span></a>
+      </div>
     </div>
 
     <div class="boundary-band">
@@ -859,6 +891,12 @@
       <span>Past Light · AI-App Production Hardening Rescue (Lovable / Cursor / Bolt / Supabase)</span>
       <span class="footer-links">
         <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./rls-check.html">Free RLS Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-check.html">Free AI Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html">Free PDF Check</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./ada-audit.html">Shopify ADA</a>
         <span class="nav-notch" aria-hidden="true"></span>
