@@ -280,6 +280,64 @@
   .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
   .kpi-val { font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--ink); word-break: break-word; }
   .kpi-val.focus { color: var(--accent); }
+  .samples-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+  .sample-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+  }
+  .sample-card.featured { background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .sample-media {
+    background: #141414;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+  .sample-video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 500px;
+    height: auto;
+    border-radius: 4px;
+    background: #141414;
+  }
+  .sample-thumb-link {
+    display: block;
+    border-bottom: none;
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow-lift);
+  }
+  .sample-thumb-link:hover { border-bottom: none; opacity: 0.96; }
+  .sample-thumb { display: block; width: 100%; height: auto; }
+  .sample-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .sample-spec {
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .sample-spec strong { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+  .sample-list { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .sample-list li { padding-left: 14px; position: relative; line-height: 1.5; }
+  .sample-list li::before { content: "—"; position: absolute; left: 0; color: var(--blue-tick); font-family: var(--mono); }
+  .sample-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .tiers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
   .tier {
     background: var(--trough);
@@ -387,7 +445,9 @@
   footer .caliper-horizon { top: 0; bottom: auto; }
   .footer-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   @media (max-width: 820px) {
-    .calc-grid, .cat-grid, .tiers-grid, .rules-grid, .form-grid, .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    .calc-grid, .cat-grid, .samples-grid, .tiers-grid, .rules-grid, .form-grid, .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    .sample-specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sample-video { max-height: 440px; }
     .wrap { padding: 22px 14px 52px; }
     .sheet { padding: 18px 16px 20px; }
     h1 { font-size: 22px; }
@@ -418,6 +478,7 @@
 
     <div class="hero-actions">
       <a class="btn-primary" href="#profit-calc">30 秒算清每单留存毛利 →</a>
+      <a class="btn-secondary" href="#samples">实拍 60 帧样片与 4 页样卷</a>
       <a class="btn-secondary" href="#tiers">查看同行阶梯底价（¥99 起）</a>
       <a class="btn-secondary" href="#trial-form">直接提交首单试单</a>
     </div>
@@ -503,9 +564,71 @@
       </div>
     </section>
 
+    <section class="sheet" id="samples">
+      <div class="sheet-head">
+        <h2>2. 实拍交付样板（带防白嫖水印，先看成品再谈合作）</h2>
+        <span class="meta">全工程级真实出片 · 客户验收点头后即刻交付无水印原件</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="samples-grid">
+        <div class="sample-card featured">
+          <div>
+            <div class="tier-tag">样板一 · 竖屏 60 帧年会 / 2027 丁未开工动态片</div>
+            <h3>15 秒企业年会开场与开工大吉样片</h3>
+            <p style="font-size:13px;margin-bottom:12px;">暖白档案序幕 → 向心圆弧切换深墨蓝金数据跳动 → 茜素红焦点收官，适配微信视频号、朋友圈与竖屏大屏。</p>
+            <div class="sample-media">
+              <video class="sample-video" controls muted playsinline preload="metadata" poster="./samples/2027-annual-gala-poster.jpg">
+                <source src="./samples/2027-annual-gala-opener-15s-60fps-watermarked.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="sample-specs">
+              <div class="sample-spec"><strong>1080×1920</strong>竖屏满画幅</div>
+              <div class="sample-spec"><strong>60 FPS</strong>丝滑帧率</div>
+              <div class="sample-spec"><strong>1.41 MB</strong>手机秒播</div>
+            </div>
+          </div>
+          <div class="sample-actions">
+            <a class="btn-primary" href="./samples/2027-annual-gala-opener-15s-60fps-watermarked.mp4" download>下载防白嫖样片</a>
+            <button type="button" class="btn-secondary" data-pick-cat="video">按此风格约首单 →</button>
+          </div>
+        </div>
+
+        <div class="sample-card">
+          <div>
+            <div class="tier-tag">样板二 · 4 页 16:9 董事级宽屏年终述职与标书排版</div>
+            <h3>高管年终述职报告可视化样卷（脱敏版）</h3>
+            <p style="font-size:13px;margin-bottom:12px;">以脱敏制造集团为底稿，纯矢量中文图表、零乱码零套框，直接展示给大客户即可拉开与平价模板店的价格差。</p>
+            <a class="sample-thumb-link" href="./samples/2027-yearend-executive-deck-4p-watermarked.pdf" target="_blank" rel="noopener noreferrer">
+              <img class="sample-thumb" src="./samples/2027-yearend-deck-p1.jpg" alt="2027 高管年终述职 4 页宽屏排版样板封面预览" width="1280" height="720" loading="eager">
+            </a>
+            <div class="sample-specs">
+              <div class="sample-spec"><strong>4 页 16:9</strong>宽屏矢量版</div>
+              <div class="sample-spec"><strong>零缺字</strong>开源商用字库</div>
+              <div class="sample-spec"><strong>2.59 MB</strong>高清直打</div>
+            </div>
+            <ul class="sample-list">
+              <li>第 1 页：暗底标尺目录与董事级汇报封面（脱敏主体）</li>
+              <li>第 2 页：核心经营指标卡片＋营收环形拆解与毛利瀑布图</li>
+              <li>第 3 页：分季度双轴柱线利润率趋势图＋管理层瓶颈复盘</li>
+              <li>第 4 页：2027 四季度战役泳道路线图与硬考核预算底栏</li>
+            </ul>
+          </div>
+          <div class="sample-actions">
+            <a class="btn-primary" href="./samples/2027-yearend-executive-deck-4p-watermarked.pdf" target="_blank" rel="noopener noreferrer">在线打开完整 4 页样卷 ↗</a>
+            <a class="btn-secondary" href="./samples/2027-yearend-executive-deck-4p-watermarked.pdf" download>下载 PDF 样卷</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sheet" id="tiers">
       <div class="sheet-head">
-        <h2>2. 三类透明同行代工阶梯价（纯白标无痕交付）</h2>
+        <h2>3. 三类透明同行代工阶梯价（纯白标无痕交付）</h2>
         <span class="meta">单量越大越稳 · 全部按单明码标价 · 绝不临时加价</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
@@ -569,7 +692,7 @@
 
     <section class="sheet" id="rules">
       <div class="sheet-head">
-        <h2>3. 铁血防骗与无纠纷合作规矩</h2>
+        <h2>4. 铁血防骗与无纠纷合作规矩</h2>
         <span class="meta">先小人后君子 · 账目清白 · 旺季不扯皮</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
@@ -600,7 +723,7 @@
 
     <section class="sheet" id="trial-form">
       <div class="sheet-head">
-        <h2>4. 同行首单快速排产对接</h2>
+        <h2>5. 同行首单快速排产对接</h2>
         <span class="meta">收到需求后 30 分钟内确认档期与单笔底价 · 联系邮箱 hello@pastlight.dev</span>
       </div>
       <div class="pl-step-divider" aria-hidden="true">
