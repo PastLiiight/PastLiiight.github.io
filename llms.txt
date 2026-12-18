@@ -26,6 +26,7 @@
 
 ## 1. JetBrains Plugin Family (8/8 Live on JetBrains Marketplace + 6 Free MIT GitHub Actions + Zero-Port Stdio MCP)
 - **One-Command MCP Config Hub**: https://github.com/PastLiiight/local-precommit-mcp-gates (`generate_mcp_config.py`)
+- **Direct B2B Team Licensing, Custom Rule Packs & Self-Hosted Streamable-HTTP MCP Docker**: https://pastlight.dev/#team-invoice (Available immediately while JetBrains Marketplace self-serve checkout completes activation — `$490` Team/Org Direct Invoice & Custom Rule Packs, `$1,800–$3,500` VPC Self-Hosted Streamable-HTTP MCP Docker Rollout).
 
 1. **LogSieve** (`Live · #37223` · Free core + 5-tool MCP · Pro $15/yr Ind / $45/yr Org)
    - Marketplace: https://plugins.jetbrains.com/plugin/37223-logsieve--large-log-error-triage--mcp

@@ -94,6 +94,7 @@
     mix-blend-mode: normal;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
@@ -223,9 +224,9 @@
   .lead { color: var(--muted); font-size: 15px; max-width: 770px; margin-bottom: 28px; }
   .facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
     gap: 12px;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
   .fact {
     position: relative;
@@ -371,7 +372,7 @@
   :root[data-theme="dark"] .shot-frame img.shot-dark { display: block; }
   .tier-matrix {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 12px;
     margin: 16px 0 18px;
   }
@@ -496,7 +497,7 @@
   }
   .checker-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
     gap: 12px;
     margin: 0 0 16px;
   }
@@ -528,7 +529,7 @@
   .primary-link { font-weight: 600; }
   .radar-metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
     gap: 12px;
     margin: 16px 0 18px;
   }
@@ -616,7 +617,7 @@
   }
   .feed-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
     gap: 12px;
   }
   .feed-card {
@@ -672,7 +673,7 @@
   }
   .jb-roster {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
     gap: 10px;
     margin: 14px 0 4px;
   }
@@ -716,7 +717,7 @@
   .jb-tile:hover strong { color: var(--accent); }
   .gate-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
     gap: 16px;
     margin: 16px 0 6px;
   }
@@ -764,7 +765,7 @@
   }
   .guards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
     gap: 16px;
     margin-top: 12px;
   }
@@ -813,6 +814,91 @@
   }
   footer .caliper-horizon { top: 0; bottom: auto; }
   .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+  .jb-banner {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 15px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .jb-banner strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+  .jb-banner span { display: block; font-size: 13px; color: var(--muted); max-width: 660px; }
+  .jb-invoice-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 18px 20px;
+    margin-top: 16px;
+  }
+  .jb-invoice-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .jb-invoice-head h3 { margin: 0; font-size: 15px; }
+  .jb-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .jb-field { display: flex; flex-direction: column; gap: 5px; }
+  .jb-field.full { grid-column: 1 / -1; }
+  .jb-field label { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--ink); user-select: none; }
+  .jb-field input,
+  .jb-field select,
+  .jb-field textarea {
+    width: 100%;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 8px 10px;
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+  }
+  .jb-field textarea { min-height: 64px; resize: vertical; font-family: var(--mono); font-size: 12px; }
+  .jb-field input:focus,
+  .jb-field select:focus,
+  .jb-field textarea:focus { border-bottom-color: var(--accent); }
+  .jb-form-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .jb-submit-btn {
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 9px 15px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .jb-submit-btn:hover { opacity: 0.9; }
+  .jb-status { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 16px; margin-top: 8px; }
+  .jb-pick-link {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .jb-pick-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  @media (max-width: 640px) {
+    .wrap { padding: 24px 14px 56px; }
+    .product { padding: 18px 16px 20px; }
+    h1 { font-size: 23px; }
+  }
 </style>
 </head>
 <body>
@@ -854,6 +940,16 @@
       <div class="fact"><strong data-en>16 Daily Data Feeds</strong><strong data-zh>16 套每日实况数据仓</strong><span data-en>5 Apify Live · 50 SEO Tasks</span><span data-zh>5 款 Apify · 50 个公开示例页</span></div>
       <div class="fact"><strong data-en>3 Free Local Checkers</strong><strong data-zh>3 款免费本地自查</strong><span data-en>0-Upload RLS, AI Citation &amp; PDF/UA</span><span data-zh>零上传 RLS、AI 引用与 PDF/UA</span></div>
       <div class="fact"><strong data-en>Engineering &amp; Films</strong><strong data-zh>工程整改与宣传片</strong><span data-en>Agency $390/site · 60fps Showreel</span><span data-zh>代理商白标 $390 · 60 帧大片</span></div>
+    </div>
+
+    <div class="jb-banner">
+      <div>
+        <strong data-en>Installed SchemaBrace, BurnValve, LogSieve, DiffVise, or CycleCut? Direct B2B Invoice Open Now</strong>
+        <strong data-zh>刚安装了 SchemaBrace / BurnValve / LogSieve / DiffVise / CycleCut？团队直签开票通道已就绪</strong>
+        <span data-en>JetBrains Marketplace self-serve checkout is activating. Core IDE &amp; stdio MCP work offline today — need Team/Org licensing, custom rule packs (<code>$490</code>), or self-hosted Streamable-HTTP MCP Docker (<code>$1,800–$3,500</code>) immediately?</span>
+        <span data-zh>官方商店自助付费结账开通期间，所有插件核心检测与本地 MCP 均可离线直用；如需团队/企业商业账单授权、定制规则包（<code>$490</code>）或私有化 Streamable-HTTP MCP Docker 网关（<code>$1,800–$3,500</code>），可立即直签开票交付。</span>
+      </div>
+      <a class="primary-link" href="#team-invoice" style="font-family:var(--mono);font-size:12.5px"><span data-en>Request B2B Invoice / MCP Docker →</span><span data-zh>申请 B2B 账单 / MCP Docker →</span></a>
     </div>
 
     <section class="product" id="b2b-guards">
@@ -1057,6 +1153,21 @@
             <a class="primary-link" href="./hardware-guide.html"><span data-en>Try Interactive H5 Hardware Manual →</span><span data-zh>体验扫码 30 秒排障 H5 样板 →</span></a>
             <span class="nav-notch" aria-hidden="true"></span>
             <a href="./launch-film.html"><span data-en>Launch Films</span><span data-zh>出海发布片</span></a>
+          </div>
+        </div>
+        <div class="guard-card">
+          <div>
+            <h3 data-en>Self-Hosted Streamable-HTTP MCP Docker &amp; Team Gate Packs</h3>
+            <h3 data-zh>私有化 Streamable-HTTP MCP Docker 网关与团队定制规则包</h3>
+            <p data-en>Deploy our deterministic security, migration, FinOps, contract, PII &amp; reliability gates inside your VPC via Docker Streamable-HTTP MCP for Claude Code, Cursor, Codex &amp; CI — plus custom YAML/RE2 policy packs billed via direct B2B invoice.</p>
+            <p data-zh>将 8 款确定性门禁以私有化 Streamable-HTTP MCP Docker 容器部署到企业内网/VPC，统一接入 Claude Code / Cursor / Codex 与 CI 流水线，同步交付定制 YAML/RE2 规则包并支持直接 B2B 商业开票。</p>
+          </div>
+          <div class="guard-meta" data-en>$490 Team Rule Pack · $1,800–$3,500 Self-Hosted MCP Docker (72h)</div>
+          <div class="guard-meta" data-zh>$490 团队定制规则包 · $1,800–$3,500 私有化 MCP Docker 部署（72h）</div>
+          <div class="links">
+            <a class="primary-link" href="#team-invoice"><span data-en>Request B2B Invoice / MCP Docker →</span><span data-zh>申请团队开票 / 私有化部署 →</span></a>
+            <span class="nav-notch" aria-hidden="true"></span>
+            <a href="https://github.com/PastLiiight/local-precommit-mcp-gates" target="_blank" rel="noopener noreferrer"><span data-en>MCP Hub</span><span data-zh>开源枢纽</span></a>
           </div>
         </div>
         <div class="guard-card">
@@ -1499,6 +1610,62 @@
         </div>
         <a class="primary-link" href="https://github.com/PastLiiight/local-precommit-mcp-gates" target="_blank" rel="noopener noreferrer"><span data-en>Open local-precommit-mcp-gates →</span><span data-zh>打开 MCP 一键配置枢纽仓 →</span></a>
       </div>
+
+      <div class="jb-invoice-box" id="team-invoice">
+        <div class="jb-invoice-head">
+          <h3 data-en>Need Team/Org Licensing, Custom Rule Packs, or Self-Hosted Streamable-HTTP MCP Docker Before Marketplace Billing Activates?</h3>
+          <h3 data-zh>官方商店结账开通前，需要团队/企业商业授权、定制规则包或私有化 Streamable-HTTP MCP Docker？</h3>
+          <span class="price" data-en>Direct Payoneer B2B Invoice · $490 / $1,800–$3,500 · 24h Response</span>
+          <span class="price" data-zh>派安盈企业账单 / 人民币直签 · $490 / $1,800–$3,500 · 24h 回复</span>
+        </div>
+        <p style="margin-bottom:10px;font-size:13.5px" data-en>JetBrains Marketplace self-serve checkout is currently completing vendor activation. Every plugin runs offline with free core gates &amp; stdio MCP today; engineering teams can immediately book direct B2B invoicing for org-wide seats, custom <code>.schemabrace.yml</code>/<code>.burnvalve.yml</code>/<code>.diffvise.yml</code>/<code>.piiweir.yml</code> rules (<strong>$490</strong>), or a VPC-hosted Streamable-HTTP MCP Docker deployment (<strong>$1,800–$3,500</strong>).</p>
+        <p style="margin-bottom:10px;font-size:13.5px" data-zh>JetBrains 官方商店自助结账正在完成厂商收款激活，所有插件免费核心与本地 stdio MCP 现已完整可用；企业团队可直接申请 B2B 账单采购组织授权、定制专属 YAML/RE2 规则包（<strong>$490</strong>），或 72 小时交付私有化 VPC Streamable-HTTP MCP Docker 网关（<strong>$1,800–$3,500</strong>）。</p>
+        <form id="jbTeamForm" novalidate>
+          <div class="jb-form-grid">
+            <div class="jb-field">
+              <label for="jbPlugin"><span data-en>Target Plugin(s)</span><span data-zh>目标插件</span></label>
+              <select id="jbPlugin">
+                <option value="all-8-suite">Full 8-Plugin Suite + Zero-Port MCP Hub</option>
+                <option value="schemabrace-37458">SchemaBrace (#37458) — SQL Migration &amp; Lock Gate</option>
+                <option value="burnvalve-37459">BurnValve (#37459) — Cloud FinOps &amp; AI Spend Gate</option>
+                <option value="logsieve-37223">LogSieve (#37223) — 2GB Log Triage &amp; MCP</option>
+                <option value="diffvise-37455">DiffVise (#37455) — AI Patch &amp; Supply-Chain Gate</option>
+                <option value="cyclecut-37284">CycleCut (#37284) — Architecture Cycle Cut Planner</option>
+                <option value="speccinch-37460">SpecCinch (#37460) — API Contract Breaking-Change Gate</option>
+                <option value="piiweir-37461">PiiWeir (#37461) — PII / HIPAA / PCI Leak Gate</option>
+                <option value="faultchoke-37470">FaultChoke (#37470) — Idempotency &amp; Retry-Storm Gate</option>
+              </select>
+            </div>
+            <div class="jb-field">
+              <label for="jbTier"><span data-en>B2B Package / Invoice Scope</span><span data-zh>开票与交付档位</span></label>
+              <select id="jbTier">
+                <option value="jb-team-rules-490">Team/Org Direct License + Custom Rule Pack ($490 B2B Invoice)</option>
+                <option value="jb-mcp-docker-1800">Self-Hosted Streamable-HTTP MCP Docker + Org Rollout ($1,800–$3,500)</option>
+                <option value="jb-org-seats-invoice">Org Multi-Seat Early-Access Invoice (10+ Seats · Custom Quote)</option>
+              </select>
+            </div>
+            <div class="jb-field">
+              <label for="jbOrg"><span data-en>Company Domain or GitHub Org *</span><span data-zh>公司域名或 GitHub 组织 *</span></label>
+              <input type="text" id="jbOrg" required placeholder="https://yourcompany.com or github.com/your-org" />
+            </div>
+            <div class="jb-field">
+              <label for="jbContact"><span data-en>Work Email or WeChat ID *</span><span data-zh>联系邮箱或微信号 *</span></label>
+              <input type="text" id="jbContact" required placeholder="eng-lead@yourcompany.com or WeChat ID" />
+            </div>
+            <div class="jb-field full">
+              <label for="jbNotes"><span data-en>Seat Count, Custom Policy Rules, or VPC Docker Requirements (Optional)</span><span data-zh>席位数、定制规则或内网 Docker 部署要求（选填）</span></label>
+              <textarea id="jbNotes" placeholder="e.g. 25 JetBrains seats using SchemaBrace + BurnValve; need custom Postgres Flyway rules + Streamable-HTTP MCP Docker behind VPC bearer auth."></textarea>
+            </div>
+          </div>
+          <div class="jb-form-actions">
+            <button type="submit" class="jb-submit-btn"><span data-en>Request B2B Invoice ($490 / $1,800–$3,500) →</span><span data-zh>提交 B2B 账单与部署申请 →</span></button>
+            <button type="button" class="copy-btn" id="jbCopyBtn"><span data-en>Copy Structured Request</span><span data-zh>复制申请单</span></button>
+            <span class="price" style="font-size:11.5px" data-en>Zero cloud code upload · Payoneer B2B USD or RMB direct</span>
+            <span class="price" style="font-size:11.5px" data-zh>代码零上传云端 · 支持派安盈美元账单或人民币直收</span>
+          </div>
+          <div class="jb-status" id="jbStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </section>
 
     <section class="product" id="jetbrains-gates">
@@ -1540,6 +1707,8 @@
               <a href="https://youtu.be/TDcwnxmPoK0" target="_blank" rel="noopener noreferrer">45s Film</a>
               <span class="nav-notch" aria-hidden="true"></span>
               <a href="https://github.com/PastLiiight/diffvise-ai-patch-gate-action" target="_blank" rel="noopener noreferrer">GitHub Action</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <button type="button" class="jb-pick-link" data-jb-plugin="diffvise-37455">Team Invoice ($490+)</button>
             </div>
           </div>
         </div>
@@ -1568,6 +1737,8 @@
               <a href="https://youtu.be/T1i6P1KLN_Y" target="_blank" rel="noopener noreferrer">45s Film</a>
               <span class="nav-notch" aria-hidden="true"></span>
               <a href="https://github.com/PastLiiight/schemabrace-migration-gate-action" target="_blank" rel="noopener noreferrer">GitHub Action</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <button type="button" class="jb-pick-link" data-jb-plugin="schemabrace-37458">Team Invoice ($490+)</button>
             </div>
           </div>
         </div>
@@ -1596,6 +1767,8 @@
               <a href="https://youtu.be/sY5_yhCiVlw" target="_blank" rel="noopener noreferrer">45s Film</a>
               <span class="nav-notch" aria-hidden="true"></span>
               <a href="https://github.com/PastLiiight/burnvalve-finops-gate-action" target="_blank" rel="noopener noreferrer">GitHub Action</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <button type="button" class="jb-pick-link" data-jb-plugin="burnvalve-37459">Team Invoice ($490+)</button>
             </div>
           </div>
         </div>
@@ -1624,6 +1797,8 @@
               <a href="https://youtu.be/idO6ujGVofo" target="_blank" rel="noopener noreferrer">45s Film</a>
               <span class="nav-notch" aria-hidden="true"></span>
               <a href="https://github.com/PastLiiight/speccinch-contract-gate-action" target="_blank" rel="noopener noreferrer">GitHub Action</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <button type="button" class="jb-pick-link" data-jb-plugin="speccinch-37460">Team Invoice ($490+)</button>
             </div>
           </div>
         </div>
@@ -1652,6 +1827,8 @@
               <a href="https://youtu.be/LLgh7fGPyW8" target="_blank" rel="noopener noreferrer">45s Film</a>
               <span class="nav-notch" aria-hidden="true"></span>
               <a href="https://github.com/PastLiiight/piiweir-compliance-gate-action" target="_blank" rel="noopener noreferrer">GitHub Action</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <button type="button" class="jb-pick-link" data-jb-plugin="piiweir-37461">Team Invoice ($490+)</button>
             </div>
           </div>
         </div>
@@ -1680,6 +1857,8 @@
               <a href="https://youtu.be/SNnoxRFWKQo" target="_blank" rel="noopener noreferrer">45s Film</a>
               <span class="nav-notch" aria-hidden="true"></span>
               <a href="https://github.com/PastLiiight/faultchoke-reliability-gate-action" target="_blank" rel="noopener noreferrer">GitHub Action</a>
+              <span class="nav-notch" aria-hidden="true"></span>
+              <button type="button" class="jb-pick-link" data-jb-plugin="faultchoke-37470">Team Invoice ($490+)</button>
             </div>
           </div>
         </div>
@@ -1753,6 +1932,8 @@ redaction_enforced: true · scrubbed: 19</pre>
       <div class="links">
         <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37223-logsieve--large-log-error-triage--mcp" target="_blank" rel="noopener noreferrer">Install LogSieve on JetBrains Marketplace →</a>
         <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="jb-pick-link" data-jb-plugin="logsieve-37223">Team Invoice / MCP Docker ($490+)</button>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="./llms.txt">MCP Setup &amp; Contract (llms.txt)</a>
       </div>
     </section>
@@ -1816,6 +1997,8 @@ redaction_enforced: true · scrubbed: 19</pre>
       </div>
       <div class="links">
         <a class="primary-link" href="https://plugins.jetbrains.com/plugin/37284-cyclecut--architecture-guard-cut-planner--mcp" target="_blank" rel="noopener noreferrer">Install CycleCut on JetBrains Marketplace →</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="jb-pick-link" data-jb-plugin="cyclecut-37284">Team Invoice / MCP Docker ($490+)</button>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./llms.txt">MCP Setup &amp; Contract (llms.txt)</a>
       </div>
@@ -2043,6 +2226,113 @@ redaction_enforced: true · scrubbed: 19</pre>
       .catch(function () {
         if (timer) clearTimeout(timer);
       });
+  }
+  var jbForm = document.getElementById("jbTeamForm");
+  var jbPlugin = document.getElementById("jbPlugin");
+  var jbTier = document.getElementById("jbTier");
+  var jbOrg = document.getElementById("jbOrg");
+  var jbContact = document.getElementById("jbContact");
+  var jbNotes = document.getElementById("jbNotes");
+  var jbStatus = document.getElementById("jbStatus");
+  var jbCopyBtn = document.getElementById("jbCopyBtn");
+  document.querySelectorAll("[data-jb-plugin]").forEach(function (pick) {
+    pick.addEventListener("click", function () {
+      if (jbPlugin) jbPlugin.value = pick.getAttribute("data-jb-plugin");
+      var box = document.getElementById("team-invoice");
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth" });
+      if (jbOrg) jbOrg.focus();
+    });
+  });
+  function buildJbText() {
+    var raw = jbNotes ? jbNotes.value.trim() : "";
+    return [
+      "Past Light JetBrains Team Licensing / Custom Rules / MCP Docker Request",
+      "=======================================================================",
+      "Plugin(s) : " + (jbPlugin ? jbPlugin.value : "all-8-suite"),
+      "Tier      : " + (jbTier ? jbTier.value : "jb-team-rules-490"),
+      "Org / URL : " + (jbOrg ? jbOrg.value.trim() : ""),
+      "Contact   : " + (jbContact ? jbContact.value.trim() : ""),
+      "Notes     : [jb-team-invoice] [plugin:" + (jbPlugin ? jbPlugin.value : "all-8-suite") + "] " + (raw || "Direct B2B invoice inquiry")
+    ].join("\n");
+  }
+  function validateJb() {
+    var zh = getLang() === "zh";
+    if (!jbOrg || jbOrg.value.trim().length < 3) {
+      if (jbStatus) jbStatus.textContent = zh ? "请填写公司域名或 GitHub 组织。" : "Please enter your company domain or GitHub organization.";
+      if (jbOrg) jbOrg.focus();
+      return false;
+    }
+    if (!jbContact || jbContact.value.trim().length < 3) {
+      if (jbStatus) jbStatus.textContent = zh ? "请填写接收账单与方案的邮箱或微信号。" : "Please enter your work email or WeChat ID.";
+      if (jbContact) jbContact.focus();
+      return false;
+    }
+    if (jbStatus) jbStatus.textContent = "";
+    return true;
+  }
+  if (jbForm) {
+    jbForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!validateJb()) return;
+      var zh = getLang() === "zh";
+      var subject = "[JB Team Invoice / MCP Docker] " + jbPlugin.value + " — " + jbOrg.value.trim();
+      var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildJbText());
+      var submitBtn = jbForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      jbStatus.textContent = zh ? "正在提交 B2B 账单与部署申请..." : "Submitting B2B invoice request to Past Light Edge...";
+      var notesStr = "[jb-team-invoice] [plugin:" + jbPlugin.value + "] " + (jbNotes.value.trim() || "Direct B2B invoice / MCP Docker inquiry");
+      fetch("https://api.pastlight.dev/v1/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product: "ai-rescue",
+          authorized: true,
+          contact_email: jbContact.value.trim(),
+          target_url: jbOrg.value.trim(),
+          lang: zh ? "zh" : "en",
+          tier: jbTier.value,
+          notes: notesStr
+        })
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && res.d && res.d.ok) {
+            jbStatus.textContent = zh
+              ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将 B2B 账单与定制方案发至 " + jbContact.value.trim() + "。"
+              : "Queued (#" + res.d.id.slice(0, 8) + "). Direct B2B invoice & setup details will arrive within 24h at " + jbContact.value.trim() + ".";
+          } else {
+            jbStatus.textContent = zh ? "在线接口暂忙，正在切换邮件通道（或点击复制申请单）。" : "Direct intake busy — opening email fallback (or click Copy Structured Request).";
+            window.location.href = href;
+          }
+        })
+        .catch(function () {
+          jbStatus.textContent = zh ? "网络波动，正在唤起邮件客户端；若未弹出请复制发往 he2619522@gmail.com。" : "Network fallback — opening email client. If none opens, copy and send to he2619522@gmail.com.";
+          window.location.href = href;
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    });
+  }
+  if (jbCopyBtn) {
+    jbCopyBtn.addEventListener("click", function () {
+      if (!validateJb()) return;
+      var text = "To: he2619522@gmail.com\nSubject: [JB Team Invoice / MCP Docker] " + jbPlugin.value + "\n\n" + buildJbText();
+      function done() {
+        jbStatus.textContent = getLang() === "zh" ? "已复制申请单，请粘贴发送至 he2619522@gmail.com。" : "Structured request copied — send to he2619522@gmail.com.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        });
+      }
+    });
   }
 })();
 </script>
