@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Past Light Launch Films — 60fps Commercial Product Launch &amp; Bilingual Promo Videos</title>
-<meta name="description" content="Commercial 60fps product launch films and bilingual EN/ZH promo videos for global software and tech teams. Script lock, real UI capture + commercial cloud AI hybrid, 5–7 day delivery, $590–$1,490/mo." />
+<title>Past Light Launch Films — 60fps Commercial Product Launch Films, Bilingual Rate Card &amp; Off-Platform Dubbing</title>
+<meta name="description" content="Commercial 60fps product launch films, bilingual EN/ZH promo videos ($590–$1,190 / ¥3,999–¥9,800) &amp; off-platform multi-language voice-cloned dubbing ($590–$1,800 / ¥3,500–¥12,000). Instant native 60fps HTML5 showreel, locked storyboard, 5–7 day delivery." />
 <link rel="canonical" href="https://pastlight.dev/launch-film.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Past Light" />
-<meta property="og:title" content="Past Light Launch Films — 60fps Commercial Product Launch &amp; Bilingual Promo Videos" />
-<meta property="og:description" content="Bridge the gap between $15k 6-week agencies and plastic auto-videos. 60fps real UI capture + commercial cloud AI hybrid, EN/ZH/multilingual voiceover, 5–7 day delivery." />
+<meta property="og:title" content="Past Light Launch Films — 60fps Commercial Product Launch Films &amp; Off-Platform Dubbing" />
+<meta property="og:description" content="Play our native 60fps HTML5 showreel and bilingual rate card ($590–$1,190 / ¥3,999–¥9,800 RMB direct) + Off-Platform B2B/Product/Course Multi-Language Voice-Cloned Dubbing ($590–$1,800)." />
 <meta property="og:url" content="https://pastlight.dev/launch-film.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Past Light Launch Films — 60fps Product Launch Videos" />
-<meta name="twitter:description" content="Real 60fps product UI capture + commercial cloud AI hybrid launch films. $590 / $1,190 / $1,490/mo (¥2,999–¥8,999/mo), 5–7 day turnaround." />
+<meta name="twitter:title" content="Past Light Launch Films — 60fps Product Launch Videos &amp; Off-Platform Dubbing" />
+<meta name="twitter:description" content="Native 60fps product UI capture + commercial cloud AI hybrid launch films ($590–$1,190 / ¥3,999–¥9,800) + Off-Platform Voice-Cloned Dubbing ($590–$1,800), 5–7 day turnaround." />
 <script>
 (function () {
   try {
@@ -358,12 +358,114 @@
     aspect-ratio: 16 / 9;
     background: #0F0F0F;
   }
-  .video-frame iframe {
+  .video-frame iframe,
+  .video-frame video {
     width: 100%;
     height: 100%;
     border: 0;
     display: block;
   }
+  .video-frame video {
+    object-fit: cover;
+    background: #0F0F0F;
+  }
+  .showreel-stage {
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .showreel-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+  }
+  .showreel-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ratecard-wrap {
+    margin: 18px 0 16px;
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 14px 16px 16px;
+  }
+  .ratecard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .ratecard-head strong {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .ratecard-link {
+    display: block;
+    border-bottom: 0;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #141414;
+  }
+  .ratecard-link:hover { border-bottom: 0; opacity: 0.96; }
+  .ratecard-link img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .dubbing-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 18px 20px;
+    margin: 16px 0 18px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px 24px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .dubbing-band { grid-template-columns: 1fr; }
+  }
+  .dubbing-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .dubbing-price {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .dubbing-band p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .dubbing-band ul {
+    list-style: none;
+    display: grid;
+    gap: 5px;
+    font-size: 12.8px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .dubbing-band li { padding-left: 14px; position: relative; }
+  .dubbing-band li::before { content: "—"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
   .reel-body {
     padding: 15px 17px 17px;
     display: flex;
@@ -585,8 +687,21 @@
     <div class="hero-actions">
       <a class="btn-primary" href="#brief-form" data-en>Submit Product Link &amp; Lock a Production Slot →</a>
       <a class="btn-primary" href="#brief-form" data-zh>提交产品官网，24 小时内获取分镜报价 →</a>
-      <a class="btn-secondary" href="#pricing" data-en>Transparent Pricing ($590–$1,490/mo)</a>
-      <a class="btn-secondary" href="#pricing" data-zh>查看透明报价（¥2,999 起 / 美元）</a>
+      <a class="btn-secondary" href="#pricing" data-en>Pricing &amp; Bilingual Rate Card ($590–$1,190 / ¥3,999–¥9,800)</a>
+      <a class="btn-secondary" href="#pricing" data-zh>查看报价与双语报价单（¥3,999–¥9,800 人民币直收）</a>
+      <a class="btn-secondary" href="#off-platform-dubbing" data-en>Off-Platform Dubbing ($590–$1,800)</a>
+      <a class="btn-secondary" href="#off-platform-dubbing" data-zh>跨平台原声克隆配音（¥3,500 起）</a>
+    </div>
+
+    <div class="showreel-stage" id="native-showreel">
+      <div class="showreel-bar">
+        <span class="showreel-label" data-en>Native 60fps Commercial Showreel (25s) — Instant Direct Playback (Zero YouTube Wall)</span>
+        <span class="showreel-label" data-zh>25 秒 60 帧原生商业发布片混剪 —— 网页直放免翻墙（实测锐利画质与声画节奏）</span>
+        <span class="meta">1080p60 · Direct MP4 Master · US ($590–$1,190) / RMB (¥3,999–¥9,800)</span>
+      </div>
+      <div class="video-frame">
+        <video src="./assets/pastlight-showreel-25s-web.mp4" poster="./assets/showreel-poster.png" controls preload="metadata" playsinline></video>
+      </div>
     </div>
 
     <div class="gap-band">
@@ -776,36 +891,36 @@
       <div class="pricing-grid" data-zh>
         <div class="plan">
           <div>
-            <div class="plan-name">核心产品发布片</div>
-            <div class="plan-price">¥2,999<span> · 5 天交片</span></div>
+            <div class="plan-name">核心产品发布片 · 固定一口价</div>
+            <div class="plan-price">¥3,999<span> · 5 个工作日交片</span></div>
             <ul>
-              <li>30–45 秒 60fps 商业级产品发布片</li>
-              <li>先交付脚本与分镜，书面锁定后动工</li>
-              <li>真实产品界面录制＋商业云端 AI 镜头混剪</li>
-              <li>专业中文或英文单语配音＋克制声效母带</li>
-              <li>16:9 1080p60 成片＋字幕文件＋限改 2 轮</li>
+              <li>45 秒 60fps 商业级产品发布片（官网/商店/社媒）</li>
+              <li>脚本分镜书面锁定 + 60fps 真实产品界面录制合成</li>
+              <li>克制工业底乐、精密交互音效与纯静音品牌尾标</li>
+              <li>适配 Product Hunt、JetBrains/VS Code 商店、官网首屏与 X</li>
+              <li>16:9 1080p60 单语母带（EN 或 CN）＋限改 2 轮</li>
             </ul>
           </div>
-          <button type="button" class="plan-pick" data-pick-tier="core-launch-film">选择核心发布片（¥2,999）→</button>
+          <button type="button" class="plan-pick" data-pick-tier="core-launch-film">选择核心发布片（¥3,999 / $590）→</button>
         </div>
         <div class="plan featured">
           <div>
-            <div class="plan-name">双语旗舰发布片 · 主力推荐</div>
-            <div class="plan-price">¥5,999<span> · 7 天交片</span></div>
+            <div class="plan-name">60–90 秒双语旗舰发布片 / 排障演练片 · 出海主力</div>
+            <div class="plan-price">¥6,999–¥9,800<span> · 7 个工作日交片</span></div>
             <ul>
-              <li>60 秒旗舰发布片，含完整双语双版本成片</li>
-              <li>支持中英双版，或英+西 / 英+日出海本地化</li>
-              <li>深度交互动效编排与自定义画面焦点引导</li>
-              <li>附赠 16:9 官网主片＋9:16 社媒竖屏剪辑</li>
-              <li>完整商业买断授权＋合同明确限改 2 轮</li>
+              <li>中英双语双版本母带交付（可选英＋西 / 日版）含油管章节</li>
+              <li>真实代码级前后对比、架构拆解与痛点转化动效</li>
+              <li>附赠 25 秒快切混剪 / 社媒投流竖屏或横屏精简版</li>
+              <li>完整商业买断授权＋合同明确限改 2 轮无隐形增项</li>
+              <li>支持支付宝/微信对公直收（RMB）或派安盈美元账单（$1,190）</li>
             </ul>
           </div>
-          <button type="button" class="plan-pick" data-pick-tier="flagship-bilingual-60s">选择双语旗舰片（¥5,999）→</button>
+          <button type="button" class="plan-pick" data-pick-tier="flagship-bilingual-60s">选择双语旗舰片（¥6,999–¥9,800 / $1,190）→</button>
         </div>
         <div class="plan">
           <div>
             <div class="plan-name">月度广告素材变体包</div>
-            <div class="plan-price">¥8,999<span> / 月</span></div>
+            <div class="plan-price">¥9,800<span> / 月</span></div>
             <ul>
               <li>每月 4 支多版本投流与社媒短片持续产出</li>
               <li>针对油管、X、领英与 Meta 做前 3 秒钩子变体</li>
@@ -814,12 +929,46 @@
               <li>按月续约不绑年框，随时按排期暂停</li>
             </ul>
           </div>
-          <button type="button" class="plan-pick" data-pick-tier="monthly-ad-variants">选择月度变体包（¥8,999/月）→</button>
+          <button type="button" class="plan-pick" data-pick-tier="monthly-ad-variants">选择月度变体包（¥9,800/月 / $1,490）→</button>
         </div>
       </div>
 
-      <div class="cross-note" data-en>China cross-border tech teams: RMB billing (¥2,999 / ¥5,999 / ¥8,999/mo) available — switch to 中文 above to view local plans.</div>
-      <div class="cross-note" data-zh>海外主体或美元预算团队支持美元结算（$590 / $1,190 / $1,490 每月，提供正规商业发票），点击顶部 EN 可切换美元视图。</div>
+      <div class="dubbing-band" id="off-platform-dubbing">
+        <div>
+          <div class="dubbing-head">
+            <h3 style="margin:0" data-en>Off-Platform B2B, Product &amp; Course Multi-Language Voice-Cloned Dubbing</h3>
+            <h3 style="margin:0" data-zh>跨平台 B2B / 产品演示 / 课程多语种原声克隆配音母带</h3>
+            <span class="dubbing-price">$590–$1,800 · ¥3,500–¥12,000</span>
+          </div>
+          <p data-en><strong>Why teams pay for off-platform dubbing instead of YouTube's free auto-dubbing:</strong> YouTube's free in-platform auto-dubbing is locked inside YouTube — it cannot export standalone localized MP4/WAV masters for your product homepage, enterprise LMS, B2B sales decks, App Store/JetBrains listings, or trade-show displays, and automated translation routinely mangles technical terminology and brand names.</p>
+          <p data-zh><strong>为什么出海软件与课程团队不用 YouTube 免费站内自动配音：</strong>YouTube 免费自动配音锁死在油管站内，无法导出独立 MP4/WAV 母带放到官网首屏、企业内训 LMS、课程平台、应用商店或海外展会大屏，且机翻极易把架构词、API 名词与品牌专有名词读错。</p>
+          <ul data-en>
+            <li>Voice-cloned founder/narrator timbre across EN, ZH, ES, JA, DE &amp; FR with human-locked technical glossary</li>
+            <li>Clean Music &amp; Effects (M&amp;E) stem separation, -14 LUFS broadcast loudness &amp; frame-accurate pacing</li>
+            <li>Full off-platform commercial rights: clean localized MP4 + isolated WAV stems + synced SRT/VTT captions</li>
+          </ul>
+          <ul data-zh>
+            <li>高保真克隆创始人/讲师原声质感（支持英/中/西/日/德/法），人工锁定技术术语表与专有名词读法</li>
+            <li>完整保留干净背景音乐与拟音分轨（M&amp;E），统一 -14 LUFS 响度与逐帧口型/节奏对齐</li>
+            <li>交付全渠道无限制商用独立母带（MP4 + 独立 WAV 音轨 + 对齐 SRT/VTT 字幕文件）</li>
+          </ul>
+        </div>
+        <button type="button" class="btn-secondary" data-pick-tier="off-platform-dubbing"><span data-en>Select Dubbing ($590–$1,800) →</span><span data-zh>预约跨平台配音（¥3,500 起）→</span></button>
+      </div>
+
+      <div class="ratecard-wrap" id="rate-card">
+        <div class="ratecard-head">
+          <strong data-en>Official Bilingual Rate Card (USD Payoneer B2B &amp; RMB Direct — Click to Open Full PNG for Team Forwarding)</strong>
+          <strong data-zh>官方中英双语报价单原图（支持美元派安盈账单 / 人民币对公直收 · 点击查看高清原图便于内部转发）</strong>
+          <a href="./assets/rate-card-bilingual.png" target="_blank" rel="noopener noreferrer" class="meta"><span data-en>Open Full PNG ↗</span><span data-zh>打开高清原图 ↗</span></a>
+        </div>
+        <a class="ratecard-link" href="./assets/rate-card-bilingual.png" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/rate-card-bilingual.png" alt="Past Light Studio bilingual commercial launch film rate card showing Tier 01 $590 / ¥3,999 and Tier 02 $1,190 / ¥6,999-¥9,800" loading="lazy" decoding="async" />
+        </a>
+      </div>
+
+      <div class="cross-note" data-en>China cross-border tech teams: RMB direct billing (¥3,999 Core / ¥6,999–¥9,800 Flagship / ¥3,500–¥12,000 Off-Platform Dubbing via Alipay/WeChat business, zero platform fee) — switch to 中文 above.</div>
+      <div class="cross-note" data-zh>海外主体或美元预算团队支持派安盈企业账单美元结算（$590 核心片 / $1,190 双语旗舰片 / $590–$1,800 跨平台原声配音 / $1,490 月度变体包，零平台抽成），点击顶部 EN 可切换美元视图。</div>
     </section>
 
     <section class="sheet" id="brief-form">
@@ -850,9 +999,10 @@
           <div class="field full">
             <label for="tierSelect"><span data-en>Production Tier</span><span data-zh>意向套餐方案</span></label>
             <select id="tierSelect">
-              <option value="core-launch-film">30–45s Core Product Launch Film ($590 · 5-day delivery)</option>
-              <option value="flagship-bilingual-60s" selected>60s Bilingual Flagship Launch Film ($1,190 · 7-day delivery)</option>
-              <option value="monthly-ad-variants">Monthly Ad Creative Variant Pack ($1,490/mo · 4 shorts/mo)</option>
+              <option value="core-launch-film">45s Core Product Launch Film ($590 / ¥3,999 · 5-day delivery)</option>
+              <option value="flagship-bilingual-60s" selected>60–90s Bilingual Flagship Launch Film ($1,190 / ¥6,999–¥9,800 · 7-day delivery)</option>
+              <option value="off-platform-dubbing">Off-Platform B2B / Product / Course Voice-Cloned Dubbing ($590–$1,800 / ¥3,500–¥12,000)</option>
+              <option value="monthly-ad-variants">Monthly Ad Creative Variant Pack ($1,490/mo / ¥9,800/mo · 4 shorts/mo)</option>
               <option value="custom-brief">Custom Multi-Product / Launch Campaign Scope</option>
             </select>
           </div>
@@ -919,16 +1069,20 @@
 
   var TIER_LABELS = {
     "core-launch-film": {
-      en: "30–45s Core Product Launch Film ($590 · 5-day delivery)",
-      zh: "30–45 秒核心产品发布片（¥2,999 · 5 天交片）"
+      en: "45s Core Product Launch Film ($590 / ¥3,999 · 5-day delivery)",
+      zh: "45 秒核心产品发布片（¥3,999 / $590 · 5 天交片）"
     },
     "flagship-bilingual-60s": {
-      en: "60s Bilingual Flagship Launch Film ($1,190 · 7-day delivery)",
-      zh: "60 秒双语旗舰发布片（¥5,999 · 7 天交片 · 含双语版）"
+      en: "60–90s Bilingual Flagship Launch Film ($1,190 / ¥6,999–¥9,800 · 7-day delivery)",
+      zh: "60–90 秒双语旗舰发布片（¥6,999–¥9,800 / $1,190 · 7 天交片）"
+    },
+    "off-platform-dubbing": {
+      en: "Off-Platform B2B / Product / Course Voice-Cloned Dubbing ($590–$1,800 / ¥3,500–¥12,000)",
+      zh: "跨平台 B2B / 产品 / 课程多语种原声克隆配音母带（¥3,500–¥12,000 / $590–$1,800）"
     },
     "monthly-ad-variants": {
-      en: "Monthly Ad Creative Variant Pack ($1,490/mo · 4 shorts/mo)",
-      zh: "月度广告素材变体包（¥8,999/月 · 每月 4 支变体短片）"
+      en: "Monthly Ad Creative Variant Pack ($1,490/mo / ¥9,800/mo · 4 shorts/mo)",
+      zh: "月度广告素材变体包（¥9,800/月 / $1,490 · 每月 4 支变体短片）"
     },
     "custom-brief": {
       en: "Custom Multi-Product / Launch Campaign Scope",

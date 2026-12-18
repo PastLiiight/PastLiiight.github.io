@@ -594,6 +594,36 @@
   }
   footer .caliper-horizon { top: 0; bottom: auto; }
   .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+  .tool-strip {
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 15px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .tool-strip strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+  .tool-strip span { font-size: 13px; color: var(--muted); }
+  .tool-strip-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px; }
+  .agency-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 18px;
+    margin: 14px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .agency-band strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+  .agency-band p { font-size: 13px; color: var(--muted); margin: 0; max-width: 630px; }
 </style>
 </head>
 <body>
@@ -601,15 +631,17 @@
     <header>
       <a class="brand" href="./">Past Light</a>
       <nav>
-        <a href="https://plugins.jetbrains.com/vendor/past-light">Marketplace</a>
-        <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./launch-film.html">Launch Films</a>
+        <a href="./"><span data-en>Home</span><span data-zh>首页</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a class="nav-active" href="./ada-audit.html">Shopify ADA</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./checkout-guard.html">Checkout Guard</a>
+        <a href="./ai-check.html"><span data-en>Free AI Check</span><span data-zh>免费 AI 体检</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="./map-guard.html">MAP Guard</a>
+        <a href="./pdf-check.html"><span data-en>Free PDF Check</span><span data-zh>免费 PDF 体检</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-citation.html"><span data-en>AI Citation</span><span data-zh>AI 引用</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html">Launch Films</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
@@ -664,6 +696,20 @@
       <div class="fact">
         <strong data-en>24h Free 1-Page Hook</strong><span data-en>Real findings before you spend $1</span>
         <strong data-zh>24 小时免费 1 页诊断</strong><span data-zh>先看店铺真实病灶再决定整改</span>
+      </div>
+    </div>
+
+    <div class="tool-strip">
+      <div>
+        <strong data-en>Free 0-Upload Browser Checkers — Self-Audit Your AI Shopping JSON-LD &amp; Product PDFs Locally</strong>
+        <strong data-zh>免费零上传纯浏览器体检工具 —— 本地秒查店铺 AI 购物 JSON-LD 与产品手册 PDF/UA</strong>
+        <span data-en>Run our browser-local AI Citation Checker (<code>robots.txt</code>, zero-JS HTML, Schema.org &amp; Shopify <code>/api/mcp</code> policy bugs) paired with our 200ms PDF/UA Checker.</span>
+        <span data-zh>纯本地浏览器检测 AI 爬虫放行、Schema.org 商品政策与 Shopify <code>/api/mcp</code> 漏洞，同步可自查产品说明书 PDF/UA 无障碍结构树。</span>
+      </div>
+      <div class="tool-strip-links">
+        <a href="./ai-check.html" style="font-weight:600"><span data-en>Free 0-Upload AI Citation Checker →</span><span data-zh>免费 AI 引用体检 →</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html"><span data-en>Free PDF/UA Checker →</span><span data-zh>免费 PDF 体检 →</span></a>
       </div>
     </div>
 
@@ -975,6 +1021,16 @@
         </div>
       </div>
 
+      <div class="agency-band" id="agency-whitelabel">
+        <div>
+          <strong data-en>US Agency White-Label Overflow — $390 / site (5–30 Person US Digital &amp; Shopify Agencies)</strong>
+          <strong data-zh>北美数字与 Shopify 代理商白标溢单代工 — $390 / 站（面向 5–30 人美国代理商）</strong>
+          <p data-en>Unbranded white-label WCAG 2.1 AA + AI Shopping catalog diagnostic PDFs and liability-capped native Liquid engineering fix kits delivered straight to your internal team — zero overlays, zero client contact, engineering remediation only (not legal advice).</p>
+          <p data-zh>专为 5–30 人美国数字与 Shopify 代理商提供去品牌白标 WCAG 2.1 AA + AI 购物目录体检报告及明确责任上限的原生 Liquid 工程修复包，直交代理商内部研发，零浮层、不接触终端客户、纯工程交付非法律意见。</p>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="agency-whitelabel-390"><span data-en>Select Agency White-Label ($390/site) →</span><span data-zh>选择代理商白标溢单（$390/站）→</span></button>
+      </div>
+
       <div class="cross-note" data-en>Cross-border China DTC teams operating North American Shopify stores: RMB billing (¥1,999 audit / ¥10,800+ remediation) available — switch to 中文 above.</div>
       <div class="cross-note" data-zh>北美本土或海外主体独立站支持美元结算（$349 深度审计 / $1,500–$3,500 原生代码整改包干，提供正规商业发票），点击顶部 EN 查看英文美元报价。</div>
     </section>
@@ -1008,6 +1064,7 @@
             <label for="tierSelect"><span data-en>Selected Service Tier</span><span data-zh>意向服务档位</span></label>
             <select id="tierSelect">
               <option value="free-1page-diagnostic" selected>Free 1-Page Public Storefront Diagnostic ($0 · 24h delivery)</option>
+              <option value="agency-whitelabel-390">US Agency White-Label Overflow ($390/site · unbranded diagnostic + Liquid fix kit)</option>
               <option value="full-site-audit">Full-Site ADA + AI Shopping Catalog Deep Audit ($349)</option>
               <option value="native-liquid-remediation">Native Liquid Code Remediation + Schema Cleanup ($1,500–$3,500)</option>
             </select>
@@ -1051,6 +1108,12 @@
       <span class="footer-links">
         <a href="./">Home</a>
         <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-check.html">Free AI Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html">Free PDF Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-citation.html">AI Citation</a>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="./launch-film.html">Launch Films</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./privacy.html">Privacy</a>
@@ -1083,6 +1146,10 @@
     "free-1page-diagnostic": {
       en: "Free 1-Page Public Storefront Diagnostic ($0 · 24h delivery)",
       zh: "免费 1 页公开前台诊断报告（¥0 · 24 小时交付）"
+    },
+    "agency-whitelabel-390": {
+      en: "US Agency White-Label Overflow ($390/site · unbranded diagnostic + Liquid fix kit)",
+      zh: "北美代理商白标溢单代工（$390/站 · 去品牌体检与 Liquid 修复包）"
     },
     "full-site-audit": {
       en: "Full-Site ADA + AI Shopping Catalog Deep Audit ($349)",

@@ -567,6 +567,20 @@
   }
   footer .caliper-horizon { top: 0; bottom: auto; }
   .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+  .agency-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 18px;
+    margin: 14px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .agency-band strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+  .agency-band p { font-size: 13px; color: var(--muted); margin: 0; max-width: 630px; }
 </style>
 </head>
 <body>
@@ -867,6 +881,16 @@
           </div>
         </div>
 
+        <div class="agency-band" id="agency-whitelabel">
+          <div>
+            <strong data-en>US Agency White-Label Overflow — $390 / site or 30p Batch (5–30 Person US Digital Agencies)</strong>
+            <strong data-zh>北美数字与无障碍代理商白标溢单代工 — $390 / 站或 30 页批次（面向 5–30 人美国代理商）</strong>
+            <p data-en>Unbranded white-label PDF/UA readiness diagnostics plus liability-capped PDF/UA-1 or semantic HTML5 remediation packs with PAC 2026 &amp; NVDA QA logs delivered straight to your agency team — strictly public non-sensitive client docs, zero client contact, technical engineering only (not legal advice).</p>
+            <p data-zh>专为 5–30 人美国数字与网页无障碍代理商提供去品牌白标 PDF/UA 结构体检 + 明确责任上限的 PDF/UA-1 或语义 HTML5 工程整改包（附 PAC 2026 与 NVDA 验收日志），仅受理公开非涉敏文档，直交代理商内部团队，纯工程交付非法律意见。</p>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="agency-whitelabel-390"><span data-en>Select Agency White-Label ($390/site) →</span><span data-zh>选择代理商白标溢单（$390/站）→</span></button>
+        </div>
+
         <div class="cross-note" data-en>Already fixing your Shopify storefront with us? Bundle your product manuals &amp; size-chart PDFs at 15% off alongside Native Liquid ADA Remediation. Cross-border China teams: switch to 中文 for RMB billing (¥2,699 / ¥8,500+).</div>
         <div class="cross-note" data-zh>北美或海外主体客户支持美元结算（$390 极速 30 页包 / $1,200–$2,400 文档库包干，支持派安盈 B2B 商业账单或 Upwork 托管）；如同步做 Shopify 无障碍代码整改，产品手册 PDF 批次可享 85 折连单价。</div>
       </section>
@@ -900,6 +924,7 @@
               <label for="tierSelect"><span data-en>Selected Service Tier</span><span data-zh>意向服务档位</span></label>
               <select id="tierSelect">
                 <option value="free-pdf-diagnostic" selected>Free 1-Page PDF/UA Readiness Diagnostic ($0 · 24h delivery)</option>
+                <option value="agency-whitelabel-390">US Agency White-Label Overflow ($390/site · unbranded diagnostic + 30p PDF/UA or HTML5)</option>
                 <option value="express-batch-30p">Express Batch — up to 30 Complex Pages or PDF-to-HTML ($390 / ¥2,699)</option>
                 <option value="full-library-pac-nvda">Full Library Remediation + PAC 2026 / NVDA Verification Pack ($1,200–$2,400 / ¥8,500+)</option>
               </select>
@@ -946,7 +971,11 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./pdf-check.html">Free PDF Checker</a>
         <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-check.html">Free AI Checker</a>
+        <span class="nav-notch" aria-hidden="true"></span>
         <a href="./ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-citation.html">AI Citation</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./ai-rescue.html">AI Rescue</a>
         <span class="nav-notch" aria-hidden="true"></span>
@@ -978,6 +1007,10 @@
     "free-pdf-diagnostic": {
       en: "Free 1-Page PDF/UA Readiness Diagnostic ($0 · 24h delivery)",
       zh: "免费 1 页 PDF/UA 结构诊断报告（¥0 · 24 小时交付）"
+    },
+    "agency-whitelabel-390": {
+      en: "US Agency White-Label Overflow ($390/site · unbranded diagnostic + 30p PDF/UA or HTML5)",
+      zh: "北美代理商白标溢单代工（$390/站 · 去品牌诊断与 30 页整改或转网页）"
     },
     "express-batch-30p": {
       en: "Express Batch — up to 30 Complex Pages or PDF-to-HTML ($390 / ¥2,699)",
