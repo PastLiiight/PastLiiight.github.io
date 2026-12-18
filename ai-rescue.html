@@ -912,7 +912,7 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -1135,7 +1135,7 @@
     if (!validate()) return;
     var zh = getLang() === "zh";
     var subject = (zh ? "[AI应用生产加固] 授权申请 — " : "[AI-App Hardening Rescue] Authorized Request — ") + targetUrl.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
     var submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
     statusMsg.textContent = zh ? "正在提交授权申请到 Past Light 边缘节点..." : "Submitting authorized request to Past Light Edge...";
@@ -1168,8 +1168,8 @@
       })
       .catch(function () {
         statusMsg.textContent = zh
-          ? "网络波动，正在唤起邮件客户端；若未弹出请点右侧“一键复制申请单”发往 he2619522@gmail.com。"
-          : "Network fallback — opening your email client. If no mail app opens, click Copy Structured Request and send to he2619522@gmail.com.";
+          ? "网络波动，正在唤起邮件客户端；若未弹出请点右侧“一键复制申请单”发往 hello@pastlight.dev。"
+          : "Network fallback — opening your email client. If no mail app opens, click Copy Structured Request and send to hello@pastlight.dev.";
         window.location.href = href;
       })
       .finally(function () {
@@ -1181,11 +1181,11 @@
     if (!validate()) return;
     var zh = getLang() === "zh";
     var subject = (zh ? "[AI应用生产加固] 授权申请 — " : "[AI-App Hardening Rescue] Authorized Request — ") + targetUrl.value.trim();
-    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    var text = "To: hello@pastlight.dev\nSubject: " + subject + "\n\n" + buildPayload();
     function done() {
       statusMsg.textContent = zh
-        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。"
-        : "Authorized request copied to clipboard — send to he2619522@gmail.com.";
+        ? "已复制到剪贴板，请直接粘贴发送至 hello@pastlight.dev 或微信对接。"
+        : "Authorized request copied to clipboard — send to hello@pastlight.dev.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () {

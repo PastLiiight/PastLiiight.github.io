@@ -745,7 +745,7 @@
 
   <footer>
     <span>Past Light · 出海智能硬件防退货工程方案（零月租 · 源码移交）</span>
-    <span>he2619522@gmail.com · 50% 定金开工 · 限改 2 轮</span>
+    <span>hello@pastlight.dev · 50% 定金开工 · 限改 2 轮</span>
   </footer>
 </div>
 <script>
@@ -1393,7 +1393,7 @@
     if (!validateForm()) return;
     var zh = getLang() === "zh";
     var subject = "[出海硬件防退货方案] " + targetUrl.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
     var btn = form.querySelector('button[type="submit"]');
     if (btn) btn.disabled = true;
     statusMsg.textContent = zh ? "正在提交至 Past Light 边缘节点..." : "Submitting brief to Past Light Edge...";
@@ -1434,7 +1434,7 @@
     if (!validateForm()) return;
     var text = buildPayload();
     function ok() {
-      statusMsg.textContent = getLang() === "zh" ? "需求单已复制，可直接发微信或邮件至 he2619522@gmail.com。" : "Copied — paste into WeChat or send to he2619522@gmail.com.";
+      statusMsg.textContent = getLang() === "zh" ? "需求单已复制，可直接发微信或邮件至 hello@pastlight.dev。" : "Copied — paste into WeChat or send to hello@pastlight.dev.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(ok).catch(function () { ok(); });

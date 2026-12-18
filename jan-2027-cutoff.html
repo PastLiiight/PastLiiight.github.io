@@ -752,7 +752,7 @@ footer .caliper-horizon { top: 0; bottom: auto; }
       <span class="nav-notch" aria-hidden="true"></span>
       <a href="./llms.txt">llms.txt</a>
       <span class="nav-notch" aria-hidden="true"></span>
-      <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
     </span>
   </footer>
 </div>
@@ -1039,7 +1039,7 @@ footer .caliper-horizon { top: 0; bottom: auto; }
     ev.preventDefault();
     if (!validateForm()) return;
     var subject = "[Jan 2027 Cutoff 48h] " + targetUrl.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
     var submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
     statusMsg.textContent = "Submitting Jan 2027 emergency brief to Past Light Edge...";
@@ -1077,9 +1077,9 @@ footer .caliper-horizon { top: 0; bottom: auto; }
 
   document.getElementById("copyBtn").addEventListener("click", function () {
     if (!validateForm()) return;
-    var text = "To: he2619522@gmail.com\nSubject: [Jan 2027 Cutoff 48h] " + targetUrl.value.trim() + "\n\n" + buildPayload();
+    var text = "To: hello@pastlight.dev\nSubject: [Jan 2027 Cutoff 48h] " + targetUrl.value.trim() + "\n\n" + buildPayload();
     function ok() {
-      statusMsg.textContent = "Emergency cutoff brief copied — send directly to he2619522@gmail.com.";
+      statusMsg.textContent = "Emergency cutoff brief copied — send directly to hello@pastlight.dev.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(ok).catch(function () { ok(); });

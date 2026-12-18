@@ -748,8 +748,8 @@
         <div class="status-msg" id="statusMsg" role="status"></div>
         <div class="form-actions">
           <button type="submit" class="btn-primary">
-            <span data-en>Open Pre-Filled Email (he2619522@gmail.com)</span>
-            <span data-zh>一键唤起邮件发送（he2619522@gmail.com）</span>
+            <span data-en>Open Pre-Filled Email (hello@pastlight.dev)</span>
+            <span data-zh>一键唤起邮件发送（hello@pastlight.dev）</span>
           </button>
           <button type="button" class="btn-secondary" id="copyRequestBtn">
             <span data-en>Copy Structured Request</span>
@@ -758,8 +758,8 @@
         </div>
       </form>
       <div class="preview-label">
-        <span data-en>Live Structured Sample Request (sent directly to he2619522@gmail.com — zero third-party keys):</span>
-        <span data-zh>实时生成的结构化申请单（直发 he2619522@gmail.com，无第三方追踪）：</span>
+        <span data-en>Live Structured Sample Request (sent directly to hello@pastlight.dev — zero third-party keys):</span>
+        <span data-zh>实时生成的结构化申请单（直发 hello@pastlight.dev，无第三方追踪）：</span>
       </div>
       <pre class="preview-pre" id="requestPreview"></pre>
     </section>
@@ -778,7 +778,7 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -937,7 +937,7 @@
     if (!validate()) return;
     var zh = getLang() === "zh";
     var subject = (zh ? "[控价取证样品] 授权 5 款核验 — " : "[MAP Guard] Authorized 5-SKU Sample — ") + brandName.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
     var submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
     statusMsg.textContent = zh ? "正在提交授权核验申请到 Past Light 边缘节点..." : "Submitting authorized 5-SKU sample request to Past Light Edge...";
@@ -971,8 +971,8 @@
       })
       .catch(function () {
         statusMsg.textContent = zh
-          ? "正在唤起邮件客户端；若未弹出，请点右侧“一键复制申请内容”直接发往 he2619522@gmail.com。"
-          : "Opening your email client. If no mail client opens, click Copy Structured Request and send to he2619522@gmail.com.";
+          ? "正在唤起邮件客户端；若未弹出，请点右侧“一键复制申请内容”直接发往 hello@pastlight.dev。"
+          : "Opening your email client. If no mail client opens, click Copy Structured Request and send to hello@pastlight.dev.";
         window.location.href = href;
       })
       .finally(function () {
@@ -984,11 +984,11 @@
     if (!validate()) return;
     var zh = getLang() === "zh";
     var subject = (zh ? "[控价取证样品] 授权 5 款核验 — " : "[MAP Guard] Authorized 5-SKU Sample — ") + brandName.value.trim();
-    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    var text = "To: hello@pastlight.dev\nSubject: " + subject + "\n\n" + buildPayload();
     function done() {
       statusMsg.textContent = zh
-        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com。"
-        : "Structured sample request copied to clipboard — send to he2619522@gmail.com.";
+        ? "已复制到剪贴板，请直接粘贴发送至 hello@pastlight.dev。"
+        : "Structured sample request copied to clipboard — send to hello@pastlight.dev.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () {

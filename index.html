@@ -2539,7 +2539,7 @@ redaction_enforced: true · scrubbed: 19</pre>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -2782,7 +2782,7 @@ redaction_enforced: true · scrubbed: 19</pre>
       if (!validateJb()) return;
       var zh = getLang() === "zh";
       var subject = "[JB Team Invoice / MCP Docker] " + jbPlugin.value + " — " + jbOrg.value.trim();
-      var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildJbText());
+      var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildJbText());
       var submitBtn = jbForm.querySelector('button[type="submit"]');
       if (submitBtn) submitBtn.disabled = true;
       jbStatus.textContent = zh ? "正在提交 B2B 账单与部署申请..." : "Submitting B2B invoice request to Past Light Edge...";
@@ -2812,7 +2812,7 @@ redaction_enforced: true · scrubbed: 19</pre>
           }
         })
         .catch(function () {
-          jbStatus.textContent = zh ? "网络波动，正在唤起邮件客户端；若未弹出请复制发往 he2619522@gmail.com。" : "Network fallback — opening email client. If none opens, copy and send to he2619522@gmail.com.";
+          jbStatus.textContent = zh ? "网络波动，正在唤起邮件客户端；若未弹出请复制发往 hello@pastlight.dev。" : "Network fallback — opening email client. If none opens, copy and send to hello@pastlight.dev.";
           window.location.href = href;
         })
         .finally(function () {
@@ -2823,9 +2823,9 @@ redaction_enforced: true · scrubbed: 19</pre>
   if (jbCopyBtn) {
     jbCopyBtn.addEventListener("click", function () {
       if (!validateJb()) return;
-      var text = "To: he2619522@gmail.com\nSubject: [JB Team Invoice / MCP Docker] " + jbPlugin.value + "\n\n" + buildJbText();
+      var text = "To: hello@pastlight.dev\nSubject: [JB Team Invoice / MCP Docker] " + jbPlugin.value + "\n\n" + buildJbText();
       function done() {
-        jbStatus.textContent = getLang() === "zh" ? "已复制申请单，请粘贴发送至 he2619522@gmail.com。" : "Structured request copied — send to he2619522@gmail.com.";
+        jbStatus.textContent = getLang() === "zh" ? "已复制申请单，请粘贴发送至 hello@pastlight.dev。" : "Structured request copied — send to hello@pastlight.dev.";
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(function () {

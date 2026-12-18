@@ -1060,7 +1060,7 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./privacy.html"><span data-en>Privacy</span><span data-zh>隐私政策</span></a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -1516,7 +1516,7 @@
     if (!validate()) return;
     var zh = getLang() === "zh";
     var subject = "[Intelligence Dossier] " + trackSelect.value + " — " + subjectTarget.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
     var submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
     statusMsg.textContent = zh ? "正在提交情报检索委托..." : "Submitting intelligence dossier brief...";
@@ -1545,7 +1545,7 @@
         }
       })
       .catch(function () {
-        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；也可复制需求单直接发至 he2619522@gmail.com。" : "Network fallback — opening email client. You may also copy and send to he2619522@gmail.com.";
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；也可复制需求单直接发至 hello@pastlight.dev。" : "Network fallback — opening email client. You may also copy and send to hello@pastlight.dev.";
         window.location.href = href;
       })
       .finally(function () {
@@ -1557,9 +1557,9 @@
     if (!validate()) return;
     var zh = getLang() === "zh";
     var subject = "[Intelligence Dossier] " + trackSelect.value + " — " + subjectTarget.value.trim();
-    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    var text = "To: hello@pastlight.dev\nSubject: " + subject + "\n\n" + buildPayload();
     function done() {
-      statusMsg.textContent = zh ? "已复制到剪贴板，可直接发至 he2619522@gmail.com。" : "Structured brief copied — send directly to he2619522@gmail.com.";
+      statusMsg.textContent = zh ? "已复制到剪贴板，可直接发至 hello@pastlight.dev。" : "Structured brief copied — send directly to hello@pastlight.dev.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () {

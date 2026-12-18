@@ -648,7 +648,7 @@ Output.cart = Input.cart</pre>
       <span class="nav-notch" aria-hidden="true"></span>
       <a href="./llms.txt">llms.txt</a>
       <span class="nav-notch" aria-hidden="true"></span>
-      <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
     </span>
   </footer>
 </div>
@@ -918,7 +918,7 @@ Output.cart = Input.cart</pre>
     if (!validateForm()) return;
     var zh = getLang() === "zh";
     var subject = "[Shopify Functions Migration] " + targetUrl.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
     var submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
     statusMsg.textContent = zh ? "正在提交迁移需求至 Past Light 边缘节点..." : "Submitting migration brief to Past Light Edge...";
@@ -958,9 +958,9 @@ Output.cart = Input.cart</pre>
 
   document.getElementById("copyBtn").addEventListener("click", function () {
     if (!validateForm()) return;
-    var text = "To: he2619522@gmail.com\nSubject: [Shopify Functions Migration] " + targetUrl.value.trim() + "\n\n" + buildPayload();
+    var text = "To: hello@pastlight.dev\nSubject: [Shopify Functions Migration] " + targetUrl.value.trim() + "\n\n" + buildPayload();
     function ok() {
-      statusMsg.textContent = getLang() === "zh" ? "已复制到剪贴板，请直接发往 he2619522@gmail.com。" : "Structured migration brief copied — send directly to he2619522@gmail.com.";
+      statusMsg.textContent = getLang() === "zh" ? "已复制到剪贴板，请直接发往 hello@pastlight.dev。" : "Structured migration brief copied — send directly to hello@pastlight.dev.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(ok).catch(function () { ok(); });

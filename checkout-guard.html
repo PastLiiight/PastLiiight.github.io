@@ -635,11 +635,11 @@
         </div>
         <div class="status-msg" id="statusMsg" role="status"></div>
         <div class="form-actions">
-          <button type="submit" class="btn-primary">Open Pre-Filled Request Email (he2619522@gmail.com)</button>
+          <button type="submit" class="btn-primary">Open Pre-Filled Request Email (hello@pastlight.dev)</button>
           <button type="button" class="btn-secondary" id="copyRequestBtn">Copy Structured Request</button>
         </div>
       </form>
-      <div class="preview-label">Live Structured Request Preview (sent to he2619522@gmail.com — zero third-party trackers):</div>
+      <div class="preview-label">Live Structured Request Preview (sent to hello@pastlight.dev — zero third-party trackers):</div>
       <pre class="preview-pre" id="requestPreview"></pre>
     </section>
 
@@ -659,7 +659,7 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://github.com/PastLiiight/PastLiiight.github.io/issues">Issues</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -771,7 +771,7 @@
     if (!validate()) return;
     var bodyText = buildPayload();
     var subject = "[Checkout Guard] Authorized Free Diagnostic — " + storeUrl.value.trim();
-    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    var href = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
     var submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
     statusMsg.textContent = "Submitting authorized diagnostic request to Past Light Edge...";
@@ -799,7 +799,7 @@
         }
       })
       .catch(function () {
-        statusMsg.textContent = "Opening your email client. If no mail client opens, click Copy Structured Request and email he2619522@gmail.com.";
+        statusMsg.textContent = "Opening your email client. If no mail client opens, click Copy Structured Request and email hello@pastlight.dev.";
         window.location.href = href;
       })
       .finally(function () {
@@ -809,10 +809,10 @@
 
   copyBtn.addEventListener("click", function () {
     if (!validate()) return;
-    var text = "To: he2619522@gmail.com\nSubject: [Checkout Guard] Authorized Free Diagnostic — " + storeUrl.value.trim() + "\n\n" + buildPayload();
+    var text = "To: hello@pastlight.dev\nSubject: [Checkout Guard] Authorized Free Diagnostic — " + storeUrl.value.trim() + "\n\n" + buildPayload();
     function done() {
       var prev = copyBtn.textContent;
-      copyBtn.textContent = "Copied — Send to he2619522@gmail.com";
+      copyBtn.textContent = "Copied — Send to hello@pastlight.dev";
       statusMsg.textContent = "Structured request copied to clipboard.";
       setTimeout(function () { copyBtn.textContent = prev; }, 2200);
     }

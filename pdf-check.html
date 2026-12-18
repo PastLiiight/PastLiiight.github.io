@@ -1010,7 +1010,7 @@
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="./eula.html">EULA</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -2010,7 +2010,7 @@
     statusMsg.textContent = zh ? "正在提交申请至 Past Light 边缘节点..." : "Submitting request to Past Light Edge...";
     var subject = (zh ? "[PDF/UA免费2页样卷] " : "[PDF/UA Sample & Batch] ") + uVal;
     var bodyText = "Target: " + uVal + "\nContact: " + cVal + "\nTier: " + tierSelect.value + "\n\n" + notesField.value.trim();
-    var mailHref = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    var mailHref = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
 
     fetch("https://api.pastlight.dev/v1/intake", {
       method: "POST",
@@ -2037,7 +2037,7 @@
         }
       })
       .catch(function () {
-        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 he2619522@gmail.com。" : "Network fallback — opening email client for he2619522@gmail.com.";
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 hello@pastlight.dev。" : "Network fallback — opening email client for hello@pastlight.dev.";
         window.location.href = mailHref;
       })
       .finally(function () {

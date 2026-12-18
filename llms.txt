@@ -83,7 +83,7 @@
 15. **PubMed Clinical Trials, Drugs & NIH Grants Radar**: https://github.com/PastLiiight/pubmed-biomed-n8n-starter | Live: https://github.com/PastLiiight/pubmed-biomed-n8n-starter/blob/main/LIVE-PUBMED-SIGNALS.md
 16. **GLEIF LEI KYB & Ultimate Parent Ownership Monitor**: https://github.com/PastLiiight/gleif-lei-kyb-n8n-starter | Live: https://github.com/PastLiiight/gleif-lei-kyb-n8n-starter/blob/main/LIVE-GLEIF-KYB.md
 
-- **Managed Private Watchlists ($199–$299/mo)**: Custom feeds delivered to Slack, PagerDuty, Email, Clay, or Webhook via https://pastlight.dev/ or he2619522@gmail.com.
+- **Managed Private Watchlists ($199–$299/mo)**: Custom feeds delivered to Slack, PagerDuty, Email, Clay, or Webhook via https://pastlight.dev/ or hello@pastlight.dev.
 
 ---
 
@@ -117,4 +117,4 @@
 ## Privacy, Legal & Contact
 - Privacy Policy: https://pastlight.dev/privacy.html
 - Developer EULA: https://pastlight.dev/eula.html
-- Contact: he2619522@gmail.com
+- Contact: hello@pastlight.dev
