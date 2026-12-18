@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shopify Scripts Sunset (Dead June 30, 2026) → Fixed-Price Shopify Functions Migration — Past Light</title>
+<meta name="description" content="Replace dead Ruby Shopify Scripts and $300–$800/mo temporary discount apps with owned Rust/TS Shopify Functions ($1,490 Single / $2,490 Multi-Script Suite + 20 Playwright Cart Parity Tests / $1,190 Agency White-Label)." />
+<link rel="canonical" href="https://pastlight.dev/shopify-functions.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='7' width='4' height='18' rx='1' fill='%23F0415E'/%3E%3Crect x='15' y='14' width='10' height='3' rx='1' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Shopify Scripts → Fixed-Price Shopify Functions Migration Factory ($1,490–$2,490)" />
+<meta property="og:description" content="Shopify Scripts shut down June 30, 2026. Kill $300–$800/mo patch apps and $8K–$25K agency quotes with fixed-price Shopify Functions + 20 automated Playwright cart parity tests." />
+<meta property="og:url" content="https://pastlight.dev/shopify-functions.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Shopify Scripts Sunset → Fixed-Price Shopify Functions Migration" />
+<meta name="twitter:description" content="Interactive Ruby Script complexity & app-rent savings calculator + fixed-price $1,490/$2,490 migration + $1,190 agency white-label wholesale." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue: #123C70;
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --blue-soft: rgba(18, 60, 112, 0.10);
+    --accent: #C72043;
+    --accent-soft: rgba(199, 32, 67, 0.10);
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue: #7CB0EE;
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --blue-soft: rgba(124, 176, 238, 0.14);
+      --accent: #F0415E;
+      --accent-soft: rgba(240, 65, 94, 0.16);
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue: #7CB0EE;
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --blue-soft: rgba(124, 176, 238, 0.14);
+    --accent: #F0415E;
+    --accent-soft: rgba(240, 65, 94, 0.16);
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.62; -webkit-font-smoothing: antialiased; transition: background-color 180ms var(--ease), color 180ms var(--ease); }
+  .wrap { max-width: 980px; width: 100%; margin: 0 auto; padding: 38px 22px 72px; }
+  @media (max-width: 560px) { .wrap { padding: 22px 14px 56px; } }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 30px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; letter-spacing: 0.02em; border-bottom: none; color: var(--ink); text-decoration: none; }
+  .brand::before { content: ""; width: 3px; height: 14px; background: var(--accent); border-radius: 1px; }
+  nav { display: flex; align-items: center; gap: 10px; font-size: 12.6px; flex-wrap: wrap; }
+  .nav-notch { width: 1px; height: 10px; background: var(--blue-notch); transform: skewX(-16deg); }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink-line); transition: color 120ms var(--ease), border-color 120ms var(--ease); }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch { display: inline-flex; background: var(--trough); border-radius: 4px; padding: 2px; gap: 2px; }
+  .lang-btn, .theme-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 3px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .lang-btn.active { background: var(--surface); color: var(--ink); border-bottom-color: var(--accent); border-radius: 3px 3px 0 0; }
+  .theme-btn { background: var(--trough); color: var(--ink); border-bottom: 1px solid var(--ink-line); border-radius: 4px; }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--blue-axis); pointer-events: none; }
+  .caliper-horizon::before, .caliper-horizon::after { content: ""; position: absolute; top: -2px; width: 1px; height: 5px; background: var(--blue-tick); }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin { position: absolute; left: 0; top: -0.5px; width: 22px; height: 2px; background: var(--blue-tick); }
+  .kicker { font-family: var(--mono); font-size: 11.8px; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+  h1 { font-size: 29px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.24; margin-bottom: 12px; max-width: 890px; }
+  @media (max-width: 560px) { h1 { font-size: 23px; } }
+  .lead { color: var(--muted); font-size: 14.8px; max-width: 820px; margin-bottom: 20px; }
+  .hero-actions { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-bottom: 22px; }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    appearance: none;
+    border: 0;
+    padding: 10px 17px;
+    font-family: var(--mono);
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary { background: var(--ink); color: var(--surface); border-left: 3px solid var(--accent); border-bottom: none; }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary { background: var(--trough); color: var(--ink); border-left: 2.5px solid var(--blue); border-bottom: none; }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .fact { padding: 13px 15px; background: var(--surface); border-radius: 6px; box-shadow: var(--shadow-lift); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .fact::before { content: ""; display: block; width: 16px; height: 2px; background: var(--blue-tick); margin-bottom: 7px; }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet { position: relative; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow-lift); padding: 24px 26px 26px; margin-bottom: 22px; min-width: 0; }
+  @media (max-width: 560px) { .sheet { padding: 18px 15px 20px; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  h2 { font-size: 19.5px; font-weight: 700; letter-spacing: -0.015em; }
+  h3 { font-size: 14.8px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  .meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .pl-step-divider { display: flex; align-items: flex-end; height: 8px; margin: 0 0 16px; pointer-events: none; }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%); }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .preset-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 6px 11px;
+    font-family: var(--mono);
+    font-size: 11.2px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 16px; }
+  @media (max-width: 780px) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
+  .rule-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--trough);
+    border-radius: 5px;
+    padding: 10px 12px;
+    cursor: pointer;
+    border-left: 2.5px solid transparent;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .rule-item.checked { border-left-color: var(--accent); }
+  .rule-item.simple-checked { border-left-color: var(--blue); }
+  .rule-item input { margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .rule-sub { display: block; font-family: var(--mono); font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+  .spend-box { background: var(--trough); border-radius: 5px; padding: 12px 13px; }
+  .spend-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 12.5px; }
+  .spend-val { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .verdict-box {
+    background: var(--trough);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 13px;
+    min-width: 0;
+  }
+  .verdict-box.honest { border-left-color: var(--blue); }
+  .v-badge { display: inline-block; width: fit-content; font-family: var(--mono); font-size: 10.8px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); }
+  .verdict-box.honest .v-badge { background: var(--blue-soft); color: var(--blue); }
+  .v-title { font-size: 17px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+  .v-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .v-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .vk { background: var(--surface); border-radius: 5px; padding: 10px 11px; border-top: 2px solid var(--blue); min-width: 0; }
+  .vk.hot { border-top-color: var(--accent); }
+  .vk-l { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .vk-v { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 2px; overflow-wrap: anywhere; }
+  .vk.hot .vk-v { color: var(--accent); }
+  .vk-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .agency-note { background: var(--surface); border-left: 2.5px solid var(--blue); border-radius: 0 4px 4px 0; padding: 9px 11px; font-family: var(--mono); font-size: 11.2px; color: var(--muted); }
+  .agency-note strong { color: var(--ink); }
+  .code-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .code-split { grid-template-columns: minmax(0, 1fr); } }
+  .code-card { background: var(--trough); border-radius: 6px; padding: 14px 15px; border-left: 3px solid var(--accent); min-width: 0; }
+  .code-card.new { border-left-color: var(--blue); }
+  .code-lbl { font-family: var(--mono); font-size: 10.8px; font-weight: 700; color: var(--accent); margin-bottom: 7px; display: block; }
+  .code-card.new .code-lbl { color: var(--blue); }
+  pre.code-pre { font-family: var(--mono); font-size: 11.5px; line-height: 1.54; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .parity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 11px; }
+  .parity-item { background: var(--trough); border-radius: 5px; padding: 12px 13px; border-top: 2px solid var(--blue); }
+  .parity-item p { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .plan { background: var(--trough); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; border-top: 2.5px solid var(--blue); }
+  .plan.featured { background: var(--bg); border-top-color: var(--accent); }
+  .plan-name { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .plan-price { font-family: var(--mono); font-size: 25px; font-weight: 800; color: var(--ink); margin-top: 4px; }
+  .plan-price span { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 12.8px; color: var(--muted); margin-top: 8px; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--blue); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick { appearance: none; background: none; border: 0; border-bottom: 1.5px solid var(--ink-line); color: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 3px 0; cursor: pointer; width: fit-content; }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .scope-note { background: var(--trough); border-left: 2.5px solid var(--blue); border-radius: 0 6px 6px 0; padding: 11px 14px; font-size: 12.8px; color: var(--muted); margin: 6px 0 14px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  label.fld-lbl { font-family: var(--mono); font-size: 11.8px; font-weight: 700; color: var(--ink); }
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 13.8px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 88px; font-family: var(--mono); font-size: 12px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .form-actions { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-bottom: 12px; }
+  .preview-pre { background: var(--trough); border-left: 2px solid var(--ink-line); border-radius: 0 6px 6px 0; padding: 11px 13px; font-family: var(--mono); font-size: 11.2px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+  footer { position: relative; margin-top: 34px; padding-top: 18px; font-size: 12.2px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">Past Light</a>
+    <nav>
+      <a class="nav-active" href="./shopify-functions.html">Shopify Functions</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./checkout-guard.html">Checkout Guard</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ada-audit.html">Shopify ADA</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ai-check.html">AI Check</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" id="btnEn">EN</button>
+        <button type="button" class="lang-btn" id="btnZh">中文</button>
+      </div>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <button type="button" class="theme-btn" id="themeToggle">Theme</button>
+    </nav>
+    <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+  </header>
+
+  <div class="kicker" data-en>SHOPIFY SCRIPTS SUNSET (SHUT DOWN JUNE 30, 2026) · FIXED-PRICE FUNCTIONS FACTORY</div>
+  <div class="kicker" data-zh>SHOPIFY SCRIPTS 已于 2026-06-30 正式停运 · 固定价 SHOPIFY FUNCTIONS 极速迁移工厂</div>
+
+  <h1 data-en>Replace dead Ruby Shopify Scripts &amp; $300–$800/mo patch apps with owned Shopify Functions — fixed price, 3–5 days.</h1>
+  <h1 data-zh>把停运的 Ruby Shopify Scripts 与每月 $300–$800 临时补丁插件，3–5 天一次性重构成自有 Shopify Functions。</h1>
+
+  <p class="lead" data-en>Shopify locked Script Editor on April 15, 2026 and permanently shut down Ruby Shopify Scripts on June 30, 2026. Stop paying $300–$800/mo in bloated temporary apps or $8,000–$25,000 agency quotes. We migrate your discount, B2B tier, bundle, shipping &amp; payment logic into native Wasm Shopify Functions backed by 20 automated Playwright cart regression tests.</p>
+  <p class="lead" data-zh>Shopify 已于 2026-04-15 锁定脚本编辑并于 2026-06-30 彻底关闭 Ruby 版 Shopify Scripts。不必再为临时折扣插件白交每月 $300–$800 租金，也无需等欧美机构收 $8,000–$25,000 排期 6 周。我们按固定一口价交付 100% 自有 Shopify Functions 源码＋20 组 Playwright 购物车回归一致性校验。</p>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="#complexity-calc" data-en>Run Instant Script Complexity &amp; Savings Triage ↓</a>
+    <a class="btn-primary" href="#complexity-calc" data-zh>先测脚本复杂度与年省插件租金 ↓</a>
+    <a class="btn-secondary" href="#pricing" data-en>Fixed Pricing ($1,490 / $2,490 / $1,190 Agency)</a>
+    <a class="btn-secondary" href="#pricing" data-zh>固定价方案（$1,490 / $2,490 / 代理商批发 $1,190）</a>
+  </div>
+
+  <div class="facts">
+    <div class="fact">
+      <strong data-en>June 30, 2026 Cutoff Passed</strong><span data-en>Legacy Ruby scripts dead · kill patch-app rent</span>
+      <strong data-zh>2026-06-30 停运大限已过</strong><span data-zh>砍掉临时月租插件，拿回自有代码</span>
+    </div>
+    <div class="fact">
+      <strong data-en>$1,490 / $2,490 Fixed Scope</strong><span data-en>vs $8,000–$25,000 agency rewrites</span>
+      <strong data-zh>$1,490 / $2,490 明码一口价</strong><span data-zh>对比欧美机构 $8K–$25K 省 70%+</span>
+    </div>
+    <div class="fact">
+      <strong data-en>20 Playwright Cart Checks</strong><span data-en>Automated checkout parity proof pack</span>
+      <strong data-zh>20 组 Playwright 结账回归</strong><span data-zh>真实购物车边界校验＋录屏证据</span>
+    </div>
+    <div class="fact">
+      <strong data-en>$1,190 Agency White-Label</strong><span data-en>Unbranded PR · strict non-solicitation</span>
+      <strong data-zh>$1,190 代理商白标批发</strong><span data-zh>去品牌 PR 交付 · 严禁接触终端客户</span>
+    </div>
+  </div>
+
+  <section class="sheet" id="complexity-calc">
+    <div class="sheet-head">
+      <h2 data-en>Interactive Ruby Script → Shopify Functions Complexity &amp; Rent-Savings Calculator</h2>
+      <h2 data-zh>交互式 Ruby Script → Shopify Functions 复杂度分诊与插件租金测算器</h2>
+      <span class="meta" data-en>Honest auto-triage: we tell you if a cheap native discount or $19/mo app beats custom code</span>
+      <span class="meta" data-zh>诚实分诊：若原生折扣或 $19/月插件就能搞定，直接劝您别花冤枉钱</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" id="presetSimple"><span data-en>Preset: Simple % Discount Only (Honest Triage)</span><span data-zh>示例：仅简单满折（诚实劝退测试）</span></button>
+      <button type="button" class="preset-btn" id="presetSingle"><span data-en>Preset: Single Complex Rule ($1,490)</span><span data-zh>示例：单一复杂规则（$1,490）</span></button>
+      <button type="button" class="preset-btn" id="presetSuite"><span data-en>Preset: Plus Multi-Script Suite ($2,490)</span><span data-zh>示例：Plus 多规则全套（$2,490）</span></button>
+    </div>
+
+    <div class="calc-grid">
+      <div>
+        <div class="rule-list" id="ruleList">
+          <label class="rule-item" id="lblSimple">
+            <input type="checkbox" id="ruleSimple" />
+            <span>
+              <strong data-en>Simple % or Fixed-Amount Order / Product Discount</strong>
+              <strong data-zh>简单百分比 / 固定金额折扣（无复杂人群分层）</strong>
+              <span class="rule-sub" data-en>e.g. 15% off collection or $20 off over $150 — native Shopify Discounts candidate</span>
+              <span class="rule-sub" data-zh>例如全场 85 折或满 $150 减 $20 —— 通常原生折扣即可覆盖</span>
+            </span>
+          </label>
+          <label class="rule-item checked" id="lblB2b">
+            <input type="checkbox" id="ruleB2b" checked />
+            <span>
+              <strong data-en>B2B Tiered Volume Pricing &amp; Margin Floors</strong>
+              <strong data-zh>B2B 阶梯批量价与最低毛利保护</strong>
+              <span class="rule-sub" data-en>Quantity breaks across SKUs, wholesale tiers, compare-at-price guards</span>
+              <span class="rule-sub" data-zh>跨 SKU 混批阶梯、批发价分级与原价防折上折</span>
+            </span>
+          </label>
+          <label class="rule-item checked" id="lblVip">
+            <input type="checkbox" id="ruleVip" checked />
+            <span>
+              <strong data-en>VIP Customer-Tag &amp; Exclusion Discount Rules</strong>
+              <strong data-zh>VIP 客户标签专属折扣与排除逻辑</strong>
+              <span class="rule-sub" data-en>Customer tag / metafield logic, loyalty overrides, sale-item exclusions</span>
+              <span class="rule-sub" data-zh>基于客户标签/元字段分流，自动剔除清仓或联名款</span>
+            </span>
+          </label>
+          <label class="rule-item" id="lblBundle">
+            <input type="checkbox" id="ruleBundle" />
+            <span>
+              <strong data-en>Bundle / BXGY / Cart Transform Line-Item Logic</strong>
+              <strong data-zh>组合套装 / 买赠 / Cart Transform 购物车拆合</strong>
+              <span class="rule-sub" data-en>Dynamic bundle pricing, gift-with-purchase gates, cart line merge/expand</span>
+              <span class="rule-sub" data-zh>动态套装定价、满额赠品防薅与购物车行项目改写</span>
+            </span>
+          </label>
+          <label class="rule-item checked" id="lblShipping">
+            <input type="checkbox" id="ruleShipping" checked />
+            <span>
+              <strong data-en>Delivery / Shipping Rate Hiding &amp; Conditional Thresholds</strong>
+              <strong data-zh>结账运费选项隐藏、重命名与条件免邮</strong>
+              <span class="rule-sub" data-en>Hide PO Box express rates, VIP free 2-day shipping, hazmat/oversize rules</span>
+              <span class="rule-sub" data-zh>按地区/超重品/VIP 身份动态隐藏或重命名快递方式</span>
+            </span>
+          </label>
+          <label class="rule-item" id="lblPayment">
+            <input type="checkbox" id="rulePayment" />
+            <span>
+              <strong data-en>Payment Method Customization (Net-30 / COD / B2B Gates)</strong>
+              <strong data-zh>支付方式条件筛选（Net-30 / COD / 批发账期门禁）</strong>
+              <span class="rule-sub" data-en>Show invoice/Net-30 only for approved B2B tags; hide high-fee gateways on promos</span>
+              <span class="rule-sub" data-zh>仅对授权 B2B 标签开放账期支付，促销单自动隐藏高手续费通道</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="spend-box">
+          <div class="spend-top">
+            <span data-en>Current Monthly Discount / Checkout Patch App Spend</span>
+            <span data-zh>当前每月临时折扣 / 结账插件月租支出</span>
+            <span class="spend-val" id="spendVal">$450 / mo</span>
+          </div>
+          <input type="range" id="inAppSpend" min="0" max="800" step="25" value="450" />
+        </div>
+      </div>
+
+      <div class="verdict-box" id="verdictBox">
+        <div>
+          <span class="v-badge" id="vBadge"></span>
+          <div class="v-title" id="vTitle" style="margin-top:8px;"></div>
+          <div class="v-desc" id="vDesc" style="margin-top:6px;"></div>
+        </div>
+        <div class="v-kpis">
+          <div class="vk hot">
+            <div class="vk-l" data-en>RECOMMENDED QUOTE</div><div class="vk-l" data-zh>建议一口价方案</div>
+            <div class="vk-v" id="kQuote">--</div>
+            <div class="vk-s" id="kQuoteSub">--</div>
+          </div>
+          <div class="vk">
+            <div class="vk-l" data-en>ANNUAL APP RENT SAVED</div><div class="vk-l" data-zh>每年省下插件租金</div>
+            <div class="vk-v" id="kAnnualSaved">--</div>
+            <div class="vk-s" id="kPayback">--</div>
+          </div>
+        </div>
+        <div class="agency-note" id="agencyCallout"></div>
+        <button type="button" class="btn-primary" id="vCtaBtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="proof">
+    <div class="sheet-head">
+      <h2 data-en>Deterministic Ruby → Wasm Translation &amp; 20-Cart Playwright Parity Suite</h2>
+      <h2 data-zh>确定性 Ruby → Wasm 函数重构＋20 组 Playwright 购物车回归验收</h2>
+      <span class="meta" data-en>Sub-5ms Shopify Functions execution · Zero ongoing app lock-in · Verified before launch</span>
+      <span class="meta" data-zh>&lt;5ms 原生 Wasm 执行 · 永久零插件年租 · 上线前全量边界实测</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="code-split">
+      <div class="code-card">
+        <span class="code-lbl">LEGACY RUBY SHOPIFY SCRIPT (SHUT DOWN JUNE 30, 2026)</span>
+<pre class="code-pre">Input.cart.line_items.each do |item|
+  next if item.variant.product.tags.include?("no-discount")
+  if Input.cart.customer&amp;.tags&amp;.include?("B2B_GOLD") &amp;&amp; item.quantity &gt;= 10
+    item.change_line_price(item.line_price * 0.82, message: "B2B Tier 2")
+  end
+end
+Output.cart = Input.cart</pre>
+      </div>
+      <div class="code-card new">
+        <span class="code-lbl">OWNED SHOPIFY FUNCTION (RUST / TS WASM · &lt;5MS · $0/MO RENT)</span>
+<pre class="code-pre">export function run(input) {
+  const isGold = input.cart.buyerIdentity?.customer?.hasAnyTag;
+  const targets = input.cart.lines
+    .filter((l) =&gt; isGold &amp;&amp; l.quantity &gt;= 10 &amp;&amp; !l.merchandise.product.inAnyCollection)
+    .map((l) =&gt; ({ cartLine: { id: l.id } }));
+  return {
+    discountApplicationStrategy: "FIRST",
+    discounts: targets.length ? [{ targets, value: { percentage: { value: "18.0" } }, message: "B2B Tier 2" }] : []
+  };
+}</pre>
+      </div>
+    </div>
+
+    <div class="parity-grid">
+      <div class="parity-item">
+        <h3>1–6 · Discount &amp; VIP Stacking</h3>
+        <p data-en>Verifies guest vs VIP/B2B tags, quantity breaks, sale-item exclusions, and coupon stacking limits.</p>
+        <p data-zh>实测游客/VIP/B2B 标签分级、阶梯数量临界值、排除款保护与优惠券叠加规则。</p>
+      </div>
+      <div class="parity-item">
+        <h3>7–12 · Cart Transform &amp; Bundles</h3>
+        <p data-en>Tests bundle expansion/merge, gift-with-purchase removal when cart drops below threshold, and multi-SKU splits.</p>
+        <p data-zh>验证组合套装拆合、降额自动撤赠品与多 SKU 混搭计价一致性。</p>
+      </div>
+      <div class="parity-item">
+        <h3>13–16 · Shipping &amp; Payment Gates</h3>
+        <p data-en>Confirms conditional shipping rate hiding, VIP free shipping thresholds, and B2B Net-30 / COD visibility.</p>
+        <p data-zh>核查偏远地区/超重品运费隐藏、VIP 免邮线与 B2B 账期支付通道显隐。</p>
+      </div>
+      <div class="parity-item">
+        <h3>17–20 · Checkout Extensibility &amp; Mobile</h3>
+        <p data-en>End-to-end 390px mobile + desktop checkout run verifying tax/currency rounding &amp; Thank You / Order Status blocks.</p>
+        <p data-zh>390px 手机端＋桌面端真浏览器走通结账页、多币种取整与感谢页扩展核查。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="pricing">
+    <div class="sheet-head">
+      <h2 data-en>Fixed-Price Migration Tiers (Own 100% of Your Code Forever)</h2>
+      <h2 data-zh>固定一口价迁移方案（100% 移交源码，永久零月租）</h2>
+      <span class="meta" data-en>Payoneer B2B Invoice or Upwork Escrow · 50% kickoff / 50% on parity sign-off</span>
+      <span class="meta" data-zh>支持派安盈对公美元账单 / Upwork 托管 / 人民币直收 · 50% 启动 / 验收付尾款</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <div>
+          <div class="plan-name">Tier 01 · Single Script Migration</div>
+          <div class="plan-price">$1,490<span> · 3-day delivery</span></div>
+          <ul>
+            <li>Migrate 1–2 Ruby Scripts to native Rust/TS Shopify Functions</li>
+            <li>Covers Order/Product Discount, Shipping, OR Payment Function</li>
+            <li>10 automated Playwright cart regression parity tests + proof log</li>
+            <li>Clean custom app repo owned 100% by your store ($0/mo app rent)</li>
+            <li>2 structured revision rounds included</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="sf-single-1490">Select Single Script ($1,490) →</button>
+      </div>
+      <div class="plan featured">
+        <div>
+          <div class="plan-name">Tier 02 · Multi-Script Suite · Most Chosen</div>
+          <div class="plan-price">$2,490<span> · 5-day delivery</span></div>
+          <ul>
+            <li>Migrate up to 5 complex rules across Discount, Cart Transform, Shipping &amp; Payment</li>
+            <li>Full 20-cart automated Playwright regression suite + video proof pack</li>
+            <li>Thank You &amp; Order Status Checkout Extensibility audit &amp; migration guide</li>
+            <li>Eliminates $300–$800/mo patch apps (pays back in 3–8 months)</li>
+            <li>Full source handover + staging deployment walk-through</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="sf-suite-2490">Select Multi-Script Suite ($2,490) →</button>
+      </div>
+      <div class="plan">
+        <div>
+          <div class="plan-name">Tier 03 · Agency White-Label Wholesale</div>
+          <div class="plan-price">$1,190<span> / store wholesale</span></div>
+          <ul>
+            <li>Built for 5–30 person Shopify Plus agencies &amp; fractional CTOs</li>
+            <li>100% unbranded GitHub PR + white-label 20-cart parity report PDF</li>
+            <li>Strict non-solicitation agreement — we never contact your client</li>
+            <li>Retail comfortably at $5,000–$10,000 (75%+ agency margin)</li>
+            <li>Pair with <a href="./checkout-guard.html">Checkout &amp; Pixel Guard</a> post-launch</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="sf-agency-1190">Select Agency Wholesale ($1,190) →</button>
+      </div>
+    </div>
+
+    <div class="scope-note" data-en>Honest migration guarantee: Before invoicing a single dollar, we review your legacy Ruby script export or current patch-app rules for free. If native Shopify Discounts or a simple $19/mo app solves your case cleanly, we tell you upfront instead of selling custom code.</div>
+    <div class="scope-note" data-zh>诚实前置盘点承诺：收费前免费审阅您的旧 Ruby Script 或当前折扣插件规则；若原生折扣或 $19/月现成插件即可满足需求，我们会当场如实告知，绝不硬卖定制开发。</div>
+  </section>
+
+  <section class="sheet" id="brief-form">
+    <div class="sheet-head">
+      <h2 data-en>Request Free Ruby Script Inventory &amp; Fixed-Price Migration Quote</h2>
+      <h2 data-zh>提交店铺或规则说明，24 小时内免费盘点并出固定价迁移方案</h2>
+      <span class="meta" data-en>24h direct engineer reply · Staging-only deployment · Zero downtime cutover</span>
+      <span class="meta" data-zh>24 小时一线工程师直复 · 测试环境先跑通 20 组校验再切流</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <form id="sfForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label class="fld-lbl" for="targetUrl"><span data-en>Shopify Storefront URL *</span><span data-zh>Shopify 店铺网址 *</span></label>
+          <input type="text" id="targetUrl" required placeholder="https://yourplusstore.com" />
+        </div>
+        <div class="field">
+          <label class="fld-lbl" for="contactEmail"><span data-en>Work Email (or Agency Partner Contact) *</span><span data-zh>工作邮箱或微信号 *</span></label>
+          <input type="text" id="contactEmail" required placeholder="cto@yourbrand.com" />
+        </div>
+        <div class="field full">
+          <label class="fld-lbl" for="tierSelect"><span data-en>Migration Tier</span><span data-zh>意向迁移方案</span></label>
+          <select id="tierSelect">
+            <option value="sf-single-1490">Single Script Migration ($1,490 · 1–2 Functions + 10 Parity Tests · 3 days)</option>
+            <option value="sf-suite-2490" selected>Multi-Script Suite ($2,490 · up to 5 Functions + 20 Playwright Cart Checks · 5 days)</option>
+            <option value="sf-agency-1190">Agency White-Label Wholesale ($1,190/store · Unbranded PR + Non-Solicitation)</option>
+            <option value="sf-free-inventory">Free Legacy Script / Patch-App Inventory First ($0 · Honest Triage)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label class="fld-lbl" for="notesField"><span data-en>Script / Patch-App Notes (paste rule summary, current monthly app spend, or target cutover date)</span><span data-zh>规则与插件现状说明（可粘贴旧脚本摘要、当前插件月费或期望切换日期）</span></label>
+          <textarea id="notesField" placeholder="e.g. Replaced 3 Ruby scripts with $550/mo in discount & shipping apps after June 30; need owned B2B tiered + VIP + shipping Functions before Q1 promo."></textarea>
+        </div>
+      </div>
+      <div class="status-msg" id="statusMsg" role="status"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary"><span data-en>Submit Migration Brief →</span><span data-zh>提交迁移评估需求 →</span></button>
+        <button type="button" class="btn-secondary" id="copyBtn"><span data-en>Copy Structured Brief</span><span data-zh>一键复制需求单</span></button>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </form>
+  </section>
+
+  <footer>
+    <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    <span>Past Light · Shopify Functions Fixed-Price Migration Factory</span>
+    <span class="footer-links">
+      <a href="./">Home</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./checkout-guard.html">Checkout Guard</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ada-audit.html">Shopify ADA</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ai-citation.html">AI Citation</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./interactive-demo.html">Interactive Demos</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./llms.txt">llms.txt</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+    </span>
+  </footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var themeToggle = document.getElementById("themeToggle");
+
+  var ruleSimple = document.getElementById("ruleSimple");
+  var ruleB2b = document.getElementById("ruleB2b");
+  var ruleVip = document.getElementById("ruleVip");
+  var ruleBundle = document.getElementById("ruleBundle");
+  var ruleShipping = document.getElementById("ruleShipping");
+  var rulePayment = document.getElementById("rulePayment");
+  var inAppSpend = document.getElementById("inAppSpend");
+  var spendVal = document.getElementById("spendVal");
+  var verdictBox = document.getElementById("verdictBox");
+  var vBadge = document.getElementById("vBadge");
+  var vTitle = document.getElementById("vTitle");
+  var vDesc = document.getElementById("vDesc");
+  var kQuote = document.getElementById("kQuote");
+  var kQuoteSub = document.getElementById("kQuoteSub");
+  var kAnnualSaved = document.getElementById("kAnnualSaved");
+  var kPayback = document.getElementById("kPayback");
+  var agencyCallout = document.getElementById("agencyCallout");
+  var vCtaBtn = document.getElementById("vCtaBtn");
+
+  var form = document.getElementById("sfForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var statusMsg = document.getElementById("statusMsg");
+  var requestPreview = document.getElementById("requestPreview");
+
+  var recommendedTier = "sf-suite-2490";
+
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function isDark() {
+    var a = root.getAttribute("data-theme");
+    if (a === "dark") return true;
+    if (a === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeLabel() {
+    var d = isDark();
+    themeToggle.textContent = getLang() === "zh" ? (d ? "亮色" : "暗色") : (d ? "Light" : "Dark");
+  }
+
+  function selectedRuleNames() {
+    var names = [];
+    if (ruleSimple.checked) names.push("Simple % Discount");
+    if (ruleB2b.checked) names.push("B2B Tiered Pricing");
+    if (ruleVip.checked) names.push("VIP Tag Discounts");
+    if (ruleBundle.checked) names.push("Bundle / Cart Transform");
+    if (ruleShipping.checked) names.push("Shipping Customization");
+    if (rulePayment.checked) names.push("Payment Customization");
+    return names;
+  }
+
+  function renderTriage() {
+    var zh = getLang() === "zh";
+    var complexCount =
+      (ruleB2b.checked ? 1 : 0) +
+      (ruleVip.checked ? 1 : 0) +
+      (ruleBundle.checked ? 1 : 0) +
+      (ruleShipping.checked ? 1 : 0) +
+      (rulePayment.checked ? 1 : 0);
+    var simpleOnly = ruleSimple.checked && complexCount === 0;
+    var spend = Number(inAppSpend.value);
+    var annualRent = spend * 12;
+
+    document.getElementById("lblSimple").className = "rule-item" + (ruleSimple.checked ? " simple-checked" : "");
+    document.getElementById("lblB2b").className = "rule-item" + (ruleB2b.checked ? " checked" : "");
+    document.getElementById("lblVip").className = "rule-item" + (ruleVip.checked ? " checked" : "");
+    document.getElementById("lblBundle").className = "rule-item" + (ruleBundle.checked ? " checked" : "");
+    document.getElementById("lblShipping").className = "rule-item" + (ruleShipping.checked ? " checked" : "");
+    document.getElementById("lblPayment").className = "rule-item" + (rulePayment.checked ? " checked" : "");
+
+    spendVal.textContent = "$" + spend + (zh ? " / 月" : " / mo");
+
+    if (simpleOnly) {
+      recommendedTier = "sf-free-inventory";
+      verdictBox.className = "verdict-box honest";
+      vBadge.textContent = zh ? "诚实分诊 · 无需定制开发" : "HONEST AUTO-TRIAGE · SAVE YOUR BUDGET";
+      vTitle.textContent = zh
+        ? "原生 Shopify 折扣或 $19/月插件即可搞定，不建议花 $1,490 定制"
+        : "Use Native Shopify Discounts or a $19/mo App — Don't Overpay for Custom Functions";
+      vDesc.textContent = zh
+        ? "您的规则仅涉及简单百分比/固定金额折扣。Shopify 原生自动折扣 5 分钟即可配置完毕，完全不需要雇佣工程师写 Rust/Wasm 自定义函数。只有涉及 B2B 阶梯、VIP 标签排除、套装拆合或运费/支付条件筛选时，才值得用固定价重构。"
+        : "Your rule is a standard percentage or fixed-amount discount. Built-in Shopify automatic discounts or a simple $19/mo app cover this in minutes with zero engineering cost. Only invest in custom Shopify Functions when you run B2B tiers, VIP exclusions, Cart Transform bundles, or conditional shipping/payment logic.";
+      kQuote.textContent = "$0 – $19/mo";
+      kQuoteSub.textContent = zh ? "原生功能 / 轻量现成插件" : "Native Shopify / light app";
+      kAnnualSaved.textContent = "$" + annualRent.toLocaleString("en-US") + "/yr";
+      kPayback.textContent = zh ? "省去无必要定制费" : "Zero custom build needed";
+      vCtaBtn.textContent = zh ? "仍有边缘特例？免费发脚本帮您复核 →" : "Edge case unsure? Request Free Script Review →";
+    } else if (complexCount === 0) {
+      recommendedTier = "sf-free-inventory";
+      verdictBox.className = "verdict-box honest";
+      vBadge.textContent = zh ? "请选择左侧规则项" : "SELECT ACTIVE RULES";
+      vTitle.textContent = zh ? "勾选您旧 Ruby Script 或当前折扣插件承载的逻辑" : "Toggle at least one legacy Ruby script or patch-app rule";
+      vDesc.textContent = zh ? "勾选后实时判断应使用原生折扣、单脚本 $1,490 迁移还是多脚本 $2,490 全套迁移。" : "Select your store's rules to see an honest triage recommendation and exact app-rent payback period.";
+      kQuote.textContent = "--";
+      kQuoteSub.textContent = "--";
+      kAnnualSaved.textContent = "$" + annualRent.toLocaleString("en-US") + "/yr";
+      kPayback.textContent = "--";
+      vCtaBtn.textContent = zh ? "免费盘点旧脚本清单 →" : "Request Free Script Inventory →";
+    } else if (complexCount === 1) {
+      recommendedTier = "sf-single-1490";
+      verdictBox.className = "verdict-box";
+      var pb1 = spend > 0 ? (1490 / spend).toFixed(1) : null;
+      vBadge.textContent = zh ? "推荐单脚本迁移 · TIER 01" : "CUSTOM FUNCTIONS FIT · SINGLE SCRIPT";
+      vTitle.textContent = zh ? "单脚本固定价迁移：$1,490 一次性买断（3 天交付）" : "Single-Script Shopify Functions Migration: $1,490 Fixed Price (3 Days)";
+      vDesc.textContent = zh
+        ? "检测到 1 类高复杂度结账逻辑。用 1–2 个原生 Rust/TS Shopify Functions 永久替换月租补丁插件，附 10 组 Playwright 购物车回归测试，对比欧美机构 $8,000+ 立省 80%。"
+        : "1 complex checkout rule detected. Replace recurring patch-app rent with 1–2 owned Rust/TS Shopify Functions + 10 automated Playwright cart parity checks (vs $8,000+ agency quotes).";
+      kQuote.textContent = "$1,490";
+      kQuoteSub.textContent = zh ? "对比机构 $8K–$15K · 0 月租" : "Fixed one-time · vs $8K–$15K agency";
+      kAnnualSaved.textContent = "$" + annualRent.toLocaleString("en-US") + "/yr";
+      kPayback.textContent = pb1 ? (zh ? ("约 " + pb1 + " 个月回本") : ("Payback: " + pb1 + " months")) : (zh ? "替代失效脚本恢复转化" : "Restores dead Ruby script ROI");
+      vCtaBtn.textContent = zh ? "锁定 $1,490 单脚本迁移档期 →" : "Lock $1,490 Single-Script Migration →";
+    } else {
+      recommendedTier = "sf-suite-2490";
+      verdictBox.className = "verdict-box";
+      var pb2 = spend > 0 ? (2490 / spend).toFixed(1) : null;
+      vBadge.textContent = zh ? ("推荐多脚本全套 · " + complexCount + " 类复杂规则") : ("MULTI-SCRIPT SUITE · " + complexCount + " COMPLEX RULES");
+      vTitle.textContent = zh ? "多脚本全套重构：$2,490 一口价＋20 组 Playwright 校验（5 天）" : "Multi-Script Functions Suite: $2,490 Fixed + 20 Playwright Cart Checks (5 Days)";
+      vDesc.textContent = zh
+        ? "检测到 " + complexCount + " 类复合规则（跨折扣/套装/运费/支付）。交付最多 5 个自有 Wasm Functions＋20 组真实购物车边界回归测试＋感谢页扩展核查，彻底终结 $300–$800/月插件税。"
+        : complexCount + " overlapping rule classes detected. Ships up to 5 owned Wasm Shopify Functions + 20 automated Playwright cart parity tests + Thank You / Order Status review — eliminating temporary $300–$800/mo apps.";
+      kQuote.textContent = "$2,490";
+      kQuoteSub.textContent = zh ? "对比机构 $12K–$25K · 0 月租" : "Fixed one-time · vs $12K–$25K agency";
+      kAnnualSaved.textContent = "$" + annualRent.toLocaleString("en-US") + "/yr";
+      kPayback.textContent = pb2 ? (zh ? ("约 " + pb2 + " 个月回本") : ("Payback: " + pb2 + " months")) : (zh ? "一次买断，永久归属代码" : "Own code forever ($0 app rent)");
+      vCtaBtn.textContent = zh ? "锁定 $2,490 多脚本全套迁移 →" : "Lock $2,490 Multi-Script Suite →";
+    }
+
+    agencyCallout.innerHTML = zh
+      ? "<strong>Shopify Plus 代理商 / 兼职 CTO 白标批发：</strong>标准去品牌 PR＋20 组校验报告批发价 <strong>$1,190/店</strong>，严禁接触终端客户（对外可售 $5,000–$10,000）。"
+      : "<strong>Shopify Plus Agency / Fractional CTO White-Label:</strong> Unbranded PR + 20-cart parity proof at <strong>$1,190/store wholesale</strong> (strict non-solicitation; retail at $5K–$10K).";
+
+    renderPreview();
+  }
+
+  function buildPayload() {
+    var rules = selectedRuleNames();
+    var u = targetUrl.value.trim() || "<shopify-storefront-url>";
+    var c = contactEmail.value.trim() || "<work-email>";
+    var n = notesField.value.trim() || "None provided";
+    return [
+      "[shopify-functions-page] Past Light — Shopify Functions Fixed-Price Migration Brief",
+      "===================================================================================",
+      "Storefront URL    : " + u,
+      "Contact           : " + c,
+      "Selected Tier     : " + tierSelect.options[tierSelect.selectedIndex].text,
+      "Triage Rules      : " + (rules.length ? rules.join(", ") : "None selected"),
+      "Current App Spend : $" + inAppSpend.value + "/mo ($" + (Number(inAppSpend.value) * 12) + "/yr)",
+      "Notes             : " + n
+    ].join("\n");
+  }
+
+  function renderPreview() {
+    requestPreview.textContent = buildPayload();
+  }
+
+  [ruleSimple, ruleB2b, ruleVip, ruleBundle, ruleShipping, rulePayment].forEach(function (cb) {
+    cb.addEventListener("change", renderTriage);
+  });
+  inAppSpend.addEventListener("input", renderTriage);
+
+  document.getElementById("presetSimple").addEventListener("click", function () {
+    ruleSimple.checked = true;
+    ruleB2b.checked = false;
+    ruleVip.checked = false;
+    ruleBundle.checked = false;
+    ruleShipping.checked = false;
+    rulePayment.checked = false;
+    inAppSpend.value = "50";
+    renderTriage();
+  });
+  document.getElementById("presetSingle").addEventListener("click", function () {
+    ruleSimple.checked = false;
+    ruleB2b.checked = true;
+    ruleVip.checked = false;
+    ruleBundle.checked = false;
+    ruleShipping.checked = false;
+    rulePayment.checked = false;
+    inAppSpend.value = "350";
+    renderTriage();
+  });
+  document.getElementById("presetSuite").addEventListener("click", function () {
+    ruleSimple.checked = false;
+    ruleB2b.checked = true;
+    ruleVip.checked = true;
+    ruleBundle.checked = true;
+    ruleShipping.checked = true;
+    rulePayment.checked = false;
+    inAppSpend.value = "600";
+    renderTriage();
+  });
+
+  vCtaBtn.addEventListener("click", function () {
+    tierSelect.value = recommendedTier;
+    renderPreview();
+    var sec = document.getElementById("brief-form");
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+    targetUrl.focus();
+  });
+
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var sec = document.getElementById("brief-form");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    renderTriage();
+  }
+  function setLang(l) {
+    root.setAttribute("data-lang", l);
+    try { localStorage.setItem("pl_lang", l); } catch (e) {}
+    syncLangUI();
+  }
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  themeToggle.addEventListener("click", function () {
+    var nxt = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", nxt);
+    try { localStorage.setItem("pl_theme", nxt); } catch (e) {}
+    syncThemeLabel();
+  });
+
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+
+  function validateForm() {
+    var zh = getLang() === "zh";
+    if (targetUrl.value.trim().length < 4) {
+      statusMsg.textContent = zh ? "请填写您的 Shopify 店铺网址。" : "Please enter your Shopify storefront URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写工作邮箱或微信号。" : "Please enter your work email or contact ID.";
+      contactEmail.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validateForm()) return;
+    var zh = getLang() === "zh";
+    var subject = "[Shopify Functions Migration] " + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交迁移需求至 Past Light 边缘节点..." : "Submitting migration brief to Past Light Edge...";
+    var summaryNotes = "[shopify-functions-page] rules=" + selectedRuleNames().join("+") + " | app_spend=$" + inAppSpend.value + "/mo | " + (notesField.value.trim() || "No extra notes");
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "checkout-guard",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: getLang(),
+        tier: tierSelect.value,
+        notes: summaryNotes
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将免费脚本盘点与排期发至 " + contactEmail.value.trim()
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Free script inventory & fixed delivery date will arrive within 24h at " + contactEmail.value.trim();
+        } else {
+          statusMsg.textContent = zh ? "接口暂忙，自动切换邮件通道。" : "Intake endpoint busy — opening email fallback.";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；或点右侧一键复制发送。" : "Network fallback — opening email client or click Copy Structured Brief.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    if (!validateForm()) return;
+    var text = "To: he2619522@gmail.com\nSubject: [Shopify Functions Migration] " + targetUrl.value.trim() + "\n\n" + buildPayload();
+    function ok() {
+      statusMsg.textContent = getLang() === "zh" ? "已复制到剪贴板，请直接发往 he2619522@gmail.com。" : "Structured migration brief copied — send directly to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { ok(); });
+    } else {
+      ok();
+    }
+  });
+
+  syncLangUI();
+})();
+</script>
+</body>
+</html>
