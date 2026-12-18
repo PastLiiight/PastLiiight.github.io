@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light HECVAT / SIG Lite Rescue &amp; Self-Hosted Trust Center — 72h Evidence-Grounded Delivery</title>
+<meta name="description" content="Unblock stalled university and enterprise deals in 72 hours. Evidence-grounded HECVAT / SIG Lite security questionnaire drafts ($790) and zero-monthly-fee self-hosted Security Trust Centers ($1,490) replacing $7,500/yr Vanta or SafeBase subscriptions. Zero fabrication, explicit [GAP] flags." />
+<link rel="canonical" href="https://pastlight.dev/trust-center.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light — HECVAT / SIG Lite 72h Rescue &amp; Self-Hosted Security Trust Center" />
+<meta property="og:description" content="100% source-grounded HECVAT / SIG Lite questionnaire drafts ($790) plus custom-domain static Security Trust Center ($1,490) with $0/mo ongoing rent. Zero fabrication, non-legal engineering delivery." />
+<meta property="og:url" content="https://pastlight.dev/trust-center.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Past Light HECVAT / SIG Lite Rescue &amp; Self-Hosted Trust Center" />
+<meta name="twitter:description" content="72h evidence-grounded HECVAT / SIG Lite drafts ($790) + $0/mo self-hosted Trust Center ($1,490) replacing $7,500/yr compliance portal rent." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -96px;
+    z-index: 999;
+    background: var(--ink);
+    color: var(--surface);
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 2px solid var(--accent);
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 14px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 42px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 11px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 29px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 860px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 790px; margin-bottom: 22px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: var(--trough);
+    color: var(--ink);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .boundary-band {
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .boundary-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .boundary-band strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+  .boundary-band p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .fact {
+    padding: 13px 15px 14px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .fact::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 28px 28px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .portal-shell {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-top: 8px;
+  }
+  .portal-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--blue-axis);
+  }
+  .portal-id {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .portal-domain {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .portal-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .portal-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink-line);
+    user-select: none;
+  }
+  .tag-chip.focal {
+    border-bottom: 2px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 8px;
+  }
+  .tab-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px 4px 0 0;
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 11.8px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 105ms var(--ease), background-color 105ms var(--ease), border-color 165ms var(--ease);
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-panel {
+    display: none;
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-lift);
+  }
+  .tab-panel.active { display: block; }
+  .flow-rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 12px 0 14px;
+  }
+  .flow-node {
+    background: var(--trough);
+    border-radius: 5px;
+    padding: 11px 12px;
+    border-left: 2px solid var(--ink-line);
+  }
+  .flow-node.focal { border-left: 2.5px solid var(--accent); }
+  .flow-step { font-family: var(--mono); font-size: 10.5px; color: var(--subtle); margin-bottom: 3px; }
+  .flow-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .flow-detail { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .data-table-wrap { overflow-x: auto; margin-top: 8px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .data-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--blue-axis);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table td strong { color: var(--ink); font-weight: 600; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .gap-flag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--trough);
+    border-left: 2px solid var(--accent);
+    padding: 1px 6px;
+  }
+  .ok-flag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    padding: 1px 6px;
+  }
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .ev-card {
+    background: var(--trough);
+    border-radius: 5px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ev-card strong { font-size: 13px; color: var(--ink); display: block; margin-bottom: 3px; }
+  .ev-card p { font-size: 12px; color: var(--muted); margin: 0; }
+  .ev-btn {
+    align-self: flex-start;
+    appearance: none;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    padding: 4px 9px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .ev-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .ev-drawer {
+    margin-top: 12px;
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 11px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: auto;
+    max-width: 100%;
+    display: none;
+  }
+  .ev-drawer.open { display: block; }
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .track {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .track::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 10px;
+  }
+  .track ul { list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .track li { padding-left: 14px; position: relative; }
+  .track li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plan.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .plan-name { font-family: var(--mono); font-size: 11.8px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; font-family: var(--mono); }
+  .plan-price span { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    padding: 2px 0;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .cross-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 88px; font-family: var(--mono); font-size: 12.5px; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 15px;
+    margin: 14px 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; cursor: pointer; flex: 0 0 15px; }
+  .legal-reminder {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: auto;
+    max-width: 100%;
+    color: var(--muted);
+    user-select: text;
+    margin: 0;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-en>Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-zh>跳转到主内容</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav aria-label="Primary navigation">
+        <a href="./"><span data-en>Home</span><span data-zh>首页</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./trust-center.html"><span data-en>Trust Center</span><span data-zh>安全信任中心</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-rescue.html"><span data-en>AI Rescue</span><span data-zh>AI 安全加固</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./rls-check.html"><span data-en>RLS Check</span><span data-zh>免费 RLS 体检</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html"><span data-en>PDF Check</span><span data-zh>免费 PDF 体检</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ada-audit.html"><span data-en>Shopify ADA</span><span data-zh>Shopify 无障碍</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div class="kicker" data-en>Past Light Deal-Unblocker Engineering · HECVAT / SIG Lite Rescue &amp; Zero-Rent Self-Hosted Trust Center</div>
+      <div class="kicker" data-zh>Past Light 政企卡单救火线 · HECVAT / SIG Lite 72 小时溯源草稿＋零月租自托管安全信任中心</div>
+
+      <h1 data-en>Unblock stalled enterprise &amp; university deals in 72 hours — without paying $7,500/yr in Vanta or SafeBase portal rent.</h1>
+      <h1 data-zh>72 小时拿下卡死大单的 HECVAT / SIG Lite 安全问卷，顺手买断零月租独立域名安全信任中心。</h1>
+
+      <p class="lead" data-en>A 250-question university HECVAT or enterprise SIG Lite questionnaire can stall a $50K contract for weeks while engineering scrambles through scattered docs. We map every answer strictly to your real architecture, policies, and live TLS/header evidence — flagging every real gap explicitly — and ship a static custom-domain Security Trust Center (<code>trust.yourcompany.com</code>) you own outright with $0/mo vendor lock-in.</p>
+      <p class="lead" data-zh>出海 SaaS 与 EdTech 团队谈下北美高校或企业大单前，常被一份 200–300 题的 HECVAT / SIG Lite 安全问卷卡死签约。我们严格基于您现有架构文档、隐私条款与真实公网安全配置，72 小时交付逐条可溯源的问卷草稿，并在您自有域名（<code>trust.yourcompany.com</code>）买断部署零月租静态安全信任中心——省去每年 $7,500+ 的 Vanta / SafeBase 订阅费。</p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="#request-rescue" data-en>Book 72h Questionnaire &amp; Trust Center Sprint →</a>
+        <a class="btn-primary" href="#request-rescue" data-zh>预约 72 小时问卷救火与信任中心买断 →</a>
+        <a class="btn-secondary" href="#live-preview" data-en>Inspect Live Trust Center Preview</a>
+        <a class="btn-secondary" href="#live-preview" data-zh>点击体验实时自托管信任中心样板</a>
+        <a class="btn-secondary" href="./rls-check.html" data-en>Run Free RLS Pre-Check ↗</a>
+        <a class="btn-secondary" href="./rls-check.html" data-zh>先跑免费浏览器 RLS 自检 ↗</a>
+      </div>
+
+      <div class="boundary-band">
+        <div class="boundary-label" data-en>Zero-Fabrication &amp; Non-Legal-Attestation Boundary</div>
+        <div class="boundary-label" data-zh>反编造铁律与非法律鉴证边界声明</div>
+        <strong data-en>100% source-grounded engineering drafts only — zero fabricated controls, zero CPA/SOC 2 attestation, zero DoD/ITAR/HIPAA PHI scope.</strong>
+        <strong data-zh>100% 基于客户既有材料溯源整理，缺口一律显式标红 <code>[GAP — NEEDS CLIENT INPUT]</code>；绝不编造控制项、绝不代签法律声明、绝不碰国防涉密或医疗 PHI。</strong>
+        <p data-en>Past Light is an engineering team, not a law firm or licensed CPA auditor. Every questionnaire response cites your supplied evidence or observable public configuration; unverified items are clearly marked <code>[GAP — NEEDS CLIENT INPUT]</code>. Your executive or legal counsel reviews, approves, and signs every final submission.</p>
+        <p data-zh>Past Light 是软件工程团队，非律所或持牌 SOC 2 审计机构。交付物为基于客户既有文档与公网安全头的工程级草稿整理、缺口清单与独立静态信任门户；最终合规审核与对外法律签署均由客户负责人或法务独立完成。严禁提交涉国防 DoD/FedRAMP/ITAR 机密或含真实医疗患者隐私（PHI）的数据。</p>
+      </div>
+
+      <div class="facts">
+        <div class="fact">
+          <strong data-en>72h Deal-Unblocker</strong><span data-en>HECVAT / SIG Lite / CAIQ draft + evidence map</span>
+          <strong data-zh>72 小时极速解卡</strong><span data-zh>HECVAT / SIG Lite 逐条溯源草稿＋映射表</span>
+        </div>
+        <div class="fact">
+          <strong data-en>$0/mo Trust Center</strong><span data-en>Static custom domain replaces $7,500/yr SaaS</span>
+          <strong data-zh>$0 月租独立门户</strong><span data-zh>源码买断挂自有域名，告别 $7,500/年租费</span>
+        </div>
+        <div class="fact">
+          <strong data-en>Strict [GAP] Honesty</strong><span data-en>Every answer cited · zero invented controls</span>
+          <strong data-zh>零编造显式标缺</strong><span data-zh>每条附证据出处，缺失项标 [GAP] 待拍板</span>
+        </div>
+        <div class="fact">
+          <strong data-en>Reusable Answer Bank</strong><span data-en>Markdown/CSV library speeds up future RFPs</span>
+          <strong data-zh>可复用问答资产库</strong><span data-zh>沉淀 Markdown/CSV 题库，后续大单秒回</span>
+        </div>
+      </div>
+
+      <section class="sheet" id="live-preview">
+        <div class="sheet-head">
+          <h2 data-en>Interactive Live Preview — What Your $1,490 Self-Hosted Trust Center Looks Like</h2>
+          <h2 data-zh>交互式实时样板 — 亲手点看 $1,490 买断交付的「自托管安全信任中心」</h2>
+          <span class="meta" data-en>Zero backend · Cloudflare Pages / Vercel ready · 100% source code ownership</span>
+          <span class="meta" data-zh>纯静态零后端 · 可部署至自有域名 · 100% 源码永久归属客户</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+        <p data-en>Click through all five tabs below to inspect the exact static portal architecture we customize, populate from your verified docs, and ship to <code>trust.yourcompany.com</code>.</p>
+        <p data-zh>点击下方 5 个真实标签页，直接体验我们将为您定制并部署到 <code>trust.yourcompany.com</code> 的静态安全信任中心交互形态：</p>
+
+        <div class="portal-shell">
+          <div class="portal-topbar">
+            <div class="portal-id">
+              <span class="portal-domain">trust.meridian-edtech.example</span>
+              <span class="portal-sub" data-en>Meridian Learning Cloud · Sample Self-Hosted Security Trust Center (Static HTML/CSS/JS)</span>
+              <span class="portal-sub" data-zh>Meridian 教学云（示例客户）· 独立域名静态安全信任中心（零月租买断版）</span>
+            </div>
+            <div class="portal-badges">
+              <span class="tag-chip">TLS 1.3 · HSTS</span>
+              <span class="tag-chip">HECVAT 4.03 Mapped</span>
+              <span class="tag-chip focal">$0 / mo Self-Hosted</span>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Trust Center sections">
+            <button type="button" class="tab-btn" role="tab" id="tab-arch" aria-controls="panel-arch" aria-selected="true" data-tab="arch">
+              <span data-en>Architecture &amp; Data Flow</span><span data-zh>架构与数据流</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-enc" aria-controls="panel-enc" aria-selected="false" data-tab="enc">
+              <span data-en>Encryption &amp; Access Controls</span><span data-zh>加密与访问控制</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-sub" aria-controls="panel-sub" aria-selected="false" data-tab="sub">
+              <span data-en>Subprocessors</span><span data-zh>子处理商清单</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-ir" aria-controls="panel-ir" aria-selected="false" data-tab="ir">
+              <span data-en>Incident Response</span><span data-zh>应急响应机制</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-ev" aria-controls="panel-ev" aria-selected="false" data-tab="ev">
+              <span data-en>Downloadable Evidence Pack</span><span data-zh>可下载取证包</span>
+            </button>
+          </div>
+
+          <div class="tab-panel active" role="tabpanel" id="panel-arch" aria-labelledby="tab-arch">
+            <h3 data-en>Multi-Tenant Data Flow &amp; Isolation Boundary</h3>
+            <h3 data-zh>多租户数据流与隔离边界</h3>
+            <div class="flow-rail">
+              <div class="flow-node">
+                <div class="flow-step">01 · EDGE</div>
+                <div class="flow-title" data-en>WAF &amp; TLS 1.3 Termination</div>
+                <div class="flow-title" data-zh>边缘防火墙与 TLS 1.3 加密</div>
+                <div class="flow-detail">Cloudflare · HSTS preload</div>
+              </div>
+              <div class="flow-node">
+                <div class="flow-step">02 · APP LAYER</div>
+                <div class="flow-title" data-en>Stateless API &amp; JWT Verify</div>
+                <div class="flow-title" data-zh>无状态接口与令牌校验</div>
+                <div class="flow-detail">OIDC / SAML · Rate-limited</div>
+              </div>
+              <div class="flow-node focal">
+                <div class="flow-step">03 · TENANT DATA</div>
+                <div class="flow-title" data-en>Postgres Row-Level Security</div>
+                <div class="flow-title" data-zh>数据库行级隔离（RLS）</div>
+                <div class="flow-detail">org_id = auth.jwt() enforced</div>
+              </div>
+              <div class="flow-node">
+                <div class="flow-step">04 · BACKUPS</div>
+                <div class="flow-title" data-en>Encrypted Daily Snapshots</div>
+                <div class="flow-title" data-zh>每日加密快照与异地留存</div>
+                <div class="flow-detail">US-East · RPO 24h / RTO 4h</div>
+              </div>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><span data-en>Architecture Attribute</span><span data-zh>架构指标</span></th>
+                    <th><span data-en>Documented Posture</span><span data-zh>已核验现状</span></th>
+                    <th><span data-en>Traceability</span><span data-zh>溯源状态</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Data Residency</strong></td>
+                    <td>Primary production database &amp; backups pinned to AWS <code>us-east-1</code> (Virginia, USA).</td>
+                    <td><span class="ok-flag">SOURCE: AWS-CFG-02</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>AI Model Training Boundary</strong></td>
+                    <td>Zero customer content sent to public LLM training pools; enterprise zero-retention API headers enabled.</td>
+                    <td><span class="ok-flag">SOURCE: DPA-SEC-4.2</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Annual Penetration Test</strong></td>
+                    <td>Scheduled for next quarter — external third-party report not yet issued.</td>
+                    <td><span class="gap-flag">[GAP — NEEDS CLIENT INPUT]</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-enc" aria-labelledby="tab-enc">
+            <h3 data-en>Cryptographic Standards &amp; Identity Controls</h3>
+            <h3 data-zh>加密算法基准与身份权限控制</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><span data-en>Control Domain</span><span data-zh>控制域</span></th>
+                    <th><span data-en>Implementation Detail</span><span data-zh>实施细节</span></th>
+                    <th><span data-en>Verification Status</span><span data-zh>核验标记</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Data in Transit</strong></td>
+                    <td>TLS 1.3 enforced across web, API, and webhook endpoints; legacy TLS 1.0/1.1 disabled; HSTS <code>max-age=31536000</code>.</td>
+                    <td><span class="ok-flag">VERIFIED LIVE HEADER</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Data at Rest</strong></td>
+                    <td>AES-256-GCM storage encryption managed via cloud KMS; automated snapshots inherit encryption keys.</td>
+                    <td><span class="ok-flag">SOURCE: INFRA-DOC</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>SSO &amp; MFA Enforcement</strong></td>
+                    <td>SAML 2.0 / OIDC SSO supported for enterprise tenants; hardware/TOTP MFA mandatory for all production engineering seats.</td>
+                    <td><span class="ok-flag">SOURCE: IAM-POLICY</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Secrets &amp; Key Rotation</strong></td>
+                    <td>Zero client-side admin keys; server runtime env secrets rotated every 90 days. Formal rotation audit log pending.</td>
+                    <td><span class="gap-flag">[GAP — NEEDS CLIENT INPUT]</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-sub" aria-labelledby="tab-sub">
+            <h3 data-en>Authorized Subprocessor Registry</h3>
+            <h3 data-zh>已披露子处理商名录</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><span data-en>Subprocessor</span><span data-zh>服务商</span></th>
+                    <th><span data-en>Function</span><span data-zh>用途</span></th>
+                    <th><span data-en>Hosting Region</span><span data-zh>数据区域</span></th>
+                    <th><span data-en>DPA / Notice</span><span data-zh>协议与变更通知</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Amazon Web Services (AWS)</strong></td>
+                    <td>Core compute, RDS Postgres, KMS, encrypted object backups</td>
+                    <td class="mono">us-east-1 (USA)</td>
+                    <td><span class="ok-flag">DPA SIGNED</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cloudflare, Inc.</strong></td>
+                    <td>DNS, TLS termination, DDoS mitigation, WAF edge rules</td>
+                    <td class="mono">Global Edge (US HQ)</td>
+                    <td><span class="ok-flag">DPA SIGNED</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Stripe, Inc.</strong></td>
+                    <td>PCI DSS Level 1 billing &amp; invoicing (no raw card data stored)</td>
+                    <td class="mono">United States</td>
+                    <td><span class="ok-flag">PCI-DSS L1</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Postmark (ActiveCampaign)</strong></td>
+                    <td>Transactional auth emails &amp; password reset delivery</td>
+                    <td class="mono">United States</td>
+                    <td><span class="ok-flag">30-DAY NOTICE</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-ir" aria-labelledby="tab-ir">
+            <h3 data-en>Incident Response SLAs &amp; Vulnerability Disclosure</h3>
+            <h3 data-zh>安全事件响应时效与漏洞披露</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><span data-en>Severity / Process</span><span data-zh>等级 / 流程</span></th>
+                    <th><span data-en>Committed Workflow</span><span data-zh>既定响应机制</span></th>
+                    <th><span data-en>Target Window</span><span data-zh>目标时效</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>SEV-1 Confirmed Data Incident</strong></td>
+                    <td>Immediate credential containment, forensic log freeze, written notice to affected tenant security contacts.</td>
+                    <td class="mono"><strong>&le; 24h Notice</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>SEV-2 High Vulnerability</strong></td>
+                    <td>Root-cause patch deployed via expedited CI/CD pipeline with post-patch regression verification.</td>
+                    <td class="mono"><strong>&le; 72h Patch</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Coordinated Disclosure</strong></td>
+                    <td>Published <code>/.well-known/security.txt</code> contact channel with 2-business-day triage acknowledgment.</td>
+                    <td class="mono"><strong>48h Ack</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Annual Tabletop Exercise</strong></td>
+                    <td>Formal tabletop drill record required by HECVAT IR-04 — date to be confirmed by client CTO.</td>
+                    <td><span class="gap-flag">[GAP — NEEDS CLIENT INPUT]</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-ev" aria-labelledby="tab-ev">
+            <h3 data-en>Downloadable Security Evidence Pack &amp; NDA Request Shelf</h3>
+            <h3 data-zh>可下载安全取证包与 NDA 资料索取区</h3>
+            <div class="ev-grid">
+              <div class="ev-card">
+                <div>
+                  <strong>HECVAT 4.03 Draft + Traceability Map</strong>
+                  <p data-en>248 controls mapped to source docs; 29 explicit [GAP] flags ready for executive sign-off.</p>
+                  <p data-zh>248 项控制逐条溯源，29 处缺口显式标红，方便负责人快速复核定稿。</p>
+                </div>
+                <button type="button" class="ev-btn" data-ev-preview="hecvat">
+                  <span data-en>Inspect Sample Mapping</span><span data-zh>查看溯源样例</span>
+                </button>
+              </div>
+              <div class="ev-card">
+                <div>
+                  <strong>SIG Lite Summary &amp; Answer Bank</strong>
+                  <p data-en>Clean CSV/Markdown Q&amp;A repository covering IAM, encryption, DR, and vendor governance.</p>
+                  <p data-zh>沉淀标准 CSV / Markdown 问答库，覆盖权限、加密、容灾与供应链条款。</p>
+                </div>
+                <button type="button" class="ev-btn" data-ev-preview="sig">
+                  <span data-en>Inspect Sample Row</span><span data-zh>查看题库样例</span>
+                </button>
+              </div>
+              <div class="ev-card">
+                <div>
+                  <strong>Public TLS, Header &amp; RLS Pre-Check</strong>
+                  <p data-en>Timestamped passive header check + static Postgres Row-Level Security verification sheet.</p>
+                  <p data-zh>附带时间戳的公开安全头检测记录与静态行级安全策略复核单。</p>
+                </div>
+                <button type="button" class="ev-btn" data-ev-preview="headers">
+                  <span data-en>Inspect Header Proof</span><span data-zh>查看实测证据</span>
+                </button>
+              </div>
+            </div>
+            <div class="ev-drawer" id="evDrawer" role="region" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="scope-details">
+        <div class="sheet-head">
+          <h2 data-en>Why Founders Choose One-Time Engineering Ownership Over $7,500/yr Portal Rent</h2>
+          <h2 data-zh>为什么初创 SaaS / EdTech 团队选择一次买断，而不是交 $7,500/年合规平台月租</h2>
+          <span class="meta" data-en>Honest engineering artifacts · Zero recurring SaaS lock-in</span>
+          <span class="meta" data-zh>扎实工程交付件 · 彻底摆脱年度订阅税</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+        <div class="tracks">
+          <div class="track">
+            <h3 data-en>Track A · 72h Evidence-Grounded HECVAT / SIG Lite Draft</h3>
+            <h3 data-zh>轨道 A · 72 小时证据溯源型 HECVAT / SIG Lite 救火草稿</h3>
+            <p data-en>Built strictly from your real documentation and verifiable public technical posture — never AI-hallucinated yes-answers that create legal liability.</p>
+            <p data-zh>严格基于您既有架构文档、政策与公网技术配置逐条填报，绝不用大模型瞎编“全选 Yes”给签约埋法律雷。</p>
+            <ul data-en>
+              <li>Complete draft Excel/CSV for HECVAT Full/Lite, SIG Lite, or CAIQ (up to 300 questions)</li>
+              <li>Source-citation column pointing every answer to your exact doc section or live config</li>
+              <li>Explicit <code>[GAP — NEEDS CLIENT INPUT]</code> register highlighting decisions your team must confirm</li>
+              <li>Reusable Markdown + CSV answer library so future enterprise questionnaires take hours, not weeks</li>
+            </ul>
+            <ul data-zh>
+              <li>72 小时交付 HECVAT / SIG Lite / CAIQ（300 题以内）完整表格草稿</li>
+              <li>每条答案附带精确原始出处栏，内部法务与 CTO 一眼核实依据</li>
+              <li>独立输出 <code>[GAP — NEEDS CLIENT INPUT]</code> 缺口清单，明确待拍板或补建项</li>
+              <li>沉淀可长期复用的 Markdown / CSV 安全题库，下一笔大单直接复用</li>
+            </ul>
+          </div>
+          <div class="track">
+            <h3 data-en>Track B · Custom-Domain Self-Hosted Static Trust Center ($0/mo)</h3>
+            <h3 data-zh>轨道 B · 独立域名静态安全信任中心（买断源码，0 月租）</h3>
+            <p data-en>Stop paying Vanta, Drata, or SafeBase $7,500+/yr just to host a clean security overview page when an enterprise buyer asks for your trust link.</p>
+            <p data-zh>不必为了给采购方发一个体面的安全介绍页，就被迫每年向 Vanta / SafeBase 缴纳 $7,500+ 订阅费。</p>
+            <ul data-en>
+              <li>Clean, accessible static HTML/CSS/JS portal deployed to <code>trust.yourcompany.com</code></li>
+              <li>All 5 enterprise tabs: Architecture, Encryption/IAM, Subprocessors, Incident Response, Evidence Pack</li>
+              <li>Lightweight NDA document-request form wired straight to your inbox or webhook</li>
+              <li>100% source code ownership on Cloudflare Pages, Vercel, or GitHub Pages — zero monthly platform tax</li>
+            </ul>
+            <ul data-zh>
+              <li>交付可直接挂在 <code>trust.yourcompany.com</code> 的极速无障碍静态网页源码</li>
+              <li>内置 5 大采购必查栏目：架构数据流、加密权限、子处理商、应急响应与取证包</li>
+              <li>内置轻量 NDA 资料申请入口，直连您的邮箱或团队 Webhook</li>
+              <li>支持部署在自有 Cloudflare Pages / Vercel / GitHub Pages，永久零月租</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="pricing">
+        <div class="sheet-head">
+          <h2 data-en>Fixed-Price Rescue &amp; Buyout Pricing (USD)</h2>
+          <h2 data-zh>透明一口价救火与源码买断报价（美元 / 人民币）</h2>
+          <span class="meta" data-en>72h turnaround · Payoneer B2B Invoice or Upwork Escrow · Zero monthly fees</span>
+          <span class="meta" data-zh>72 小时交付 · 支持派安盈 B2B 账单 / Upwork 托管 / 人民币直付 · 永久 0 月租</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+
+        <div class="pricing-grid" data-en>
+          <div class="plan">
+            <div>
+              <div class="plan-name">Tier 1 · Questionnaire Rescue</div>
+              <div class="plan-price">$790<span> · 72h flat</span></div>
+              <ul>
+                <li>1 HECVAT or SIG Lite draft (up to 300 questions)</li>
+                <li>Line-by-line source evidence mapping table</li>
+                <li>Explicit <code>[GAP — NEEDS CLIENT INPUT]</code> checklist</li>
+                <li>Reusable Markdown/CSV security answer bank</li>
+                <li>Passive public TLS &amp; HTTP security header check</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-pick" data-pick-tier="hecvat-draft-790">Select Questionnaire Rescue ($790) →</button>
+          </div>
+          <div class="plan featured">
+            <div>
+              <div class="plan-name">Tier 2 · Questionnaire + Trust Center</div>
+              <div class="plan-price">$1,490<span> · buyout ($0/mo)</span></div>
+              <ul>
+                <li>Everything in Tier 1 HECVAT / SIG Lite rescue</li>
+                <li>Custom-domain static Security Trust Center portal</li>
+                <li>All 5 enterprise tabs + NDA evidence request form</li>
+                <li>Replaces $7,500/yr Vanta / SafeBase portal rent</li>
+                <li>100% clean HTML/CSS/JS source code ownership</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-pick" data-pick-tier="trust-center-bundle-1490">Select Full Trust Center Bundle ($1,490) →</button>
+          </div>
+          <div class="plan">
+            <div>
+              <div class="plan-name">Tier 3 · Dual Pack + API/RLS Check</div>
+              <div class="plan-price">$2,400<span> · complete pack</span></div>
+              <ul>
+                <li>2 questionnaires (e.g. HECVAT + SIG Lite)</li>
+                <li>Custom-domain Self-Hosted Security Trust Center</li>
+                <li>Static Supabase RLS, secret &amp; API route pre-check</li>
+                <li>Prioritized remediation sheet to close red gaps fast</li>
+                <li>Two revision rounds before your executive sign-off</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-pick" data-pick-tier="dual-pack-rls-2400">Select Dual Pack + RLS Audit ($2,400) →</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid" data-zh>
+          <div class="plan">
+            <div>
+              <div class="plan-name">档位 1 · 72 小时问卷救火草稿</div>
+              <div class="plan-price">$790<span> / ¥5,600</span></div>
+              <ul>
+                <li>1 份 HECVAT 或 SIG Lite 溯源草稿（300 题内）</li>
+                <li>逐条附原始文档与公网配置证据映射表</li>
+                <li>完整输出 <code>[GAP — NEEDS CLIENT INPUT]</code> 缺口清单</li>
+                <li>赠送可复用 Markdown / CSV 安全问答库</li>
+                <li>含公网 TLS 与 HTTP 安全响应头实测核验</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-pick" data-pick-tier="hecvat-draft-790">选择问卷救火草稿（$790）→</button>
+          </div>
+          <div class="plan featured">
+            <div>
+              <div class="plan-name">档位 2 · 问卷＋零月租自托管信任中心 · 主推</div>
+              <div class="plan-price">$1,490<span> / ¥10,800 买断</span></div>
+              <ul>
+                <li>包含档位 1 全部 HECVAT / SIG Lite 溯源草稿</li>
+                <li>买断定制独立域名静态安全信任中心源码</li>
+                <li>内置 5 大采购栏目与 NDA 资料申请入口</li>
+                <li>直接省去每年 $7,500+ Vanta / SafeBase 租金</li>
+                <li>部署在自有 Cloudflare / Vercel，永久 $0 月租</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-pick" data-pick-tier="trust-center-bundle-1490">选择信任中心买断包（$1,490）→</button>
+          </div>
+          <div class="plan">
+            <div>
+              <div class="plan-name">档位 3 · 双问卷＋信任中心＋API/RLS 静态体检</div>
+              <div class="plan-price">$2,400<span> / ¥17,200</span></div>
+              <ul>
+                <li>同时覆盖 2 份问卷（如 HECVAT＋SIG Lite）</li>
+                <li>独立域名自托管安全信任中心完整源码交付</li>
+                <li>叠加 Supabase RLS / 密钥 / API 路由静态体检</li>
+                <li>附高危缺口优先修复清单，助力快速闭环</li>
+                <li>含 2 轮定稿修改，配合您法务/CTO 终审签发</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-pick" data-pick-tier="dual-pack-rls-2400">选择双问卷＋静态体检（$2,400）→</button>
+          </div>
+        </div>
+
+        <div class="cross-note" data-en>Also need code-level Supabase RLS &amp; Stripe webhook fixes or ADA Title II PDF remediation? See <a href="./ai-rescue.html">AI App Security Rescue</a>, <a href="./rls-check.html">Free RLS Pre-Check</a>, and <a href="./pdf-check.html">Free PDF/UA Pre-Check</a>.</div>
+        <div class="cross-note" data-zh>若需同步修补代码级 Supabase RLS / 支付回调漏洞或高校 PDF 无障碍合规，可直接前往 <a href="./ai-rescue.html">AI 应用安全加固</a>、<a href="./rls-check.html">免费 RLS 体检</a> 与 <a href="./pdf-check.html">免费 PDF/UA 体检</a>。</div>
+      </section>
+
+      <section class="sheet" id="request-rescue">
+        <div class="sheet-head">
+          <h2 data-en>Start an Authorized 72h Questionnaire Rescue or Trust Center Build</h2>
+          <h2 data-zh>提交授权需求，启动 72 小时问卷救火或独立信任中心搭建</h2>
+          <span class="meta" data-en>Owner / authorized team only · Commercial SaaS &amp; EdTech · Zero DoD/PHI</span>
+          <span class="meta" data-zh>仅限企业或授权团队提交 · 商业 SaaS / EdTech 适用 · 严禁国防涉密与医疗 PHI</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+        <p data-en>Tell us your product domain, target questionnaire (HECVAT / SIG Lite / CAIQ), and deadline. We confirm scope and exact material checklist within 4 business hours.</p>
+        <p data-zh>填写您的产品域名、目标问卷类型（HECVAT / SIG Lite / CAIQ）及签约截止日期，我们在 4 个工作小时内回复确认清单与交付排期。</p>
+
+        <form id="trustForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="targetUrl"><span data-en>Product / Company Domain *</span><span data-zh>产品或公司网址 *</span></label>
+              <input type="text" id="targetUrl" required placeholder="https://yourproduct.com" />
+            </div>
+            <div class="field">
+              <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>工作邮箱或微信号 *</span></label>
+              <input type="text" id="contactEmail" required placeholder="founder@yourproduct.com / WeChat ID" />
+            </div>
+            <div class="field full">
+              <label for="tierSelect"><span data-en>Selected Package</span><span data-zh>意向服务档位</span></label>
+              <select id="tierSelect">
+                <option value="hecvat-draft-790">Tier 1 — HECVAT / SIG Lite 72h Evidence-Grounded Draft ($790)</option>
+                <option value="trust-center-bundle-1490" selected>Tier 2 — Questionnaire Draft + Self-Hosted Trust Center ($1,490 · $0/mo)</option>
+                <option value="dual-pack-rls-2400">Tier 3 — Dual Questionnaire + Trust Center + Static API/RLS Check ($2,400)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="notesField"><span data-en>Scope Notes (questionnaire version, question count, buyer deadline, existing docs)</span><span data-zh>需求补充（问卷版本、题目数量、买家截止时间、现有架构/隐私文档情况）</span></label>
+              <textarea id="notesField" placeholder="e.g. University buyer sent HECVAT 4.03 (~250 questions) due Friday; stack is Next.js + AWS/Supabase; want trust.ourdomain.com static portal too."></textarea>
+            </div>
+          </div>
+          <div class="auth-box">
+            <label class="check-item">
+              <input type="checkbox" id="authConfirm" required />
+              <span data-en>I confirm I am an authorized representative of this company, my materials contain zero DoD/ITAR classified data or raw HIPAA PHI, and I understand Past Light delivers source-grounded engineering drafts (never fabricated controls or legal attestation).</span>
+              <span data-zh>我确认拥有合法授权提交上述公司信息，不含国防涉密/ITAR 或真实医疗 PHI 数据，并知悉 Past Light 仅提供基于既有材料的工程溯源草稿与静态门户（零编造、非法律鉴证、由我方终审签发）。</span>
+            </label>
+            <div class="legal-reminder" data-en>Boundary: Source-grounded engineering documentation &amp; static portal build only — not legal advice, not CPA/SOC 2 attestation, and client signs all final buyer submissions.</div>
+            <div class="legal-reminder" data-zh>边界声明：纯工程溯源整理与静态门户开发，非律所意见、非 SOC 2 审计鉴证，最终问卷对外签署由客户独立负责。</div>
+          </div>
+          <div class="status-msg" id="statusMsg" role="status"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">
+              <span data-en>Submit Authorized Request</span>
+              <span data-zh>提交授权需求</span>
+            </button>
+            <button type="button" class="btn-secondary" id="copyRequestBtn">
+              <span data-en>Copy Structured Request</span>
+              <span data-zh>一键复制需求单</span>
+            </button>
+          </div>
+        </form>
+        <div class="preview-label">
+          <span data-en>Live Structured Request Preview (routed to Past Light Edge with automatic email fallback):</span>
+          <span data-zh>实时生成的授权需求单（直连边缘节点，网络异常自动降级邮件通道）：</span>
+        </div>
+        <pre class="preview-pre" id="requestPreview"></pre>
+      </section>
+    </main>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · HECVAT / SIG Lite Rescue &amp; Self-Hosted Trust Center Engineering</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-rescue.html">AI Rescue</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./rls-check.html">RLS Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html">PDF Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var form = document.getElementById("trustForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var preview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+  var evDrawer = document.getElementById("evDrawer");
+
+  var TIER_LABELS = {
+    "hecvat-draft-790": {
+      en: "Tier 1 — HECVAT / SIG Lite 72h Evidence-Grounded Draft ($790)",
+      zh: "档位 1 — HECVAT / SIG Lite 72 小时溯源草稿（$790 / ¥5,600）"
+    },
+    "trust-center-bundle-1490": {
+      en: "Tier 2 — Questionnaire Draft + Self-Hosted Trust Center ($1,490 · $0/mo)",
+      zh: "档位 2 — 问卷草稿＋独立域名零月租安全信任中心（$1,490 / ¥10,800 买断）"
+    },
+    "dual-pack-rls-2400": {
+      en: "Tier 3 — Dual Questionnaire + Trust Center + Static API/RLS Check ($2,400)",
+      zh: "档位 3 — 双问卷＋信任中心＋API/RLS 静态体检（$2,400 / ¥17,200）"
+    }
+  };
+
+  var EV_SAMPLES = {
+    hecvat: {
+      en: "HECVAT 4.03 TRACEABILITY EXCERPT (SAMPLE)\n[DCON-01] Encryption in transit? -> YES (TLS 1.3 enforced, HSTS 1y) | SOURCE: live-tls-probe + cloudflare-edge.md\n[IAM-07] Hardware/TOTP MFA for prod admins? -> YES (enforced across IdP) | SOURCE: iam-policy-v2.pdf §3.1\n[APPL-14] Third-party penetration test <12m? -> [GAP — NEEDS CLIENT INPUT] (No current report supplied; confirm schedule)",
+      zh: "HECVAT 4.03 溯源映射样例\n[DCON-01] 传输加密是否启用？-> 是（TLS 1.3 + HSTS 365天）｜出处：公网实测 + cloudflare-edge.md\n[IAM-07] 生产管理员是否强制 MFA？-> 是（全员 TOTP/硬件密钥）｜出处：iam-policy-v2.pdf §3.1\n[APPL-14] 近 12 个月第三方渗透报告？-> [GAP — NEEDS CLIENT INPUT]（未提供有效报告，待客户确认排期）"
+    },
+    sig: {
+      en: "SIG LITE REUSABLE ANSWER BANK (CSV / MARKDOWN SAMPLE)\nControl: G.12 Subprocessor Governance | Answer: Maintained public registry on trust.meridian-edtech.example with 30-day advance email notice | Source: DPA §6.2\nControl: N.04 Tenant Isolation | Answer: Enforced PostgreSQL RLS on all public schema tables keyed by auth.jwt() org_id | Source: migrations/004_rls.sql",
+      zh: "SIG LITE 可复用问答库样例（CSV / Markdown）\n控制项 G.12 子处理商治理｜答复：于独立信任中心公开维护清单并提前 30 天变更通知｜出处：DPA §6.2\n控制项 N.04 多租户隔离｜答复：全库表强制开启 PostgreSQL RLS 行级策略按 org_id 隔离｜出处：migrations/004_rls.sql"
+    },
+    headers: {
+      en: "PASSIVE PUBLIC SECURITY HEADER & STATIC RLS PRE-CHECK (SAMPLE)\nStrict-Transport-Security : max-age=31536000; includeSubDomains; preload [PASS]\nContent-Security-Policy   : default-src 'self'; frame-ancestors 'none' [PASS]\nX-Content-Type-Options    : nosniff [PASS]\nPostgres RLS Coverage     : 14 / 14 public tables ENABLE ROW LEVEL SECURITY [VERIFIED]",
+      zh: "公网安全响应头与静态 RLS 复核样例\nStrict-Transport-Security : max-age=31536000; includeSubDomains; preload [通过]\nContent-Security-Policy   : default-src 'self'; frame-ancestors 'none' [通过]\nX-Content-Type-Options    : nosniff [通过]\nPostgres RLS 覆盖率        : 14 / 14 张公开表已开启行级安全隔离 [已核验]"
+    }
+  };
+
+  var activeEvKey = "";
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncTierOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://yourproduct.com（公司或产品网址）" : "https://yourproduct.com";
+    contactEmail.placeholder = zh ? "工作邮箱或微信号（例如 founder@yourproduct.com）" : "founder@yourproduct.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "例如：美国高校买家发来 HECVAT 4.03（约 250 题），周五截止；技术栈 Next.js + AWS/Supabase，同时需要 trust.ourdomain.com 零月租信任中心。"
+      : "e.g. University buyer sent HECVAT 4.03 (~250 questions) due Friday; stack is Next.js + AWS/Supabase; want trust.ourdomain.com static portal too.";
+    document.title = zh
+      ? "Past Light HECVAT / SIG Lite 72 小时救火＋独立域名自托管安全信任中心"
+      : "Past Light HECVAT / SIG Lite Rescue & Self-Hosted Trust Center — 72h Evidence-Grounded Delivery";
+  }
+  function renderEvDrawer() {
+    if (!activeEvKey || !EV_SAMPLES[activeEvKey]) return;
+    evDrawer.textContent = EV_SAMPLES[activeEvKey][getLang()];
+    evDrawer.classList.add("open");
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncTierOptions();
+    syncPlaceholders();
+    renderEvDrawer();
+    renderPreview();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var tabPanels = Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+  function activateTab(key) {
+    tabBtns.forEach(function (b) {
+      var active = b.getAttribute("data-tab") === key;
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    tabPanels.forEach(function (p) {
+      p.classList.toggle("active", p.id === "panel-" + key);
+    });
+  }
+  tabBtns.forEach(function (btn, idx) {
+    btn.addEventListener("click", function () {
+      activateTab(btn.getAttribute("data-tab"));
+    });
+    btn.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        var next = tabBtns[(idx + 1) % tabBtns.length];
+        next.focus();
+        activateTab(next.getAttribute("data-tab"));
+      } else if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        var prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+        prev.focus();
+        activateTab(prev.getAttribute("data-tab"));
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-ev-preview]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeEvKey = btn.getAttribute("data-ev-preview");
+      renderEvDrawer();
+    });
+  });
+
+  function currentTierLabel() {
+    var cfg = TIER_LABELS[tierSelect.value];
+    return cfg ? cfg[getLang()] : tierSelect.value;
+  }
+  function buildNotes() {
+    var raw = notesField.value.trim();
+    return "[trust-center-page] " + (raw || "No additional notes provided.");
+  }
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim() || (zh ? "<公司或产品网址>" : "<product-domain>");
+    var cVal = contactEmail.value.trim() || (zh ? "<工作邮箱或微信号>" : "<email-or-wechat>");
+    if (zh) {
+      return [
+        "Past Light HECVAT / SIG Lite 救火与自托管安全信任中心 — 授权需求单",
+        "================================================================",
+        "产品网址 : " + uVal,
+        "联系方式 : " + cVal,
+        "意向档位 : " + currentTierLabel(),
+        "来源标签 : [trust-center-page]",
+        "合规确认 : " + (authConfirm.checked ? "已确认（无涉密/PHI，知悉零编造与非法律鉴证边界）" : "待勾选确认"),
+        "补充说明 : " + buildNotes()
+      ].join("\n");
+    }
+    return [
+      "Past Light — HECVAT / SIG Lite Rescue & Self-Hosted Trust Center Request",
+      "========================================================================",
+      "Product URL   : " + uVal,
+      "Contact       : " + cVal,
+      "Package       : " + currentTierLabel(),
+      "Tag           : [trust-center-page]",
+      "Authorization : " + (authConfirm.checked ? "CONFIRMED (Commercial SaaS/EdTech, zero DoD/PHI, non-legal draft scope)" : "PENDING CONFIRMATION"),
+      "Notes         : " + buildNotes()
+    ].join("\n");
+  }
+  function renderPreview() {
+    preview.textContent = buildPayload();
+  }
+  function validate() {
+    var zh = getLang() === "zh";
+    if (!targetUrl.value.trim() || targetUrl.value.trim().length < 4) {
+      statusMsg.textContent = zh ? "请填写有效的产品或公司网址。" : "Please enter your company or product URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (!contactEmail.value.trim() || contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写接收排期确认的工作邮箱或微信号。" : "Please enter a work email or WeChat ID for confirmation.";
+      contactEmail.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选授权与非涉密/零编造边界确认。" : "Please check the authorization and zero-fabrication boundary confirmation first.";
+      authConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var sec = document.getElementById("request-rescue");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[安全信任中心与问卷救火] 授权申请 — " : "[TRUST-CENTER / HECVAT] Authorized Request — ") + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交授权需求到 Past Light 边缘节点..." : "Submitting authorized request to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "ai-rescue",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: buildNotes()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。4 个工作小时内发回材料清单与排期至 " + contactEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). We will confirm scope and checklist within 4 business hours at " + contactEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh
+            ? "在线接口暂忙，正在自动切换邮件通道（或点击右侧一键复制发送）。"
+            : "Direct intake busy — opening email fallback (or click Copy Structured Request).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh
+          ? "网络波动，正在唤起邮件客户端；若未弹出请点右侧“一键复制需求单”发往 he2619522@gmail.com。"
+          : "Network fallback — opening your email client. If no mail app opens, click Copy Structured Request and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[安全信任中心与问卷救火] 授权申请 — " : "[TRUST-CENTER / HECVAT] Authorized Request — ") + targetUrl.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh
+        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。"
+        : "Authorized request copied to clipboard — send to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

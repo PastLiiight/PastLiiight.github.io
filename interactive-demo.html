@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light Interactive HTML Product Sandboxes — $890 One-Time Buyout (Zero Navattic/Storylane Rent)</title>
+<meta name="description" content="One-time buyout interactive HTML5 product sandboxes ($890–$1,490 / ¥5,800–¥10,800). Zero backend, zero watermark, 0.1s load, self-hosted forever — stop paying $6,000–$14,400/yr to Navattic or Storylane." />
+<link rel="canonical" href="https://pastlight.dev/interactive-demo.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='7' width='4' height='18' rx='1' fill='%23F0415E'/%3E%3Crect x='15' y='14' width='10' height='3' rx='1' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light — One-Time Buyout Interactive HTML Product Sandboxes ($890 Once)" />
+<meta property="og:description" content="Try our live 8-step zero-backend clickable HTML sandbox right on this page. Own your self-hosted product tour forever for $890 once instead of $6,000–$14,400/yr." />
+<meta property="og:url" content="https://pastlight.dev/interactive-demo.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Interactive HTML Product Sandboxes — $890 One-Time Buyout" />
+<meta name="twitter:description" content="Self-hosted, zero-watermark, 10–15 step clickable HTML5 product tours built from your real UI. Delivered in 48–72h." />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-solid: #123C70;
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --blue-soft: rgba(18, 60, 112, 0.10);
+    --accent: #C72043;
+    --accent-soft: rgba(199, 32, 67, 0.11);
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-solid: #7CB0EE;
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --blue-soft: rgba(124, 176, 238, 0.14);
+      --accent: #F0415E;
+      --accent-soft: rgba(240, 65, 94, 0.16);
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-solid: #7CB0EE;
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --blue-soft: rgba(124, 176, 238, 0.14);
+    --accent: #F0415E;
+    --accent-soft: rgba(240, 65, 94, 0.16);
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 34px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 11px; font-size: 12.8px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.24; margin-bottom: 12px; max-width: 880px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 800px; margin-bottom: 22px; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .fact {
+    padding: 13px 15px 14px;
+    background: var(--surface);
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .fact::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--blue-tick);
+    margin-bottom: 8px;
+  }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 26px 28px 28px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .sb-wrap {
+    background: var(--trough);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lift);
+    margin-top: 8px;
+  }
+  .sb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--blue-axis);
+  }
+  .sb-top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .sb-step-badge {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--surface);
+    background: var(--accent);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .sb-telemetry {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .sb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sb-ctrl-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .sb-ctrl-btn:hover:not(:disabled) { color: var(--accent); border-bottom-color: var(--accent); }
+  .sb-ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .sb-progress {
+    height: 3px;
+    background: var(--hairline);
+    width: 100%;
+    position: relative;
+  }
+  .sb-progress-fill {
+    height: 100%;
+    width: 12.5%;
+    background: var(--blue-solid);
+    transition: width 240ms var(--ease);
+    position: relative;
+  }
+  .sb-progress-fill::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 18px;
+    height: 100%;
+    background: var(--accent);
+  }
+  .sb-app {
+    position: relative;
+    padding: 16px;
+    min-height: 455px;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .sb-app[data-sb-theme="dark"] {
+    --sb-bg: #141414;
+    --sb-panel: #1E1E1E;
+    --sb-sub: #252525;
+    --sb-ink: #EEEEEE;
+    --sb-muted: #A8A8A8;
+    --sb-line: rgba(238, 238, 238, 0.11);
+    --sb-blue: #7CB0EE;
+    --sb-blue-soft: rgba(124, 176, 238, 0.16);
+    --sb-red: #F0415E;
+    --sb-red-soft: rgba(240, 65, 94, 0.16);
+  }
+  .sb-app[data-sb-theme="light"] {
+    --sb-bg: #F3F1ED;
+    --sb-panel: #FFFFFF;
+    --sb-sub: #EAE7E1;
+    --sb-ink: #141414;
+    --sb-muted: #525252;
+    --sb-line: rgba(20, 20, 20, 0.11);
+    --sb-blue: #123C70;
+    --sb-blue-soft: rgba(18, 60, 112, 0.11);
+    --sb-red: #C72043;
+    --sb-red-soft: rgba(199, 32, 67, 0.11);
+  }
+  .sb-app { background: var(--sb-bg); color: var(--sb-ink); }
+  .sb-app-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--sb-panel);
+    border-radius: 6px;
+    border-bottom: 1px solid var(--sb-line);
+    margin-bottom: 12px;
+  }
+  .sb-app-brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 13.5px; }
+  .sb-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--sb-red); display: inline-block; }
+  .sb-verdict {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 3px;
+    background: var(--sb-sub);
+    color: var(--sb-muted);
+  }
+  .sb-verdict.block { background: var(--sb-red); color: #FFFFFF; }
+  .sb-verdict.pass { background: var(--sb-blue); color: #FFFFFF; }
+  .sb-app-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sb-tab,
+  .sb-action-btn {
+    position: relative;
+    appearance: none;
+    background: var(--sb-sub);
+    color: var(--sb-ink);
+    border: 0;
+    border-radius: 4px;
+    padding: 6px 11px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .sb-tab.active { background: var(--sb-blue-soft); color: var(--sb-blue); }
+  .sb-action-btn.primary { background: var(--sb-red); color: #FFFFFF; }
+  .sb-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 318px;
+  }
+  .sb-grid > * { min-width: 0; }
+  @media (max-width: 780px) {
+    .sb-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 24px 14px 56px; }
+    .sheet { padding: 18px 16px 20px; }
+    .sb-app { padding: 12px; }
+    .sb-kpis { grid-template-columns: 1fr; }
+  }
+  .sb-rail {
+    background: var(--sb-panel);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sb-rail-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--sb-muted);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--sb-line);
+  }
+  .sb-row {
+    position: relative;
+    text-align: left;
+    width: 100%;
+    appearance: none;
+    background: var(--sb-sub);
+    color: var(--sb-ink);
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 4px;
+    padding: 8px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sb-row.selected { border-left-color: var(--sb-red); }
+  .sb-row.fixed { border-left-color: var(--sb-blue); opacity: 0.84; }
+  .sb-row-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; }
+  .sb-sev { font-weight: 700; color: var(--sb-red); }
+  .sb-row.fixed .sb-sev { color: var(--sb-blue); }
+  .sb-row-title { font-size: 12px; font-weight: 600; color: var(--sb-ink); }
+  .sb-row-file { font-family: var(--mono); font-size: 10.5px; color: var(--sb-muted); }
+  .sb-main {
+    background: var(--sb-panel);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+  }
+  .sb-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .sb-kpi {
+    background: var(--sb-sub);
+    border-radius: 4px;
+    padding: 9px 11px;
+    border-left: 2px solid var(--sb-blue);
+  }
+  .sb-kpi.alert { border-left-color: var(--sb-red); }
+  .sb-kpi-l { font-family: var(--mono); font-size: 10px; color: var(--sb-muted); }
+  .sb-kpi-v { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--sb-ink); margin-top: 2px; }
+  .sb-kpi.alert .sb-kpi-v { color: var(--sb-red); }
+  .sb-detail-title { font-size: 15px; font-weight: 700; color: var(--sb-ink); margin-bottom: 4px; }
+  .sb-detail-desc { font-size: 12.5px; color: var(--sb-muted); margin-bottom: 10px; line-height: 1.5; }
+  .sb-code-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .sb-code-split { grid-template-columns: 1fr; }
+  }
+  .sb-code {
+    background: var(--sb-bg);
+    border-radius: 4px;
+    padding: 10px 11px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.5;
+    border-left: 2.5px solid var(--sb-red);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .sb-code.safe { border-left-color: var(--sb-blue); }
+  .sb-code-lbl { font-size: 9.5px; letter-spacing: 0.06em; color: var(--sb-muted); margin-bottom: 5px; display: block; }
+  .sb-table-wrap { width: 100%; overflow-x: auto; }
+  .sb-table { width: 100%; border-collapse: collapse; font-size: 11.8px; min-width: 320px; }
+  .sb-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--sb-muted);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--sb-line);
+  }
+  .sb-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--sb-line);
+    color: var(--sb-ink);
+  }
+  .sb-pill-bad {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--sb-red);
+    background: var(--sb-red-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .sb-pill-ok {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--sb-blue);
+    background: var(--sb-blue-soft);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+  .sb-modal {
+    background: var(--sb-bg);
+    border-left: 3.5px solid var(--sb-red);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  }
+  .sb-modal.pass { border-left-color: var(--sb-blue); }
+  .sb-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 700; font-size: 13px; }
+  .sb-modal-log {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--sb-muted);
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+  }
+  .sb-hotspot {
+    outline: 2px solid var(--sb-red) !important;
+    outline-offset: 2px;
+    animation: sbPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes sbPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(240, 65, 94, 0.55); }
+    50% { box-shadow: 0 0 0 7px rgba(240, 65, 94, 0); }
+  }
+  .sb-cursor {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 25;
+    transition: left 360ms var(--ease), top 360ms var(--ease), opacity 200ms ease;
+    opacity: 0;
+  }
+  .sb-guide {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--blue-axis);
+    border-left: 3.5px solid var(--accent);
+  }
+  .sb-guide-copy { flex: 1; min-width: 240px; }
+  .sb-guide-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+  .sb-guide-text { font-size: 13px; color: var(--muted); }
+  .sb-guide-acts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .sb-event-bar {
+    padding: 8px 16px;
+    background: var(--trough);
+    border-top: 1px solid var(--hairline);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .cmp-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 13.5px; }
+  .cmp-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-bottom: 1.5px solid var(--blue-axis);
+    background: var(--trough);
+  }
+  .cmp-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--muted);
+  }
+  .cmp-table td.strong { color: var(--ink); font-weight: 600; }
+  .cmp-table td.win { color: var(--ink); font-weight: 700; border-left: 2.5px solid var(--accent); background: var(--accent-soft); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plan.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .plan-name { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; }
+  .plan-price span { font-size: 12.5px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    padding: 2px 0;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .cross-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+  }
+  .tools-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .tool-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--blue-solid);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-bottom: 0;
+  }
+  .tool-card:hover { border-left-color: var(--accent); border-bottom: 0; }
+  .tool-card strong { font-size: 13.5px; color: var(--ink); }
+  .tool-card span { font-size: 12.2px; color: var(--muted); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 92px; font-family: var(--mono); font-size: 12.5px; }
+  .scope-note {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 6px 0 14px;
+  }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+    user-select: text;
+    margin: 0;
+  }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav>
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./interactive-demo.html">Interactive Demos</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./rls-check.html">RLS Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-check.html">AI Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html">PDF Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>Past Light Studio · One-Time Buyout Interactive HTML5 Product Sandboxes</div>
+    <div class="kicker" data-zh>Past Light 交互产品演示线 · 买断制无后端 HTML5 产品沙盒（终结天价年租）</div>
+
+    <h1 data-en>Own your clickable HTML product sandbox forever — $890 once, not $6,000–$14,400/year.</h1>
+    <h1 data-zh>一次买断可永久自托管的 HTML 产品交互沙盒 —— ¥5,800 买断，告别每年 4 万–10 万订阅税。</h1>
+
+    <p class="lead" data-en>We capture and sanitize your real app UI into a zero-backend, zero-watermark 10–15 step interactive HTML5 sandbox. Embed it on your homepage, Cloudflare Pages, or Vercel in one line — loads in 0.1s on desktop &amp; mobile, fires GA4/Plausible click-step hooks, and belongs 100% to you forever.</p>
+    <p class="lead" data-zh>把您的真实产品界面脱敏封装成零后端、零水印、0.1 秒秒开的 10–15 步可点击 HTML5 交互沙盒。直接托管在自家官网、Cloudflare Pages 或 Vercel，内置亮暗切换、移动端适配与每步点击埋点钩子，源码 100% 永久归属客户，永不续交年费。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#live-sandbox" data-en>Try the Live 8-Step Clickable Sandbox Below ↓</a>
+      <a class="btn-primary" href="#live-sandbox" data-zh>亲手点一遍下方真·8 步交互沙盒样板 ↓</a>
+      <a class="btn-secondary" href="#pricing" data-en>Buyout Pricing ($890 / $1,490)</a>
+      <a class="btn-secondary" href="#pricing" data-zh>查看买断报价（¥5,800 起 · 微信/支付宝直付）</a>
+      <a class="btn-secondary" href="./launch-film.html" data-en>Bundle with 60fps Launch Film →</a>
+      <a class="btn-secondary" href="./launch-film.html" data-zh>搭配 60fps 发布片打包省钱 →</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <strong data-en>0.1s Static Load · Zero Backend</strong><span data-en>Pure HTML/CSS/JS bundle · zero API calls</span>
+        <strong data-zh>0.1 秒秒开 · 零后端依赖</strong><span data-zh>纯静态单包交付，永不宕机零运维</span>
+      </div>
+      <div class="fact">
+        <strong data-en>Zero Watermark · Your Domain</strong><span data-en>Host on Cloudflare, Vercel, or iframe</span>
+        <strong data-zh>零第三方水印 · 自有域名</strong><span data-zh>直挂官网或一行代码嵌入，品牌纯粹</span>
+      </div>
+      <div class="fact">
+        <strong data-en>Analytics Hooks &amp; Theme Toggle</strong><span data-en>Fires GA4 / Plausible events per step</span>
+        <strong data-zh>内置埋点钩子＋亮暗切换</strong><span data-zh>精准追踪每步转化与桌面/移动端适配</span>
+      </div>
+      <div class="fact">
+        <strong data-en>48–72h Turnaround · $0 Rent</strong><span data-en>Save $17k–$42k vs 3-year SaaS rent</span>
+        <strong data-zh>48–72 小时交付 · 永久 0 月租</strong><span data-zh>3 年立省 12 万–30 万海外工具租金</span>
+      </div>
+    </div>
+
+    <section class="sheet" id="live-sandbox">
+      <div class="sheet-head">
+        <h2 data-en>Live Deliverable Proof: Click Through All 8 Interactive Steps</h2>
+        <h2 data-zh>买断级交付质感实测：亲手点通这 8 步零后端交互沙盒</h2>
+        <span class="meta" data-en>Zero network requests · Click pulsing red hotspots or Next · Watch step telemetry fire live</span>
+        <span class="meta" data-zh>全程 0 外部请求 · 直接点击脉动红框热区或下一步 · 实时体验 0.1 秒切屏与埋点触发</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>This live embedded tour demonstrates the exact lightweight, watermark-free HTML5 sandbox architecture we deliver for client SaaS, AI tools, and dev platforms. Click the highlighted control inside the workspace below to step through a full zero-upload security audit workflow.</p>
+      <p data-zh>下方直接嵌入了一套完整运行的 8 步零上传安全体检交互沙盒，呈现我们交付给客户的真实无水印、零依赖静态架构。点击界面内高亮脉动热区，即可一步步完成扫描、查漏、代码修复与拦截验证全流程。</p>
+
+      <div class="sb-wrap" id="sandboxContainer">
+        <div class="sb-top">
+          <div class="sb-top-left">
+            <span class="sb-step-badge" id="sbStepBadge">STEP 1 / 8</span>
+            <span class="sb-telemetry" id="sbLatencyTag">0ms backend · 0 external calls · self-hosted HTML5</span>
+          </div>
+          <div class="sb-controls">
+            <button type="button" class="sb-ctrl-btn" id="sbThemeToggle">Sandbox Theme: Dark</button>
+            <button type="button" class="sb-ctrl-btn" id="sbPrevBtn" disabled>← Prev</button>
+            <button type="button" class="sb-ctrl-btn" id="sbNextBtn">Next →</button>
+            <button type="button" class="sb-ctrl-btn" id="sbResetBtn">Reset</button>
+          </div>
+        </div>
+        <div class="sb-progress"><div class="sb-progress-fill" id="sbProgressFill"></div></div>
+
+        <div class="sb-app" id="sbApp" data-sb-theme="dark">
+          <svg class="sb-cursor" id="sbCursor" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 2L17 9.5L10.5 11.2L8.2 17.5L3 2Z" fill="#F0415E" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="sb-app-bar">
+            <div class="sb-app-brand">
+              <span class="sb-dot"></span>
+              <span id="sbBrandLabel">Past Light · Zero-Upload Security Sandbox</span>
+              <span class="sb-verdict" id="sbVerdictBadge">READY</span>
+            </div>
+            <div class="sb-app-tabs">
+              <button type="button" class="sb-tab active" id="sbTabFindings" data-sb-step-target="2">Findings (5)</button>
+              <button type="button" class="sb-tab" id="sbTabSupply" data-sb-step-target="5">Supply Chain (2)</button>
+              <button type="button" class="sb-tab" id="sbTabMatrix" data-sb-step-target="6">Compliance Matrix</button>
+              <button type="button" class="sb-action-btn primary" id="sbRunAuditBtn" data-sb-step-target="2">Run Zero-Upload Audit</button>
+            </div>
+          </div>
+
+          <div class="sb-grid">
+            <div class="sb-rail">
+              <div class="sb-rail-head">
+                <span id="sbRepoMeta">checkout-api · staged diff</span>
+                <span id="sbScoreMini">Score: --</span>
+              </div>
+              <button type="button" class="sb-row" id="sbRowRls" data-sb-step-target="3">
+                <span class="sb-row-top"><span class="sb-sev" id="sbSevRls">CRITICAL</span><span>SQL / RLS</span></span>
+                <span class="sb-row-title" id="sbTitleRls">Permissive Supabase RLS USING (true)</span>
+                <span class="sb-row-file">migrations/014_invoices_rls.sql:4</span>
+              </button>
+              <button type="button" class="sb-row" id="sbRowSecret" data-sb-step-target="4">
+                <span class="sb-row-top"><span class="sb-sev" id="sbSevSecret">CRITICAL</span><span>SECRETS</span></span>
+                <span class="sb-row-title" id="sbTitleSecret">Live Stripe key redacted: sk_live_••••9F2A</span>
+                <span class="sb-row-file">src/billing/stripeClient.ts:11</span>
+              </button>
+              <button type="button" class="sb-row" id="sbRowPkg" data-sb-step-target="5">
+                <span class="sb-row-top"><span class="sb-sev" id="sbSevPkg">HIGH</span><span>DEPS</span></span>
+                <span class="sb-row-title" id="sbTitlePkg">Hallucinated package @openai/sdk blocked</span>
+                <span class="sb-row-file">package.json:14</span>
+              </button>
+              <button type="button" class="sb-row" id="sbRowMatrix" data-sb-step-target="6">
+                <span class="sb-row-top"><span class="sb-sev" id="sbSevMatrix">HIGH</span><span>SOC 2</span></span>
+                <span class="sb-row-title" id="sbTitleMatrix">3 controls failing pre-commit baseline</span>
+                <span class="sb-row-file">policy/.audit.yml:1</span>
+              </button>
+            </div>
+
+            <div class="sb-main" id="sbMainStage"></div>
+          </div>
+        </div>
+
+        <div class="sb-guide">
+          <div class="sb-guide-copy">
+            <div class="sb-guide-title" id="sbGuideTitle"></div>
+            <div class="sb-guide-text" id="sbGuideText"></div>
+          </div>
+          <div class="sb-guide-acts">
+            <button type="button" class="btn-primary" id="sbGuideActionBtn"></button>
+          </div>
+        </div>
+
+        <div class="sb-event-bar">
+          <span id="sbEventHook">Analytics hook: window.dataLayer / plausible("demo_step", { step: 1 })</span>
+          <span id="sbEventCounter">Events fired: 1 · Zero third-party trackers</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="comparison">
+      <div class="sheet-head">
+        <h2 data-en>3-Year Cost Math: Buyout HTML Sandbox vs. Annual Demo SaaS Tax</h2>
+        <h2 data-zh>3 年成本账：买断制 HTML 沙盒 vs. 海外演示工具天价年租税</h2>
+        <span class="meta" data-en>Verified Dec 2026 published pricing · Save $17,110–$42,310 over 3 years</span>
+        <span class="meta" data-zh>基于 2026-12 公开官网定价 · 3 年实省 12 万–30 万人民币</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Tools like Navattic and Storylane charge $500/mo ($6,000/yr) just to unlock editable HTML capture, and $1,200/mo ($14,400/yr) to remove platform branding on your own domain. Most seed, Series A, and cross-border teams simply want one blazing-fast interactive product tour on their homepage without paying perpetual rent.</p>
+      <p data-zh>Navattic 与 Storylane 仅开通可编辑 HTML 交互演示就要 $500/月（$6,000/年），想去掉平台水印挂到自己域名更是直接跳到 $1,200/月（$14,400/年）。绝大多数出海软件与成长期 SaaS 团队，只需要首页有一个极速顺滑的可点击沙盒，完全不必每年白交数万元租金。</p>
+
+      <div style="overflow-x:auto">
+        <table class="cmp-table" data-en>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Navattic (Base / Growth)</th>
+              <th>Storylane (Growth / Premium)</th>
+              <th>Past Light Buyout Sandbox</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="strong">Editable HTML DOM Tour</td>
+              <td>$500/mo ($6,000/yr)</td>
+              <td>$500/mo ($6,000/yr)</td>
+              <td class="win">$890 one-time buyout</td>
+            </tr>
+            <tr>
+              <td class="strong">Zero Watermark + Custom Domain</td>
+              <td>$1,200/mo ($14,400/yr)</td>
+              <td>$1,200/mo ($14,400/yr)</td>
+              <td class="win">Included ($0/mo forever)</td>
+            </tr>
+            <tr>
+              <td class="strong">3-Year Total Cost</td>
+              <td>$18,000 – $43,200</td>
+              <td>$18,000 – $43,200</td>
+              <td class="win">$890 (save 95%–98%)</td>
+            </tr>
+            <tr>
+              <td class="strong">Code Ownership &amp; Hosting</td>
+              <td>Locked to vendor subscription</td>
+              <td>Locked to vendor subscription</td>
+              <td class="win">100% source on your Cloudflare / Vercel</td>
+            </tr>
+            <tr>
+              <td class="strong">UI Refresh After Major Redesign</td>
+              <td>Mandatory annual renewal</td>
+              <td>Mandatory annual renewal</td>
+              <td class="win">Optional $190 / 48h refresh only when needed</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="cmp-table" data-zh>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>Navattic（Base / Growth）</th>
+              <th>Storylane（Growth / Premium）</th>
+              <th>Past Light 买断制沙盒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="strong">可编辑 HTML 交互演示</td>
+              <td>$500/月（$6,000/年）</td>
+              <td>$500/月（$6,000/年）</td>
+              <td class="win">¥5,800（$890）一次买断</td>
+            </tr>
+            <tr>
+              <td class="strong">去平台水印＋自有域名</td>
+              <td>$1,200/月（$14,400/年）</td>
+              <td>$1,200/月（$14,400/年）</td>
+              <td class="win">默认全含 · 永久 ¥0 月租</td>
+            </tr>
+            <tr>
+              <td class="strong">3 年累计成本</td>
+              <td>$18,000 – $43,200（约 13–31 万）</td>
+              <td>$18,000 – $43,200（约 13–31 万）</td>
+              <td class="win">¥5,800（立省 95%–98%）</td>
+            </tr>
+            <tr>
+              <td class="strong">源码归属与托管方式</td>
+              <td>停费即失效，绑定平台</td>
+              <td>停费即失效，绑定平台</td>
+              <td class="win">100% 移交源码，永久自托管</td>
+            </tr>
+            <tr>
+              <td class="strong">产品改版后续更新</td>
+              <td>必须强制续交年费</td>
+              <td>必须强制续交年费</td>
+              <td class="win">按需 ¥1,200 / $190（48h 增量刷新）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="scope-note" data-en>Honest engineering scope: We build blazing-fast, self-hosted HTML5 interactive demos with GA4/Plausible step-funnel hooks from your authorized staging/demo account. We do not replicate enterprise Salesforce/Gong visitor deanonymization ABM suites.</div>
+      <div class="scope-note" data-zh>坦诚工程边界说明：我们专注交付极速自托管的 HTML5 交互产品沙盒与 GA4 / Plausible 每步点击漏斗埋点，且仅基于客户书面授权的演示/测试账号进行脱敏抓取；不做重型企业 CRM 访客反匿名追踪系统。</div>
+    </section>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>One-Time Buyout Pricing (USD · Zero Subscription Lock-In)</h2>
+        <h2 data-zh>买断制透明报价（支持微信 / 支付宝人民币直付，零外汇摩擦）</h2>
+        <span class="meta" data-en>50% kickoff / 50% on final source delivery · 48–72h turnaround · 2 revision rounds included</span>
+        <span class="meta" data-zh>50% 定金开工 / 验收结清移交全套源码 · 48–72 小时交付 · 合同明确限改 2 轮</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="pricing-grid" data-en>
+        <div class="plan">
+          <div>
+            <div class="plan-name">10-Step Core HTML Sandbox</div>
+            <div class="plan-price">$890<span> · one-time buyout</span></div>
+            <ul>
+              <li>10 guided clickable steps from your live or staging app</li>
+              <li>Full PII/token sanitization &amp; zero backend API dependencies</li>
+              <li>Desktop + mobile responsive with light/dark theme support</li>
+              <li>Zero watermark, GA4/Plausible event hooks, 1-line embed</li>
+              <li>48–72h delivery + 100% source ownership (2 revisions)</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="interactive-demo-10step">Select 10-Step Sandbox ($890) →</button>
+        </div>
+        <div class="plan featured">
+          <div>
+            <div class="plan-name">15-Step Branching &amp; Bilingual · Flagship</div>
+            <div class="plan-price">$1,490<span> · one-time buyout</span></div>
+            <ul>
+              <li>15 steps with persona/workflow branching (up to 3 paths)</li>
+              <li>Instant EN + ZH (or 2nd language) switchable tour copy</li>
+              <li>Custom lead-capture / book-a-demo finale modal inside tour</li>
+              <li>Standalone Cloudflare Pages / Vercel deploy-ready package</li>
+              <li>72h delivery + optional $190 future UI refresh guarantee</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="interactive-demo-15step">Select 15-Step Flagship ($1,490) →</button>
+        </div>
+        <div class="plan">
+          <div>
+            <div class="plan-name">Homepage Dual-Core Bundle (Sandbox + Film)</div>
+            <div class="plan-price">$1,490–$2,190<span> · save up to $490</span></div>
+            <ul>
+              <li>10–15 step buyout HTML5 interactive sandbox (zero rent)</li>
+              <li>Paired with 45s–60s 60fps commercial launch film master</li>
+              <li>Unified script, visual pacing &amp; consistent product framing</li>
+              <li>Convert skimmers with video + close evaluators with sandbox</li>
+              <li>5-day turnkey delivery · Payoneer B2B or Upwork escrow</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="interactive-demo-film-bundle">Select Sandbox + Film Bundle →</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" data-zh>
+        <div class="plan">
+          <div>
+            <div class="plan-name">10 步标准交互 HTML 沙盒 · 一次买断</div>
+            <div class="plan-price">¥5,800<span> · 永久 0 月租</span></div>
+            <ul>
+              <li>基于真实产品界面脱敏，打造 10 步核心价值可点击沙盒</li>
+              <li>零后端、零水印、0.1 秒秒开，100% 移交前端源码</li>
+              <li>支持桌面端＋移动端适配、一键切换亮暗双主题</li>
+              <li>内置 GA4 / Plausible 每步点击转化埋点钩子</li>
+              <li>48–72 小时交付 · 微信/支付宝直付 · 限改 2 轮</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="interactive-demo-10step">选择 10 步标准沙盒（¥5,800 / $890）→</button>
+        </div>
+        <div class="plan featured">
+          <div>
+            <div class="plan-name">15 步分支场景＋双语旗舰沙盒 · 最受欢迎</div>
+            <div class="plan-price">¥10,800<span> · 永久 0 月租</span></div>
+            <ul>
+              <li>15 步深度可点流程，支持最多 3 条角色/场景分支路径</li>
+              <li>内置中英（或英＋日/西）无刷新双语即时切换</li>
+              <li>沙盒终点内置定制预约/试用引导卡片，直接收线索</li>
+              <li>附 Cloudflare Pages / Vercel 一键托管部署包</li>
+              <li>72 小时交付 · 后续改版仅需 ¥1,200/次 48h 增量刷新</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="interactive-demo-15step">选择 15 步双语旗舰（¥10,800 / $1,490）→</button>
+        </div>
+        <div class="plan">
+          <div>
+            <div class="plan-name">首页双核转化打包（交互沙盒＋60fps 发布片）</div>
+            <div class="plan-price">¥9,800–¥15,800<span> · 立省 ¥2,000+</span></div>
+            <ul>
+              <li>10–15 步买断制交互 HTML 沙盒（永久零月租）</li>
+              <li>联手交付 45–60 秒 60fps 硅谷级商业产品发布片</li>
+              <li>统一转化脚本与视觉风格：视频抓注意力，沙盒锁试用</li>
+              <li>全套源码＋16:9/9:16/1:1 三端母带一次交齐</li>
+              <li>5 天交钥匙交付 · 支持微信/支付宝对公直付</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="interactive-demo-film-bundle">选择沙盒＋发布片打包（¥9,800 起）→</button>
+        </div>
+      </div>
+
+      <div class="cross-note" data-en>Want to test our craft before committing? Share your product URL below — the first 3 teams this week receive a free 3-step clickable HTML teaser preview within 24 hours.</div>
+      <div class="cross-note" data-zh>想先看实际效果再决定？下方提交产品官网链接，本周前 3 家出海团队免费赠送 3 步首页可点 HTML 沙盒样片（24 小时内回样，不合适免费带走）。</div>
+    </section>
+
+    <section class="sheet" id="ecosystem">
+      <div class="sheet-head">
+        <h2 data-en>Related Past Light Launch &amp; Zero-Upload Diagnostic Tools</h2>
+        <h2 data-zh>相关出海转化服务与免费零上传自检工具</h2>
+        <span class="meta" data-en>100% browser-native tools &amp; commercial launch assets</span>
+        <span class="meta" data-zh>全栈自研零上传前端自检工具与 60 帧发布片管线</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="tools-strip">
+        <a class="tool-card" href="./launch-film.html">
+          <strong data-en>60fps Commercial Launch Films →</strong>
+          <strong data-zh>60fps 商业产品发布片 →</strong>
+          <span data-en>45s–90s silicon-valley-grade product films ($590–$1,190) + off-platform dubbing.</span>
+          <span data-zh>45–90 秒硅谷级真实界面发布片（¥3,999 起）与离站多语种原声克隆配音。</span>
+        </a>
+        <a class="tool-card" href="./rls-check.html">
+          <strong data-en>Free Supabase RLS Security Check →</strong>
+          <strong data-zh>免费 Supabase RLS 安全体检 →</strong>
+          <span data-en>Zero-upload browser audit for Lovable, Cursor &amp; Bolt production policies.</span>
+          <span data-zh>纯浏览器零上传体检 Supabase 表权限泄漏与密钥安全隐患。</span>
+        </a>
+        <a class="tool-card" href="./ai-check.html">
+          <strong data-en>Free AI Shopping &amp; MCP Check →</strong>
+          <strong data-zh>免费 AI 购物与 MCP 引用自检 →</strong>
+          <span data-en>Inspect Shopify /api/mcp, GPTBot rules &amp; merchant JSON-LD readiness.</span>
+          <span data-zh>即时核验独立站 AI 抓取放行、/api/mcp 目录与退换货结构化数据。</span>
+        </a>
+        <a class="tool-card" href="./pdf-check.html">
+          <strong data-en>Free PDF/UA Title II Pre-Check →</strong>
+          <strong data-zh>免费 PDF/UA 无障碍合规自检 →</strong>
+          <span data-en>Instant client-side structural tagging audit ahead of April 2027 DOJ rules.</span>
+          <span data-zh>面向 2027 美国司法部无障碍法规的本地 PDF 结构标签瞬时检测。</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sheet" id="brief-form">
+      <div class="sheet-head">
+        <h2 data-en>Request Your Buyout Interactive HTML Sandbox (or Free 3-Step Teaser)</h2>
+        <h2 data-zh>提交产品官网，预约买断制交互沙盒（或申领免费 3 步样片）</h2>
+        <span class="meta" data-en>24h direct engineer reply · Zero subscription lock-in</span>
+        <span class="meta" data-zh>24 小时内一线工程师直复 · 零中介零年租</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-en>Share your product URL and core workflow you want prospects to click through. We respond within 24 hours with a concrete step outline, exact buyout price, and 48–72h delivery date.</p>
+      <p data-zh>留下产品官网或测试环境链接，以及最想让潜在客户亲手体验的核心流程。我们会在 24 小时内回复具体分步大纲、精准买断报价与 48–72 小时交期。</p>
+
+      <form id="demoForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="targetUrl"><span data-en>Product Website or Staging URL *</span><span data-zh>产品官网或演示环境链接 *</span></label>
+            <input type="text" id="targetUrl" required placeholder="https://yourproduct.com" />
+          </div>
+          <div class="field">
+            <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>联系邮箱或微信号 *</span></label>
+            <input type="text" id="contactEmail" required placeholder="founder@company.com or WeChat ID" />
+          </div>
+          <div class="field full">
+            <label for="tierSelect"><span data-en>Buyout Tier</span><span data-zh>意向买断方案</span></label>
+            <select id="tierSelect">
+              <option value="interactive-demo-10step">10-Step Core Interactive HTML Sandbox ($890 / ¥5,800 · 48–72h buyout)</option>
+              <option value="interactive-demo-15step" selected>15-Step Branching &amp; Bilingual Sandbox ($1,490 / ¥10,800 · 72h buyout)</option>
+              <option value="interactive-demo-film-bundle">Homepage Bundle: HTML Sandbox + 60fps Launch Film ($1,490–$2,190 / ¥9,800–¥15,800)</option>
+              <option value="interactive-demo-3step-teaser">Free 3-Step Clickable HTML Teaser Preview (First 3 Teams This Week)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notesField"><span data-en>Key Workflow &amp; Goals (steps to highlight, EN/ZH language, hosting target)</span><span data-zh>需求补充（最想展示的核心操作、单语/双语、托管方式）</span></label>
+            <textarea id="notesField" placeholder="e.g. Replace our $6,000/yr Navattic embed with a 10-step self-hosted sandbox on Cloudflare Pages showing onboarding -> live dashboard -> export."></textarea>
+          </div>
+        </div>
+        <div class="scope-note">
+          <span data-en>Authorization &amp; terms: We capture only your authorized demo/staging account, sanitize all tokens/PII, lock step flow before build, and include 2 revision rounds + 100% source transfer.</span>
+          <span data-zh>授权与条款：仅在您授权的演示/测试账号下采集脱敏界面，开工前锁定交互步骤清单，含 2 轮集中修改与 100% 源码移交。</span>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            <span data-en>Submit Sandbox Brief →</span>
+            <span data-zh>提交交互沙盒需求 →</span>
+          </button>
+          <button type="button" class="btn-secondary" id="copyRequestBtn">
+            <span data-en>Copy Structured Brief</span>
+            <span data-zh>一键复制需求单（微信/邮件直发）</span>
+          </button>
+        </div>
+      </form>
+      <div class="preview-label">
+        <span data-en>Live Structured Sandbox Brief (routed to Past Light Edge with automatic email fallback):</span>
+        <span data-zh>实时生成的结构化需求单（直连边缘节点，网络波动自动降级邮件通道）：</span>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · One-Time Buyout Interactive HTML Sandboxes</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html">Launch Films</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./rls-check.html">RLS Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./ai-check.html">AI Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html">PDF Check</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var form = document.getElementById("demoForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var statusMsg = document.getElementById("statusMsg");
+  var preview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+
+  var sbApp = document.getElementById("sbApp");
+  var sbStepBadge = document.getElementById("sbStepBadge");
+  var sbLatencyTag = document.getElementById("sbLatencyTag");
+  var sbThemeToggle = document.getElementById("sbThemeToggle");
+  var sbPrevBtn = document.getElementById("sbPrevBtn");
+  var sbNextBtn = document.getElementById("sbNextBtn");
+  var sbResetBtn = document.getElementById("sbResetBtn");
+  var sbProgressFill = document.getElementById("sbProgressFill");
+  var sbCursor = document.getElementById("sbCursor");
+  var sbBrandLabel = document.getElementById("sbBrandLabel");
+  var sbVerdictBadge = document.getElementById("sbVerdictBadge");
+  var sbTabFindings = document.getElementById("sbTabFindings");
+  var sbTabSupply = document.getElementById("sbTabSupply");
+  var sbTabMatrix = document.getElementById("sbTabMatrix");
+  var sbRunAuditBtn = document.getElementById("sbRunAuditBtn");
+  var sbScoreMini = document.getElementById("sbScoreMini");
+  var sbRowRls = document.getElementById("sbRowRls");
+  var sbRowSecret = document.getElementById("sbRowSecret");
+  var sbRowPkg = document.getElementById("sbRowPkg");
+  var sbRowMatrix = document.getElementById("sbRowMatrix");
+  var sbMainStage = document.getElementById("sbMainStage");
+  var sbGuideTitle = document.getElementById("sbGuideTitle");
+  var sbGuideText = document.getElementById("sbGuideText");
+  var sbGuideActionBtn = document.getElementById("sbGuideActionBtn");
+  var sbEventHook = document.getElementById("sbEventHook");
+  var sbEventCounter = document.getElementById("sbEventCounter");
+
+  var currentStep = 1;
+  var eventsFired = 1;
+  var sbTheme = "dark";
+
+  var TIER_LABELS = {
+    "interactive-demo-10step": {
+      en: "10-Step Core Interactive HTML Sandbox ($890 / ¥5,800 · 48–72h buyout)",
+      zh: "10 步标准交互 HTML 沙盒买断（¥5,800 / $890 · 48–72h）"
+    },
+    "interactive-demo-15step": {
+      en: "15-Step Branching & Bilingual Sandbox ($1,490 / ¥10,800 · 72h buyout)",
+      zh: "15 步分支场景＋双语旗舰沙盒买断（¥10,800 / $1,490 · 72h）"
+    },
+    "interactive-demo-film-bundle": {
+      en: "Homepage Bundle: HTML Sandbox + 60fps Launch Film ($1,490–$2,190 / ¥9,800–¥15,800)",
+      zh: "首页双核转化打包：交互沙盒＋60fps 发布片（¥9,800–¥15,800）"
+    },
+    "interactive-demo-3step-teaser": {
+      en: "Free 3-Step Clickable HTML Teaser Preview (First 3 Teams This Week)",
+      zh: "免费 3 步首页可点 HTML 沙盒样片（本周前 3 家）"
+    }
+  };
+
+  var STEPS = [
+    {
+      id: 1,
+      eventName: "sandbox_ready_scan",
+      targetId: "sbRunAuditBtn",
+      en: {
+        title: "Step 1 of 8 — Launch a Zero-Upload Local Audit",
+        text: "Click the pulsing 'Run Zero-Upload Audit' button inside the workspace. Notice zero backend spin-up and 0ms latency.",
+        btn: "Click 'Run Zero-Upload Audit' →"
+      },
+      zh: {
+        title: "第 1 / 8 步 — 一键启动零上传本地安全体检",
+        text: "点击工作台右上角脉动高亮的「运行零上传体检」按钮，体验零后端接口、0 延迟瞬时响应。",
+        btn: "执行第 1 步：运行体检 →"
+      }
+    },
+    {
+      id: 2,
+      eventName: "inspect_rls_finding",
+      targetId: "sbRowRls",
+      en: {
+        title: "Step 2 of 8 — Isolate Critical Supabase RLS Exposure",
+        text: "Audit flagged 5 issues in 42ms (Score 42/100). Click the first CRITICAL row to inspect the open USING (true) policy.",
+        btn: "Inspect RLS Leak →"
+      },
+      zh: {
+        title: "第 2 / 8 步 — 锁定高危 Supabase 权限泄漏",
+        text: "42 毫秒内检出 5 项隐患（评分 42/100）。点击左侧首条严重告警，查看开放的 USING (true) 策略。",
+        btn: "查看 RLS 权限告警 →"
+      }
+    },
+    {
+      id: 3,
+      eventName: "preview_sql_patch",
+      targetId: "sbBtnPatch",
+      en: {
+        title: "Step 3 of 8 — Preview Deterministic SQL Fix Diff",
+        text: "Buyers love clicking real before/after state. Click 'Preview Safe SQL Patch' to toggle tenant-scoped auth.uid() SQL.",
+        btn: "Preview Safe SQL Patch →"
+      },
+      zh: {
+        title: "第 3 / 8 步 — 预览确定性安全 SQL 修复对照",
+        text: "点击「预览安全 SQL 补丁」，直观展示如何把全表裸奔权限收紧为 auth.uid() 租户隔离。",
+        btn: "展开安全修复代码 →"
+      }
+    },
+    {
+      id: 4,
+      eventName: "inspect_redacted_secret",
+      targetId: "sbRowSecret",
+      en: {
+        title: "Step 4 of 8 — Verify Auto-Redacted Secret Evidence",
+        text: "Click the second CRITICAL row to see how live Stripe keys are auto-redacted (sk_live_••••9F2A) — zero raw credentials ever stored in HTML.",
+        btn: "Inspect Redacted Secret →"
+      },
+      zh: {
+        title: "第 4 / 8 步 — 验证脱敏凭证展示（绝不存真密钥）",
+        text: "点击左侧第二条密钥告警，查看我们如何在脱敏沙盒里安全呈现 sk_live_••••9F2A 证据而零泄露真实数据。",
+        btn: "查看密钥脱敏界面 →"
+      }
+    },
+    {
+      id: 5,
+      eventName: "open_supply_chain_tab",
+      targetId: "sbTabSupply",
+      en: {
+        title: "Step 5 of 8 — Switch Live Views: Supply-Chain Guard",
+        text: "Click 'Supply Chain (2)' in the top bar. Interactive HTML tours switch entire app tabs seamlessly without reloading the page.",
+        btn: "Open Supply Chain Tab →"
+      },
+      zh: {
+        title: "第 5 / 8 步 — 无刷新切换应用主视图：供应链防护",
+        text: "点击顶部「供应链防护 (2)」标签页，体验纯静态沙盒丝滑切换完整业务表格视图。",
+        btn: "切换供应链视图 →"
+      }
+    },
+    {
+      id: 6,
+      eventName: "open_compliance_matrix",
+      targetId: "sbTabMatrix",
+      en: {
+        title: "Step 6 of 8 — Executive Proof: Compliance Control Matrix",
+        text: "Click 'Compliance Matrix' to show how your product maps engineering telemetry into SOC 2, GDPR, and PCI-DSS executive status.",
+        btn: "Open Compliance Matrix →"
+      },
+      zh: {
+        title: "第 6 / 8 步 — 决策者视角：合规控制矩阵总览",
+        text: "点击「合规矩阵」标签页，向付费决策者一屏展示 SOC 2、GDPR 与 PCI-DSS 对应状态。",
+        btn: "查看合规矩阵 →"
+      }
+    },
+    {
+      id: 7,
+      eventName: "trigger_precommit_gate",
+      targetId: "sbBtnGate",
+      en: {
+        title: "Step 7 of 8 — Interactive Modal: Native Pre-Commit Gate",
+        text: "Click 'Simulate Pre-Commit Gate' to open an interactive blocking dialog — showing the exact moment your tool prevents a production incident.",
+        btn: "Simulate Pre-Commit Gate →"
+      },
+      zh: {
+        title: "第 7 / 8 步 — 触发核心弹窗：提交前阻断门禁",
+        text: "点击「模拟提交前拦截」，弹出真实阻断确认框，让买家亲眼看到产品拦截事故的关键瞬间。",
+        btn: "触发提交前门禁 →"
+      }
+    },
+    {
+      id: 8,
+      eventName: "apply_fixes_completed",
+      targetId: "sbBtnApplyAll",
+      en: {
+        title: "Step 8 of 8 — Apply All Fixes & Convert Qualified Buyers",
+        text: "Score jumped to 100/100 PASS with 0 external requests. Every step fired a clean GA4/Plausible hook — ready to embed on your own domain forever.",
+        btn: "Build This Buyout Sandbox for Your Product →"
+      },
+      zh: {
+        title: "第 8 / 8 步 — 一键修复满分通关，直接导向留资转化",
+        text: "评分瞬间跃升至 100/100 PASS，全程 0 外部请求、每步均已触发转化埋点 —— 这就是您一次买断、永久托管的交付水准。",
+        btn: "立即预约为我的产品定制买断沙盒 →"
+      }
+    }
+  ];
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncTierOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://yourproduct.com（官网或测试演示链接）" : "https://yourproduct.com";
+    contactEmail.placeholder = zh ? "邮箱或微信号（例如 name@company.com / wxid）" : "founder@company.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "例如：想替代每年 $6,000 的 Navattic，做成 10 步首页交互沙盒托管在 Cloudflare Pages，展示注册 -> 仪表盘 -> 导出流程。"
+      : "e.g. Replace our $6,000/yr Navattic embed with a 10-step self-hosted sandbox on Cloudflare Pages showing onboarding -> live dashboard -> export.";
+    document.title = zh
+      ? "Past Light 买断制交互式 HTML 产品沙盒 — ¥5,800 一次买断，终结年租税"
+      : "Past Light Interactive HTML Product Sandboxes — $890 One-Time Buyout (Zero Navattic/Storylane Rent)";
+  }
+
+  function clearHotspots() {
+    var els = sbApp.querySelectorAll(".sb-hotspot");
+    els.forEach(function (el) { el.classList.remove("sb-hotspot"); });
+  }
+
+  function positionCursorOn(el) {
+    if (!el) {
+      sbCursor.style.opacity = "0";
+      return;
+    }
+    var appRect = sbApp.getBoundingClientRect();
+    var rect = el.getBoundingClientRect();
+    if (!rect.width && !rect.height) {
+      sbCursor.style.opacity = "0";
+      return;
+    }
+    var x = rect.left - appRect.left + rect.width * 0.72;
+    var y = rect.top - appRect.top + rect.height * 0.62;
+    sbCursor.style.left = Math.max(8, Math.min(appRect.width - 24, x)) + "px";
+    sbCursor.style.top = Math.max(8, Math.min(appRect.height - 24, y)) + "px";
+    sbCursor.style.opacity = "1";
+  }
+
+  function renderSandbox() {
+    var zh = getLang() === "zh";
+    var step = STEPS[currentStep - 1];
+    var copy = zh ? step.zh : step.en;
+    var isPassed = currentStep === 8;
+    var isScanned = currentStep >= 2;
+
+    sbApp.setAttribute("data-sb-theme", sbTheme);
+    sbStepBadge.textContent = (zh ? "第 " : "STEP ") + currentStep + " / 8" + (zh ? " 步" : "");
+    sbLatencyTag.textContent = zh
+      ? "0ms 后端延迟 · 0 外部请求 · 零水印纯静态 HTML5"
+      : "0ms backend · 0 external calls · zero-watermark HTML5";
+    sbThemeToggle.textContent = zh
+      ? ("沙盒主题：" + (sbTheme === "dark" ? "暗色" : "亮色"))
+      : ("Sandbox Theme: " + (sbTheme === "dark" ? "Dark" : "Light"));
+    sbPrevBtn.textContent = zh ? "← 上一步" : "← Prev";
+    sbNextBtn.textContent = zh ? "下一步 →" : "Next →";
+    sbResetBtn.textContent = zh ? "重置" : "Reset";
+    sbPrevBtn.disabled = currentStep <= 1;
+    sbNextBtn.disabled = currentStep >= 8;
+    sbProgressFill.style.width = ((currentStep / 8) * 100).toFixed(2) + "%";
+
+    sbBrandLabel.textContent = zh ? "Past Light · 零上传安全体检沙盒" : "Past Light · Zero-Upload Security Sandbox";
+    sbTabFindings.textContent = zh ? (isPassed ? "安全告警 (0)" : "安全告警 (5)") : (isPassed ? "Findings (0)" : "Findings (5)");
+    sbTabSupply.textContent = zh ? (isPassed ? "供应链防护 (0)" : "供应链防护 (2)") : (isPassed ? "Supply Chain (0)" : "Supply Chain (2)");
+    sbTabMatrix.textContent = zh ? "合规矩阵" : "Compliance Matrix";
+    sbRunAuditBtn.textContent = zh ? (isScanned ? "重新体检" : "运行零上传体检") : (isScanned ? "Re-Run Audit" : "Run Zero-Upload Audit");
+
+    sbVerdictBadge.className = "sb-verdict" + (isPassed ? " pass" : (isScanned ? " block" : ""));
+    sbVerdictBadge.textContent = isPassed ? "PASS · 100" : (isScanned ? "BLOCK · 5 ISSUES" : "READY");
+    sbScoreMini.textContent = isPassed ? (zh ? "评分: 100/100" : "Score: 100/100") : (isScanned ? (zh ? "评分: 42/100" : "Score: 42/100") : (zh ? "评分: --" : "Score: --"));
+
+    sbTabFindings.classList.toggle("active", currentStep <= 4 || currentStep >= 7);
+    sbTabSupply.classList.toggle("active", currentStep === 5);
+    sbTabMatrix.classList.toggle("active", currentStep === 6);
+
+    var rows = [sbRowRls, sbRowSecret, sbRowPkg, sbRowMatrix];
+    rows.forEach(function (r) {
+      r.classList.remove("selected");
+      r.classList.toggle("fixed", isPassed);
+    });
+    document.getElementById("sbSevRls").textContent = isPassed ? "FIXED" : "CRITICAL";
+    document.getElementById("sbSevSecret").textContent = isPassed ? "FIXED" : "CRITICAL";
+    document.getElementById("sbSevPkg").textContent = isPassed ? "FIXED" : "HIGH";
+    document.getElementById("sbSevMatrix").textContent = isPassed ? "PASS" : "HIGH";
+
+    if (currentStep === 2 || currentStep === 3) sbRowRls.classList.add("selected");
+    if (currentStep === 4) sbRowSecret.classList.add("selected");
+    if (currentStep === 5) sbRowPkg.classList.add("selected");
+    if (currentStep === 6) sbRowMatrix.classList.add("selected");
+
+    var html = "";
+    if (currentStep === 1) {
+      html =
+        '<div class="sb-kpis">' +
+        '<div class="sb-kpi"><div class="sb-kpi-l">' + (zh ? "待审文件" : "STAGED FILES") + '</div><div class="sb-kpi-v">4</div></div>' +
+        '<div class="sb-kpi"><div class="sb-kpi-l">' + (zh ? "外部网络请求" : "NETWORK CALLS") + '</div><div class="sb-kpi-v">0</div></div>' +
+        '<div class="sb-kpi"><div class="sb-kpi-l">' + (zh ? "当前状态" : "GATE STATUS") + '</div><div class="sb-kpi-v">' + (zh ? "待检测" : "IDLE") + '</div></div>' +
+        '</div>' +
+        '<div><div class="sb-detail-title">' + (zh ? "已就绪：点击右上角「运行零上传体检」开始交互体验" : "Workspace Staged — Click 'Run Zero-Upload Audit' Above") + '</div>' +
+        '<div class="sb-detail-desc">' + (zh ? "全套界面与真实代码状态全部打包在本地静态 HTML 内，访客无需注册账号即可立即上手体验您的产品核心价值。" : "Every screen state, code diff, and interactive tab runs inside a single static HTML5 bundle — prospects feel your real product without booking a sales call.") + '</div></div>' +
+        '<div class="sb-code safe"><span class="sb-code-lbl">' + (zh ? "托管部署清单（零后端、零水印）" : "SELF-HOSTED EMBED SPEC (ZERO BACKEND)") + '</span>' +
+        '&lt;iframe src="https://demo.yourdomain.com/tour.html" width="100%" height="620" loading="lazy"&gt;&lt;/iframe&gt;</div>';
+    } else if (currentStep === 2) {
+      html =
+        '<div class="sb-kpis">' +
+        '<div class="sb-kpi alert"><div class="sb-kpi-l">' + (zh ? "体检评分" : "AUDIT SCORE") + '</div><div class="sb-kpi-v">42 / 100</div></div>' +
+        '<div class="sb-kpi alert"><div class="sb-kpi-l">' + (zh ? "高危拦截" : "CRITICAL") + '</div><div class="sb-kpi-v">2</div></div>' +
+        '<div class="sb-kpi"><div class="sb-kpi-l">' + (zh ? "本地耗时" : "SCAN TIME") + '</div><div class="sb-kpi-v">42 ms</div></div>' +
+        '</div>' +
+        '<div><div class="sb-detail-title">' + (zh ? "检出 5 项生产风险：Supabase 发票表 RLS 策略完全敞开" : "5 Production Traps Caught: Permissive Supabase RLS Policy") + '</div>' +
+        '<div class="sb-detail-desc">' + (zh ? "AI 生成的迁移脚本写入了 FOR ALL USING (true)，导致任意已登录用户可直接读取全部客户账单。点击左侧告警或下方按钮预览修复补丁。" : "AI-generated SQL migration sets FOR ALL USING (true), exposing every tenant invoice table row. Click the highlighted RLS finding or preview the safe rewrite.") + '</div></div>' +
+        '<div class="sb-code"><span class="sb-code-lbl">migrations/014_invoices_rls.sql:4</span>CREATE POLICY invoices_open ON public.invoices FOR ALL USING (true) WITH CHECK (true);</div>';
+    } else if (currentStep === 3) {
+      html =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<div class="sb-detail-title" style="margin:0;">' + (zh ? "确定性安全 SQL 改写对照" : "Deterministic Tenant-Scoped SQL Rewrite") + '</div>' +
+        '<button type="button" class="sb-action-btn primary" id="sbBtnPatch">' + (zh ? "预览安全 SQL 补丁 ✓" : "Preview Safe SQL Patch ✓") + '</button>' +
+        '</div>' +
+        '<div class="sb-code-split">' +
+        '<div class="sb-code"><span class="sb-code-lbl">' + (zh ? "高危原代码（拦截）" : "FLAGGED SQL (BLOCKED)") + '</span>CREATE POLICY invoices_open\n  ON public.invoices\n  FOR ALL USING (true);</div>' +
+        '<div class="sb-code safe"><span class="sb-code-lbl">' + (zh ? "租户隔离安全补丁" : "SAFE TENANT-SCOPED PATCH") + '</span>CREATE POLICY invoices_owner_only\n  ON public.invoices FOR ALL\n  USING (auth.uid() = user_id)\n  WITH CHECK (auth.uid() = user_id);</div>' +
+        '</div>' +
+        '<div class="sb-detail-desc" style="margin:0;">' + (zh ? "下一步：点击左侧「Stripe 密钥告警」行，查看沙盒如何安全展示脱敏后的密钥证据。" : "Next: click the redacted Stripe key row on the left to inspect zero-secret-leak evidence rendering.") + '</div>';
+    } else if (currentStep === 4) {
+      html =
+        '<div><div class="sb-detail-title">' + (zh ? "自动脱敏凭证证据：零真实密钥写入沙盒源码" : "Auto-Redacted Secret Evidence — Zero Raw Credentials") + '</div>' +
+        '<div class="sb-detail-desc">' + (zh ? "采集客户界面做交互沙盒时，我们的脚本会自动脱敏所有 API Key、客户邮箱、营收数字与会话 Token，确保上线官网 100% 安全合规。" : "During DOM capture, our sanitizer automatically strips production tokens, real customer PII, and session cookies so your public interactive tour is 100% leak-proof.") + '</div></div>' +
+        '<div class="sb-code-split">' +
+        '<div class="sb-code"><span class="sb-code-lbl">' + (zh ? "自动脱敏检测输出" : "AUTO-REDACTED EVIDENCE") + '</span>const key = "sk_live_••••9F2A";\nredaction = "MASKED_AT_CAPTURE";</div>' +
+        '<div class="sb-code safe"><span class="sb-code-lbl">' + (zh ? "推荐环境变量改写" : "SAFE ENV REWRITE") + '</span>const key = process.env.STRIPE_SECRET_KEY;\nif (!key) throw new Error("Missing key");</div>' +
+        '</div>';
+    } else if (currentStep === 5) {
+      html =
+        '<div><div class="sb-detail-title">' + (zh ? "供应链投毒与 AI 幻觉依赖包拦截" : "Supply-Chain & AI Slopsquatting Guard") + '</div>' +
+        '<div class="sb-detail-desc">' + (zh ? "实时切换整个表格视图，精准展示 AI 编码助手高频捏造的错误包名与拼写劫持风险。" : "Full in-place tab switch demonstrating real table rendering for hallucinated & typosquatted packages.") + '</div></div>' +
+        '<div class="sb-table-wrap"><table class="sb-table"><thead><tr><th>PACKAGE</th><th>RISK TYPE</th><th>STATUS</th><th>SAFE REPLACEMENT</th></tr></thead><tbody>' +
+        '<tr><td><code>@openai/sdk</code></td><td>AI Slopsquat</td><td><span class="sb-pill-bad">BLOCKED</span></td><td><code>openai</code> (verified)</td></tr>' +
+        '<tr><td><code>axois</code></td><td>Typosquat</td><td><span class="sb-pill-bad">BLOCKED</span></td><td><code>axios</code> (verified)</td></tr>' +
+        '<tr><td><code>zod</code></td><td>Schema Val</td><td><span class="sb-pill-ok">VERIFIED</span></td><td>No change needed</td></tr>' +
+        '</tbody></table></div>';
+    } else if (currentStep === 6) {
+      html =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<div class="sb-detail-title" style="margin:0;">' + (zh ? "管理层合规控制矩阵（SOC 2 / GDPR / PCI-DSS）" : "Executive Compliance Control Matrix") + '</div>' +
+        '<button type="button" class="sb-action-btn primary" id="sbBtnGate">' + (zh ? "模拟提交前拦截 →" : "Simulate Pre-Commit Gate →") + '</button>' +
+        '</div>' +
+        '<div class="sb-table-wrap"><table class="sb-table"><thead><tr><th>STANDARD</th><th>CONTROL</th><th>FINDINGS</th><th>GATE</th></tr></thead><tbody>' +
+        '<tr><td><b>SOC 2</b></td><td>CC6.1 Logical Access</td><td>2</td><td><span class="sb-pill-bad">FAIL</span></td></tr>' +
+        '<tr><td><b>PCI-DSS v4.0</b></td><td>Req 3.4 Key Handling</td><td>1</td><td><span class="sb-pill-bad">FAIL</span></td></tr>' +
+        '<tr><td><b>GDPR</b></td><td>Art. 32 Tenant Isolation</td><td>2</td><td><span class="sb-pill-bad">FAIL</span></td></tr>' +
+        '</tbody></table></div>';
+    } else if (currentStep === 7) {
+      html =
+        '<div class="sb-modal">' +
+        '<div class="sb-modal-head"><span>' + (zh ? "原生提交前阻断门禁（Pre-Commit Gate）" : "Native Pre-Commit Security Gate") + '</span><span class="sb-pill-bad">2 CRITICAL BLOCKED</span></div>' +
+        '<div class="sb-modal-log">' +
+        '[RLS] migrations/014_invoices_rls.sql:4 · USING (true) exposes all tenant rows<br>' +
+        '[KEY] src/billing/stripeClient.ts:11 · Redacted live secret sk_live_••••9F2A<br>' +
+        '[DEP] package.json:14 · Unverified hallucinated package @openai/sdk' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">' +
+        '<button type="button" class="sb-action-btn" id="sbBtnCancelGate">' + (zh ? "取消提交" : "Cancel Commit") + '</button>' +
+        '<button type="button" class="sb-action-btn primary" id="sbBtnApplyAll">' + (zh ? "一键应用全部安全修复 →" : "Apply All Safe Fixes →") + '</button>' +
+        '</div></div>' +
+        '<div class="sb-detail-desc" style="margin:0;">' + (zh ? "点击「一键应用全部安全修复」，见证沙盒最终通关状态与线索转化收口。" : "Click 'Apply All Safe Fixes' to complete the 8-step tour and trigger the clean pass state.") + '</div>';
+    } else {
+      html =
+        '<div class="sb-modal pass">' +
+        '<div class="sb-modal-head"><span>' + (zh ? "全部 8 步实测通关 · 100 / 100 PASS" : "All 8 Interactive Steps Completed · 100 / 100 PASS") + '</span><span class="sb-pill-ok">0 ISSUES · 0ms LATENCY</span></div>' +
+        '<div class="sb-modal-log">' +
+        (zh
+          ? "✓ 零后端静态加载（0 外部网络请求）<br>✓ 零平台水印 · 源码 100% 永久归属客户自有域名<br>✓ 每步均已触发 GA4 / Plausible 转化埋点 · 相比 Navattic 3 年立省 12 万–30 万元"
+          : "✓ Zero-backend static execution (0 external network requests)<br>✓ Zero vendor watermark · 100% owned on your own domain forever<br>✓ Clean GA4 / Plausible step events fired · Save $17,110–$42,310 over 3 years") +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<button type="button" class="sb-action-btn" id="sbReplayBtn">' + (zh ? "重播 8 步沙盒" : "Replay 8-Step Tour") + '</button>' +
+        '<button type="button" class="sb-action-btn primary" id="sbFinalBookBtn">' + (zh ? "预约为我的产品定制买断沙盒 →" : "Build This for Your Product ($890) →") + '</button>' +
+        '</div></div>';
+    }
+
+    sbMainStage.innerHTML = html;
+
+    var btnPatch = document.getElementById("sbBtnPatch");
+    if (btnPatch) btnPatch.addEventListener("click", function () { goStep(4); });
+    var btnGate = document.getElementById("sbBtnGate");
+    if (btnGate) btnGate.addEventListener("click", function () { goStep(7); });
+    var btnApplyAll = document.getElementById("sbBtnApplyAll");
+    if (btnApplyAll) btnApplyAll.addEventListener("click", function () { goStep(8); });
+    var btnCancelGate = document.getElementById("sbBtnCancelGate");
+    if (btnCancelGate) btnCancelGate.addEventListener("click", function () { goStep(6); });
+    var replayBtn = document.getElementById("sbReplayBtn");
+    if (replayBtn) replayBtn.addEventListener("click", function () { goStep(1); });
+    var finalBookBtn = document.getElementById("sbFinalBookBtn");
+    if (finalBookBtn) {
+      finalBookBtn.addEventListener("click", function () {
+        var formSec = document.getElementById("brief-form");
+        if (formSec && formSec.scrollIntoView) formSec.scrollIntoView({ behavior: "smooth" });
+        targetUrl.focus();
+      });
+    }
+
+    sbGuideTitle.textContent = copy.title;
+    sbGuideText.textContent = copy.text;
+    sbGuideActionBtn.textContent = copy.btn;
+    sbEventHook.textContent = (zh ? "已触发埋点：" : "Analytics hook: ") + 'pl_demo_step({ step: ' + currentStep + ', action: "' + step.eventName + '" })';
+    sbEventCounter.textContent = (zh ? "累计触发步骤事件：" : "Events fired: ") + eventsFired + (zh ? " · 零第三方追踪器" : " · Zero third-party trackers");
+
+    clearHotspots();
+    var targetEl = null;
+    if (currentStep === 1) targetEl = sbRunAuditBtn;
+    else if (currentStep === 2) targetEl = sbRowRls;
+    else if (currentStep === 3) targetEl = document.getElementById("sbBtnPatch");
+    else if (currentStep === 4) targetEl = sbTabSupply;
+    else if (currentStep === 5) targetEl = sbTabMatrix;
+    else if (currentStep === 6) targetEl = document.getElementById("sbBtnGate");
+    else if (currentStep === 7) targetEl = document.getElementById("sbBtnApplyAll");
+    else if (currentStep === 8) targetEl = document.getElementById("sbFinalBookBtn");
+
+    if (targetEl) {
+      targetEl.classList.add("sb-hotspot");
+      window.requestAnimationFrame(function () { positionCursorOn(targetEl); });
+    } else {
+      positionCursorOn(null);
+    }
+  }
+
+  function goStep(n) {
+    var clamped = Math.max(1, Math.min(8, n));
+    if (clamped !== currentStep) {
+      currentStep = clamped;
+      eventsFired += 1;
+    }
+    renderSandbox();
+  }
+
+  sbRunAuditBtn.addEventListener("click", function () { goStep(2); });
+  sbRowRls.addEventListener("click", function () { goStep(currentStep === 2 ? 3 : 2); });
+  sbRowSecret.addEventListener("click", function () { goStep(4); });
+  sbRowPkg.addEventListener("click", function () { goStep(5); });
+  sbRowMatrix.addEventListener("click", function () { goStep(6); });
+  sbTabFindings.addEventListener("click", function () { goStep(currentStep >= 7 ? 2 : 3); });
+  sbTabSupply.addEventListener("click", function () { goStep(5); });
+  sbTabMatrix.addEventListener("click", function () { goStep(6); });
+
+  sbPrevBtn.addEventListener("click", function () { goStep(currentStep - 1); });
+  sbNextBtn.addEventListener("click", function () { goStep(currentStep + 1); });
+  sbResetBtn.addEventListener("click", function () {
+    currentStep = 1;
+    eventsFired += 1;
+    renderSandbox();
+  });
+  sbThemeToggle.addEventListener("click", function () {
+    sbTheme = sbTheme === "dark" ? "light" : "dark";
+    renderSandbox();
+  });
+  sbGuideActionBtn.addEventListener("click", function () {
+    if (currentStep < 8) {
+      goStep(currentStep + 1);
+    } else {
+      var formSec = document.getElementById("brief-form");
+      if (formSec && formSec.scrollIntoView) formSec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    }
+  });
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncTierOptions();
+    syncPlaceholders();
+    renderSandbox();
+    renderPreview();
+  }
+
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  function currentTierLabel() {
+    var cfg = TIER_LABELS[tierSelect.value];
+    return cfg ? cfg[getLang()] : tierSelect.value;
+  }
+
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim() || (zh ? "<产品官网或测试环境链接>" : "<product-website-or-staging-url>");
+    var cVal = contactEmail.value.trim() || (zh ? "<联系邮箱或微信号>" : "<email-or-wechat>");
+    var nVal = notesField.value.trim() || (zh ? "未填写" : "None provided");
+    if (zh) {
+      return [
+        "Past Light 买断制交互式 HTML 产品沙盒 — 定制需求单",
+        "==================================================",
+        "来源页面 : interactive-demo-page",
+        "产品链接 : " + uVal,
+        "联系方式 : " + cVal,
+        "意向档位 : " + currentTierLabel(),
+        "语种视图 : zh",
+        "合同边界 : 仅采集授权演示环境并脱敏，限改 2 轮，100% 移交源码",
+        "需求补充 : " + nVal
+      ].join("\n");
+    }
+    return [
+      "Past Light — One-Time Buyout Interactive HTML Sandbox Brief",
+      "===========================================================",
+      "Source      : interactive-demo-page",
+      "Product URL : " + uVal,
+      "Contact     : " + cVal,
+      "Tier        : " + currentTierLabel(),
+      "Language    : en",
+      "Terms       : Client-authorized demo sanitization · 2 revision rounds · 100% source transfer",
+      "Notes       : " + nVal
+    ].join("\n");
+  }
+
+  function renderPreview() {
+    preview.textContent = buildPayload();
+  }
+
+  function validate() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim();
+    var cVal = contactEmail.value.trim();
+    if (!uVal || uVal.length < 4) {
+      statusMsg.textContent = zh ? "请填写产品官网或测试演示链接。" : "Please enter your product website or staging URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (!cVal || cVal.length < 3) {
+      statusMsg.textContent = zh ? "请填写有效的联系邮箱或微信号。" : "Please enter a work email or WeChat ID so we can reply.";
+      contactEmail.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  var pickBtns = document.querySelectorAll("[data-pick-tier]");
+  pickBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var formSection = document.getElementById("brief-form");
+      if (formSection && formSection.scrollIntoView) formSection.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+  window.addEventListener("resize", function () { renderSandbox(); });
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[交互HTML沙盒买断需求] " : "[Interactive HTML Sandbox Brief] ") + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交沙盒需求到 Past Light 边缘节点..." : "Submitting interactive sandbox brief to Past Light Edge...";
+    var combinedNotes = "[source: interactive-demo-page | tier: " + tierSelect.value + "] " + (notesField.value.trim() || "No extra notes");
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "launch-film",
+        source: "interactive-demo-page",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: combinedNotes
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将分步大纲与买断排期发至 " + contactEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Step outline & 48–72h delivery date will arrive within 24h at " + contactEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh
+            ? "在线接口暂忙，正在自动切换邮件通道（或点击右侧一键复制发送）。"
+            : "Direct intake busy — opening email fallback (or click Copy Structured Brief).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh
+          ? "网络波动，正在唤起邮件客户端；若未弹出请点右侧“一键复制需求单”发往 he2619522@gmail.com。"
+          : "Network fallback — opening your email client. If no mail app opens, click Copy Structured Brief and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[交互HTML沙盒买断需求] " : "[Interactive HTML Sandbox Brief] ") + targetUrl.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh
+        ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。"
+        : "Structured sandbox brief copied — send directly to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
