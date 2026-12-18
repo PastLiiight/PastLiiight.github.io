@@ -429,6 +429,22 @@
     user-select: text;
     margin: 0;
   }
+  .rmb-strip {
+    background: var(--surface);
+    border-left: 2.5px solid var(--blue-tick);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .rmb-strip strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+  .rmb-strip span { font-size: 13px; color: var(--muted); }
+  .rmb-strip-links { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 12.5px; }
   footer {
     position: relative;
     margin-top: 36px;
@@ -643,6 +659,17 @@
       <div class="preview-label">Live Structured Request Preview (sent to hello@pastlight.dev — zero third-party trackers):</div>
       <pre class="preview-pre" id="requestPreview"></pre>
     </section>
+
+    <aside class="rmb-strip" aria-label="Chinese cross-border self-serve RMB toolkit">
+      <div>
+        <strong>中文跨境 Shopify 自助工具包 · Shopify 2027 春节防拒付自动化包（¥199）</strong>
+        <span>支付宝 / 微信 24 小时自助即买：含停工期预警通知、高危订单与拒付抗辩留证脚本；30 天内升级 Checkout &amp; Pixel Guard 监测或定制服务可 100% 全额抵扣。</span>
+      </div>
+      <div class="rmb-strip-links">
+        <a class="btn-secondary" href="https://afdian.com/item/16986d74faf411f1813c525400c8052f" target="_blank" rel="noopener noreferrer">¥199 爱发电直购 ↗</a>
+        <a href="https://afdian.com/a/pastlight" target="_blank" rel="noopener noreferrer">官方 RMB 店铺 ↗</a>
+      </div>
+    </aside>
 
     <footer>
       <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>

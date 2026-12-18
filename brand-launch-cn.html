@@ -362,6 +362,15 @@
     color: var(--muted);
   }
   .boundary-band strong { color: var(--ink); }
+  .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; margin-bottom: 14px; }
+  .kit-card { background: var(--trough); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+  .kit-card::before { content: ""; display: block; width: 16px; height: 2px; background: var(--blue-tick); margin-bottom: 8px; }
+  .kit-card.focus { background: var(--bg); border-left: 2.5px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .kit-card.focus::before { background: var(--accent); }
+  .kit-price { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin: 4px 0 6px; }
+  .kit-price span { font-size: 11.5px; font-weight: 400; color: var(--subtle); }
+  .kit-desc { font-size: 13px; color: var(--muted); line-height: 1.52; }
+  .kit-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-bottom: 14px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field.full { grid-column: 1 / -1; }
@@ -671,6 +680,81 @@
         <strong data-en>Commercial Scope Notice:</strong>
         <span data-zh>本页所有套餐均为商业文案、公开渠道背调、双语佐证梳理、视觉分镜与商业短片内容交付；产品安规认证及工厂 EcoVadis 佐证文件真实性须由企业管理层核准签章，绝不造假模板，我方不承诺亚马逊销量、众筹金额或 EcoVadis 特定奖牌等级。</span>
         <span data-en>All packages deliver commercial copywriting, public-source channel research, bilingual evidence indexing, visual storyboards, and commercial video assets. Brands &amp; factories verify all factual/compliance claims; deliverables never fabricate evidence or guarantee sales volume, crowdfunding totals, or specific EcoVadis medal levels.</span>
+      </div>
+    </section>
+
+    <section class="sheet" id="self-serve-kits">
+      <div class="sheet-head">
+        <h2 data-zh>¥199–¥299 人民币自助实战工具包</h2>
+        <h2 data-en>¥199–¥299 Self-Serve RMB Toolkits</h2>
+        <span class="meta" data-zh>支付宝 / 微信 24 小时即买 · 30 天全额抵扣定制尾款</span>
+        <span class="meta" data-en>Instant Alipay / WeChat checkout · 100% credited toward custom retainers within 30 days</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <p data-zh>暂未到全案定制节点或想先验证工程成色？可直接自助入手对应场景的实战脚本与检核包；下单后 30 天内升级本页任意 ¥4,999+ 全案定制服务，已付金额 100% 全额抵扣尾款。</p>
+      <p data-en>Prefer a low-friction entry before commissioning a full engagement? Start with a self-serve RMB kit on Afdian; 100% of the purchase price credits toward any ¥4,999+ custom package within 30 days.</p>
+
+      <div class="kit-grid">
+        <div class="kit-card">
+          <div>
+            <div class="plan-tag" data-zh>KIT #1 · 跨境独立站风控</div>
+            <div class="plan-tag" data-en>KIT #1 · SHOPIFY CHARGEBACK</div>
+            <h3 data-zh>Shopify 2027 春节防拒付自动化包</h3>
+            <h3 data-en>Shopify 2027 CNY Chargeback Prevention Kit</h3>
+            <div class="kit-price">¥199 <span data-zh>· 一次买断</span><span data-en>· one-time</span></div>
+            <p class="kit-desc" data-zh>面向春节停工期跨境独立站：含发货延期透明告知模板、高危订单与争议预警脚本及拒付抗辩留证清单。</p>
+            <p class="kit-desc" data-en>Built for cross-border Shopify stores over Lunar New Year: shipping-delay customer notices, high-risk order flags, and dispute evidence checklists.</p>
+          </div>
+          <div class="kit-actions">
+            <a class="plan-pick" href="https://afdian.com/item/16986d74faf411f1813c525400c8052f" target="_blank" rel="noopener noreferrer"><span data-zh>¥199 爱发电直购 ↗</span><span data-en>Buy on Afdian (¥199) ↗</span></a>
+          </div>
+        </div>
+
+        <div class="kit-card focus">
+          <div>
+            <div class="plan-tag" data-zh>KIT #3 · 国际大展获客与文案</div>
+            <div class="plan-tag" data-en>KIT #3 · US TRADE SHOW &amp; COPY</div>
+            <h3 data-zh>2027 出海大展美国一手采购商挖掘脚本与反中式英文实战包</h3>
+            <h3 data-en>2027 US Trade-Show Buyer Prospecting &amp; Native Copy Kit</h3>
+            <div class="kit-price">¥199 <span data-zh>· 一次买断</span><span data-en>· one-time</span></div>
+            <p class="kit-desc" data-zh>含美国一手渠道商公开名录清洗脚本、展位画册反中式英语改写手册及展前展后高回复英文预约模板。</p>
+            <p class="kit-desc" data-en>Public US buyer discovery scripts, anti-Chinglish booth brochure rewrite rules, and pre/post-show English meeting outreach templates.</p>
+          </div>
+          <div class="kit-actions">
+            <a class="plan-pick" href="https://afdian.com/item/e55bf5fefaf411f185cf52540083324c" target="_blank" rel="noopener noreferrer"><span data-zh>¥199 爱发电直购 ↗</span><span data-en>Buy on Afdian (¥199) ↗</span></a>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <div>
+            <div class="plan-tag" data-zh>KIT #4 · 专利现有技术自查</div>
+            <div class="plan-tag" data-en>KIT #4 · AMAZON APEX PRIOR ART</div>
+            <h3 data-zh>Amazon APEX 发明专利 48 小时现有技术 NPL 检索与防幻觉自查包</h3>
+            <h3 data-en>Amazon APEX 48h Prior-Art NPL &amp; Citation Verification Kit</h3>
+            <div class="kit-price">¥299 <span data-zh>· 一次买断</span><span data-en>· one-time</span></div>
+            <p class="kit-desc" data-zh>含非专利公开文献检索工作流、时间轴证据归档表与防大模型编造引用校验清单（技术检索工具，非美国律师意见）。</p>
+            <p class="kit-desc" data-en>Non-patent literature search workflow, dated evidence index, and anti-hallucination citation checklist (engineering research toolkit, not legal advice).</p>
+          </div>
+          <div class="kit-actions">
+            <a class="plan-pick" href="https://afdian.com/item/4c4d14fafaf511f1ba7252540083324c" target="_blank" rel="noopener noreferrer"><span data-zh>¥299 爱发电直购 ↗</span><span data-en>Buy on Afdian (¥299) ↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sample-strip">
+        <div>
+          <strong data-zh>Past Light 爱发电官方人民币店铺 · 支付宝 / 微信 24 小时自助发货</strong>
+          <strong data-en>Past Light Official Afdian RMB Storefront · Instant Alipay &amp; WeChat Delivery</strong>
+          <span data-zh>全部 4 套实战自助包（含 AI 应用防爆账单安全自检包）均可随时下单，30 天内 100% 抵扣高客单定制尾款。</span>
+          <span data-en>Browse all 4 self-serve toolkits (including the ¥299 AI App Security Kit). 100% credited toward custom engagements within 30 days.</span>
+        </div>
+        <div class="sample-links">
+          <a class="btn-secondary" href="https://afdian.com/a/pastlight" target="_blank" rel="noopener noreferrer"><span data-zh>进入官方 RMB 店铺 ↗</span><span data-en>Visit Afdian Store ↗</span></a>
+        </div>
       </div>
     </section>
 
