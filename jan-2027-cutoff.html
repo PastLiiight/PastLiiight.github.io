@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jan 2027 Mandatory Cutoff Emergency Fixes — California CCPA Visible GPC &amp; Shopify Jan 1/15 · Past Light</title>
+<meta name="description" content="48-hour emergency engineering fixes ahead of Jan 1, Jan 15 &amp; Jan 31, 2027 cutoffs: California CCPA mandatory visible Sec-GPC: 1 confirmation, Shopify Expiring Offline Tokens &amp; IP Allowlist uninstall rescue, Agentic KB migration, and GMC 500x500 cleanup." />
+<link rel="canonical" href="https://pastlight.dev/jan-2027-cutoff.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141414'/%3E%3Cpath d='M7 23V9h9.5c3.2 0 5.5 2 5.5 4.8S19.7 18.6 16.5 18.6H11V23H7zm4-8h5.2c1.2 0 2-.7 2-1.7s-.8-1.7-2-1.7H11V15z' fill='%23EEEEEE'/%3E%3Crect x='23' y='9' width='2.5' height='14' fill='%23C72043'/%3E%3C/svg%3E" />
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("pl_theme");
+    if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+    var p = new URLSearchParams(window.location.search).get("lang");
+    if (p === "zh" || p === "en") document.documentElement.setAttribute("data-lang", p);
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg-base: #F3F1ED;
+  --bg-recess: #ECE9E2;
+  --bg-card: #FFFFFF;
+  --ink-1: #191919;
+  --ink-2: #4E4E4E;
+  --ink-3: #6E6E6E;
+  --divider: #123C70;
+  --divider-soft: rgba(18, 60, 112, 0.24);
+  --focus: #C72043;
+  --focus-soft: rgba(199, 32, 67, 0.12);
+  --hairline: rgba(25, 25, 25, 0.14);
+  --sheet-shadow: 0 2px 10px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-base: #141414;
+    --bg-recess: #191919;
+    --bg-card: #1E1E1E;
+    --ink-1: #EEEEEE;
+    --ink-2: #B4B4B4;
+    --ink-3: #888888;
+    --divider: #7CB0EE;
+    --divider-soft: rgba(124, 176, 238, 0.26);
+    --focus: #F0415E;
+    --focus-soft: rgba(240, 65, 94, 0.16);
+    --hairline: rgba(238, 238, 238, 0.14);
+    --sheet-shadow: 0 4px 16px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.36);
+  }
+}
+:root[data-theme="dark"] {
+  --bg-base: #141414;
+  --bg-recess: #191919;
+  --bg-card: #1E1E1E;
+  --ink-1: #EEEEEE;
+  --ink-2: #B4B4B4;
+  --ink-3: #888888;
+  --divider: #7CB0EE;
+  --divider-soft: rgba(124, 176, 238, 0.26);
+  --focus: #F0415E;
+  --focus-soft: rgba(240, 65, 94, 0.16);
+  --hairline: rgba(238, 238, 238, 0.14);
+  --sheet-shadow: 0 4px 16px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.36);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg-base); color: var(--ink-1); scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.62;
+  background: var(--bg-base);
+  color: var(--ink-1);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+html[data-lang="en"] [data-zh] { display: none !important; }
+html[data-lang="zh"] [data-en] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 22px 72px; }
+header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 30px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 17px;
+  color: var(--ink-1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand-dot { width: 8px; height: 8px; border-radius: 1px; background: var(--focus); display: inline-block; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; font-size: 13px; }
+nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--ink-1); }
+nav a.nav-active { color: var(--ink-1); font-weight: 700; border-bottom: 2px solid var(--focus); padding-bottom: 2px; }
+.nav-notch { width: 1px; height: 11px; background: var(--divider); transform: skewX(-16deg); display: inline-block; opacity: 0.72; }
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: var(--bg-card);
+  color: var(--ink-1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.ctrl-btn:hover { border-color: var(--divider); }
+.lang-group { display: inline-flex; border: 1px solid var(--hairline); border-radius: 3px; overflow: hidden; }
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: var(--bg-card);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.lang-btn.active { background: var(--ink-1); color: var(--bg-base); font-weight: 700; }
+.caliper-horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; pointer-events: none; }
+.caliper-horizon::before { content: ""; position: absolute; left: 10px; right: 10px; top: 3px; height: 1px; background: var(--divider); }
+.caliper-horizon::after { content: ""; position: absolute; left: 10px; right: 10px; top: 1px; height: 5px; border-left: 1px solid var(--divider); border-right: 1px solid var(--divider); }
+.caliper-origin { position: absolute; left: 26%; top: 0; width: 9px; height: 7px; border-top: 1px solid var(--divider); }
+.caliper-origin::after { content: ""; position: absolute; left: 4px; top: 0; width: 1px; height: 7px; background: var(--divider); }
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--focus);
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kicker::before { content: ""; width: 16px; height: 2px; background: var(--focus); display: inline-block; }
+h1 {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  max-width: 940px;
+}
+.lead { color: var(--ink-2); font-size: 16px; max-width: 840px; margin: 0 0 22px; }
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.cd-card {
+  background: var(--bg-card);
+  box-shadow: var(--sheet-shadow);
+  border-radius: 4px;
+  padding: 16px;
+  border-left: 2.5px solid var(--divider);
+  min-width: 0;
+}
+.cd-card.urgent { border-left-color: var(--focus); }
+.cd-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--focus);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.cd-card:not(.urgent) .cd-date { color: var(--divider); }
+.cd-clock {
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 2.4vw, 23px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.cd-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+}
+.btn-primary { background: var(--focus); color: #FFFFFF; }
+.btn-primary:hover { opacity: 0.92; }
+.btn-secondary { background: var(--bg-card); color: var(--ink-1); border-color: var(--hairline); }
+.btn-secondary:hover { border-color: var(--divider); }
+
+.legal-strip {
+  background: var(--bg-recess);
+  border-left: 2.5px solid var(--divider);
+  padding: 11px 14px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-bottom: 26px;
+}
+.legal-strip strong { color: var(--ink-1); }
+
+.sheet {
+  background: var(--bg-card);
+  box-shadow: var(--sheet-shadow);
+  border-radius: 4px;
+  padding: 26px 24px;
+  margin-bottom: 26px;
+}
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sheet-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.sheet-head h2::before { content: ""; width: 14px; height: 2px; background: var(--divider); display: inline-block; flex-shrink: 0; }
+.meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+.pl-step-divider { display: flex; align-items: flex-end; margin: 12px 0 20px; height: 8px; }
+.pl-step-cap { stroke: var(--divider); flex-shrink: 0; }
+.pl-step-line { flex: 1; height: 1px; background: var(--divider); margin-bottom: 0.5px; }
+.pl-step-end { width: 1px; height: 5px; background: var(--divider); flex-shrink: 0; }
+
+.persona-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.persona-btn {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  border-bottom: 2.5px solid transparent;
+  background: var(--bg-recess);
+  color: var(--ink-2);
+  padding: 11px 12px;
+  border-radius: 3px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+.persona-btn strong { display: block; color: var(--ink-1); font-size: 13.5px; margin-bottom: 2px; }
+.persona-btn span { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+.persona-btn.active {
+  background: var(--bg-card);
+  border-color: var(--divider-soft);
+  border-bottom-color: var(--focus);
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+.diff-card {
+  background: var(--bg-recess);
+  border-radius: 4px;
+  padding: 16px;
+  min-width: 0;
+}
+.diff-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.diff-title { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink-1); }
+.state-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.st-btn {
+  appearance: none;
+  border: 0;
+  background: var(--bg-card);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.st-btn.active { background: var(--focus); color: #FFFFFF; font-weight: 700; }
+.st-btn.active.fixed-mode { background: var(--divider); color: #FFFFFF; }
+
+.trace-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+.trace-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  padding: 6px 6px;
+  border-bottom: 1px solid var(--divider);
+}
+.trace-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-1);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.pill-fail {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--focus-soft);
+  color: var(--focus);
+}
+.pill-pass {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--divider-soft);
+  color: var(--divider);
+}
+
+.gpc-banner-preview {
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--focus);
+  border-radius: 3px;
+  padding: 11px 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.gpc-banner-preview.honored { border-left-color: var(--divider); }
+.gpc-banner-lbl { font-size: 10.5px; color: var(--ink-3); margin-bottom: 4px; text-transform: uppercase; }
+.gpc-banner-val { font-weight: 700; color: var(--ink-1); }
+
+.triage-side {
+  background: var(--bg-recess);
+  border-radius: 4px;
+  padding: 18px;
+  border-left: 3px solid var(--focus);
+  min-width: 0;
+}
+.tr-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--focus);
+  margin-bottom: 6px;
+}
+.tr-title { font-size: 17px; font-weight: 700; margin: 0 0 8px; line-height: 1.3; }
+.tr-price {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-1);
+  margin-bottom: 12px;
+}
+.tr-list {
+  margin: 0 0 16px;
+  padding-left: 17px;
+  font-size: 13px;
+  color: var(--ink-2);
+  display: grid;
+  gap: 6px;
+}
+.tr-cta { width: 100%; }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.plan {
+  background: var(--bg-recess);
+  border-radius: 4px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 2.5px solid var(--divider);
+  min-width: 0;
+}
+.plan.featured {
+  background: var(--bg-card);
+  box-shadow: var(--sheet-shadow);
+  border-top-color: var(--focus);
+}
+.plan-name { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; }
+.plan-title { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+.plan-price { font-family: var(--font-mono); font-size: 25px; font-weight: 700; color: var(--ink-1); margin-bottom: 12px; }
+.plan-price span { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.plan ul { margin: 0 0 18px; padding-left: 17px; font-size: 13.5px; color: var(--ink-2); display: grid; gap: 7px; }
+.plan-pick {
+  appearance: none;
+  width: 100%;
+  border: 1px solid var(--divider);
+  background: var(--bg-card);
+  color: var(--ink-1);
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.plan.featured .plan-pick { background: var(--focus); border-color: var(--focus); color: #FFFFFF; }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.fld-lbl { font-size: 13px; font-weight: 600; color: var(--ink-1); }
+input[type="text"], select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: var(--bg-base);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+textarea { min-height: 92px; resize: vertical; }
+.status-msg { font-family: var(--font-mono); font-size: 13px; color: var(--focus); min-height: 22px; margin: 12px 0; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.preview-pre {
+  background: var(--bg-recess);
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+footer {
+  position: relative;
+  padding-top: 22px;
+  margin-top: 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+footer .caliper-horizon { top: 0; bottom: auto; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.footer-links a { color: var(--ink-2); text-decoration: none; }
+.footer-links a:hover { color: var(--ink-1); }
+@media (max-width: 860px) {
+  .countdown-grid, .persona-tabs, .sim-grid, .pricing-grid, .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 18px 14px 56px; }
+  .sheet { padding: 18px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><span class="brand-dot" aria-hidden="true"></span>Past Light</a>
+    <nav>
+      <a href="./">Home</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a class="nav-active" href="./jan-2027-cutoff.html">Jan 2027 Cutoff</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./shopify-functions.html">Shopify Functions</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./checkout-guard.html">Checkout Guard</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ada-audit.html">Shopify ADA</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <span class="lang-group" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btnEn">EN</button>
+        <button type="button" class="lang-btn" id="btnZh">中文</button>
+      </span>
+      <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Toggle theme">Dark</button>
+    </nav>
+    <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+  </header>
+
+  <div class="kicker">
+    <span data-en>JAN 2027 MANDATORY CUTOFFS · 48-HOUR EMERGENCY ENGINEERING SPRINT</span>
+    <span data-zh>2027 年 1 月强制断代与加州法规红线 · 48 小时急救冲刺</span>
+  </div>
+
+  <h1 data-en>Jan 2027 Mandatory Cutoff Emergency Fixes — California CCPA Visible GPC + Shopify Jan 1/15 Token &amp; IP Allowlist</h1>
+  <h1 data-zh>2027 年 1 月强制断代急救：加州 CCPA 可见 GPC 响应＋Shopify 1 月 1/15 日防下架重构</h1>
+
+  <p class="lead" data-en>Holiday week does not pause hard platform uninstalls or statutory enforcement. We deliver 48-hour fixed-price code patches for Shopify public app developers facing Jan 1/15 delisting and uninstall notices, and US Shopify Plus / DTC brands needing real browser-verified <code>Sec-GPC: 1</code> pixel suppression, visible <code>"Opt-Out Request Honored"</code> UI confirmation, Agentic KB migration, and GMC 500×500 catalog cleanup.</p>
+  <p class="lead" data-zh>平台强制下架与加州法定生效日不会因为圣诞假期顺延。我们为面临 1 月 1 日/15 日下架与卸载警报的 Shopify 应用开发者，以及需要真浏览器验证 <code>Sec-GPC: 1</code> 像素拦截、页面可见拒绝回执、Agentic 知识库迁移与 GMC 500×500 商品图清洗的北美独立站提供 48 小时固定价工程急救。</p>
+
+  <div class="countdown-grid" aria-live="polite">
+    <div class="cd-card urgent">
+      <div class="cd-date">2027-01-01 CUTOFF · CCPA + SHOPIFY TOKENS</div>
+      <div class="cd-clock" id="cdJan01">--d --h --m --s</div>
+      <div class="cd-desc">California CCPA mandatory visible <code>Sec-GPC: 1</code> confirmation + Shopify Expiring Offline Access Tokens &amp; Network Access enforcement (delisting / blocked installs).</div>
+    </div>
+    <div class="cd-card urgent">
+      <div class="cd-date">2027-01-15 CUTOFF · IP ALLOWLIST + AGENTIC KB</div>
+      <div class="cd-clock" id="cdJan15">--d --h --m --s</div>
+      <div class="cd-desc">Shopify mandatory IP Allowlist forced app uninstall (30-day merchant warnings sent Dec 15) + standalone Agentic Knowledge Base sunset (&gt;1,000 items manual migration) + Jan 18 non-sequential IDs.</div>
+    </div>
+    <div class="cd-card">
+      <div class="cd-date">2027-01-31 CUTOFF · GMC 500×500 + AMAZON ADS</div>
+      <div class="cd-clock" id="cdJan31">--d --h --m --s</div>
+      <div class="cd-desc">Google Merchant Center disapproves product images below <code>500×500 px</code> across Shopping Ads &amp; free listings; Amazon Ads deletes legacy reporting schedules.</div>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="#cutoff-form"><span data-en>Book 48h Cutoff Emergency Slot →</span><span data-zh>立即锁定 48 小时急救排期 →</span></a>
+    <a class="btn-secondary" href="#gpc-simulator"><span data-en>Inspect Baseline vs Sec-GPC: 1 Diff Simulator</span><span data-zh>查看 Sec-GPC: 1 抓包对比模拟器</span></a>
+  </div>
+
+  <div class="legal-strip">
+    <strong>Engineering Scope Disclaimer:</strong> Technical engineering telemetry &amp; implementation ONLY — <strong>not legal advice</strong>. Past Light verifies real HTTP/browser network behavior, GTM/Shopify Customer Privacy API wiring, and Shopify platform API compliance; consult qualified privacy counsel for statutory legal interpretation.
+  </div>
+
+  <section class="sheet" id="gpc-simulator">
+    <div class="sheet-head">
+      <h2 data-en>Interactive Baseline vs <code>Sec-GPC: 1</code> Pixel Suppression &amp; Cutoff Triage Simulator</h2>
+      <h2 data-zh>交互式基线 vs <code>Sec-GPC: 1</code> 像素拦截与 1 月断代分诊模拟器</h2>
+      <span class="meta">Switch role + toggle Before / After 48h Fix</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="persona-tabs" role="tablist">
+      <button type="button" class="persona-btn" id="modeAppDev" data-persona="appdev">
+        <strong>Shopify Public App Dev</strong>
+        <span>Jan 1 Tokens · Jan 15 IP Allowlist · Jan 18 IDs</span>
+      </button>
+      <button type="button" class="persona-btn active" id="modeDtc" data-persona="dtc">
+        <strong>US Shopify Plus / DTC Brand</strong>
+        <span>Jan 1 Visible GPC · Jan 15 Agentic KB · Jan 31 GMC</span>
+      </button>
+      <button type="button" class="persona-btn" id="modeAgency" data-persona="agency">
+        <strong>Agency White-Label Multi-Store</strong>
+        <span>Batch Jan 1/15 Client Portfolio · $490/store</span>
+      </button>
+    </div>
+
+    <div class="sim-grid">
+      <div class="diff-card">
+        <div class="diff-top">
+          <div class="diff-title" id="diffHeading">REAL-BROWSER TRACE: BASELINE vs Sec-GPC: 1</div>
+          <div class="state-toggle" role="group" aria-label="Before and after fix toggle">
+            <button type="button" class="st-btn active" id="btnBefore">Before Fix (Exposed)</button>
+            <button type="button" class="st-btn" id="btnAfter">After 48h Fix (Verified)</button>
+          </div>
+        </div>
+
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th>Endpoint / Check</th>
+              <th>Baseline Run</th>
+              <th id="col3Head">With Sec-GPC: 1</th>
+            </tr>
+          </thead>
+          <tbody id="traceBody"></tbody>
+        </table>
+
+        <div class="gpc-banner-preview" id="gpcPreview">
+          <div class="gpc-banner-lbl" id="gpcPreviewLbl">ON-PAGE CCPA VISIBLE CONFIRMATION (EFFECTIVE 2027-01-01)</div>
+          <div class="gpc-banner-val" id="gpcPreviewVal">MISSING — No visible opt-out confirmation rendered when Sec-GPC: 1 is present.</div>
+        </div>
+      </div>
+
+      <div class="triage-side">
+        <div class="tr-kicker" id="trKicker">US SHOPIFY PLUS / DTC EMERGENCY SPRINT</div>
+        <h3 class="tr-title" id="trTitle">California GPC Visible Enforcement + Agentic KB + GMC 500×500</h3>
+        <div class="tr-price" id="trPrice">$790–$1,290 · 48h</div>
+        <ul class="tr-list" id="trChecklist"></ul>
+        <button type="button" class="btn-primary tr-cta" id="simCtaBtn">Lock $790–$1,290 DTC Cutoff Fix →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="pricing">
+    <div class="sheet-head">
+      <h2 data-en>Fixed-Price Jan 2027 Cutoff Rescue Packages</h2>
+      <h2 data-zh>明码标价 · 2027 年 1 月强制断代 48 小时急救包</h2>
+      <span class="meta">Payoneer B2B invoice or Upwork contract · Holiday sprint active</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <div>
+          <div class="plan-name">PACK 01 · SHOPIFY PUBLIC APP DEVELOPERS</div>
+          <h3 class="plan-title">4-in-1 Jan 1 / Jan 15 Cutoff Rescue PR</h3>
+          <div class="plan-price">$990–$1,800 <span>· 48h delivery</span></div>
+          <ul>
+            <li>Migrate permanent tokens to Jan 1 Expiring Offline Access Tokens + refresh lifecycle</li>
+            <li>Audit &amp; declare explicit Shopify Network Access scopes to prevent delisting</li>
+            <li>Implement Jan 15 IP Allowlist / egress proxy enforcement before forced uninstalls</li>
+            <li>Fix Jan 18 non-sequential ID sorting bugs (cursor / <code>created_at</code> refactor)</li>
+            <li>Clean tested PR + staging regression log ready for Shopify Partner review</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="cutoff-appdev-990">Select App Dev 4-in-1 Rescue ($990–$1,800) →</button>
+      </div>
+
+      <div class="plan featured">
+        <div>
+          <div class="plan-name">PACK 02 · US DTC &amp; SHOPIFY PLUS · MOST CHOSEN</div>
+          <h3 class="plan-title">CA Visible GPC + Agentic KB + GMC 500×500</h3>
+          <div class="plan-price">$790–$1,290 <span>· 48h delivery</span></div>
+          <ul>
+            <li>Wire real <code>Sec-GPC: 1</code> / <code>navigator.globalPrivacyControl</code> suppression across GTM, Meta, TikTok &amp; Shopify Customer Privacy API</li>
+            <li>Ship lightweight visible <code>"Opt-Out Request Honored"</code> UI confirmation indicator</li>
+            <li>Automated Playwright Baseline vs <code>Sec-GPC: 1</code> HAR/JSON evidence report</li>
+            <li>Migrate &gt;1,000 Agentic Knowledge Base items before Jan 15 app sunset</li>
+            <li>Flag &amp; fix sub-<code>500×500 px</code> product images ahead of Jan 31 GMC disapproval</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="cutoff-dtc-790">Select DTC Brand Cleanup ($790–$1,290) →</button>
+      </div>
+
+      <div class="plan">
+        <div>
+          <div class="plan-name">PACK 03 · US SHOPIFY AGENCIES</div>
+          <h3 class="plan-title">Agency White-Label Wholesale (Zero Branding)</h3>
+          <div class="plan-price">$490 <span>/ store · 48h</span></div>
+          <ul>
+            <li>Built for 5–30 person US Shopify agencies hit by holiday client emergencies</li>
+            <li><strong>Zero Past Light branding</strong> — unbranded PR + before/after GPC proof PDF</li>
+            <li>Strict non-solicitation — we never contact your merchant clients</li>
+            <li>Volume batching for 3+ stores completed before Jan 1 &amp; Jan 15 deadlines</li>
+            <li>Pairs seamlessly with <a href="./shopify-functions.html">Shopify Functions ($1,190)</a></li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="cutoff-agency-490">Select Agency White-Label ($490/store) →</button>
+      </div>
+    </div>
+
+    <div class="legal-strip" style="margin-top:18px;margin-bottom:0">
+      <strong>Mandatory Compliance Boundary:</strong> Technical engineering telemetry &amp; implementation ONLY — <strong>not legal advice</strong>, not a statutory compliance certification, and does not constitute a legal warranty against regulatory enforcement. Our deliverable documents exact deterministic browser/API behavior before and after engineering remediation.
+    </div>
+  </section>
+
+  <section class="sheet" id="cutoff-form">
+    <div class="sheet-head">
+      <h2 data-en>Request 48-Hour Jan 2027 Cutoff Rescue (Free 5-Min GPC / App Triage)</h2>
+      <h2 data-zh>提交 2027 年 1 月断代急救需求（含免费 5 分钟初筛）</h2>
+      <span class="meta">Direct engineer reply within 4h · Holiday emergency queue open</span>
+    </div>
+    <div class="pl-step-divider" aria-hidden="true">
+      <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+      <span class="pl-step-line"></span>
+      <span class="pl-step-end"></span>
+    </div>
+
+    <form id="cutoffForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label class="fld-lbl" for="targetUrl">Storefront URL, Shopify App Name, or Agency Portfolio *</label>
+          <input type="text" id="targetUrl" required placeholder="https://yourstore.com or MyShopifyApp" />
+        </div>
+        <div class="field">
+          <label class="fld-lbl" for="contactEmail">Work Email *</label>
+          <input type="text" id="contactEmail" required placeholder="eng@yourbrand.com" />
+        </div>
+        <div class="field full">
+          <label class="fld-lbl" for="tierSelect">Emergency Fix Package</label>
+          <select id="tierSelect">
+            <option value="cutoff-appdev-990">Shopify App Dev 4-in-1 Jan 1/15 Rescue PR ($990–$1,800 · 48h)</option>
+            <option value="cutoff-dtc-790" selected>US DTC Brand CA Visible GPC + Agentic KB + GMC 500x500 ($790–$1,290 · 48h)</option>
+            <option value="cutoff-agency-490">US Shopify Agency White-Label Wholesale ($490/store · Zero Branding)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label class="fld-lbl" for="notesField">Cutoff Deadlines, Warning Notice Details, or Store Count</label>
+          <textarea id="notesField" placeholder="e.g. Received Dec 15 Shopify IP Allowlist 30-day uninstall notice; OR need California Sec-GPC: 1 visible confirmation + Meta/TikTok suppression live before Jan 1 across 2 stores."></textarea>
+        </div>
+      </div>
+      <div class="status-msg" id="statusMsg" role="status"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Submit 48h Cutoff Emergency Brief →</button>
+        <button type="button" class="btn-secondary" id="copyBtn">Copy Structured Brief</button>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </form>
+  </section>
+
+  <footer>
+    <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    <span>Past Light · Jan 2027 Mandatory Cutoff Emergency Engineering</span>
+    <span class="footer-links">
+      <a href="./">Home</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./shopify-functions.html">Shopify Functions</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./checkout-guard.html">Checkout Guard</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./ada-audit.html">Shopify ADA</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./tech-dd.html">Pre-LOI Tech DD</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="./llms.txt">llms.txt</a>
+      <span class="nav-notch" aria-hidden="true"></span>
+      <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+    </span>
+  </footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var themeToggle = document.getElementById("themeToggle");
+
+  var tJan01 = Date.parse("2027-01-01T08:00:00Z");
+  var tJan15 = Date.parse("2027-01-15T05:00:00Z");
+  var tJan31 = Date.parse("2027-01-31T00:00:00Z");
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function fmtCd(ms) {
+    if (ms <= 0) return "ENFORCEMENT ACTIVE · RUSH FIX OPEN";
+    var s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400);
+    var h = Math.floor((s % 86400) / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    return d + "d " + pad2(h) + "h " + pad2(m) + "m " + pad2(sec) + "s";
+  }
+  function tickAll() {
+    var now = Date.now();
+    document.getElementById("cdJan01").textContent = fmtCd(tJan01 - now);
+    document.getElementById("cdJan15").textContent = fmtCd(tJan15 - now);
+    document.getElementById("cdJan31").textContent = fmtCd(tJan31 - now);
+  }
+
+  function getLang() { return root.getAttribute("data-lang") === "zh" ? "zh" : "en"; }
+  function isDark() {
+    var a = root.getAttribute("data-theme");
+    if (a === "dark") return true;
+    if (a === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeLabel() {
+    var d = isDark();
+    themeToggle.textContent = getLang() === "zh" ? (d ? "亮色" : "暗色") : (d ? "Light" : "Dark");
+  }
+
+  var scenarios = {
+    dtc: {
+      heading: "REAL-BROWSER TRACE: BASELINE vs Sec-GPC: 1 (US DTC STORE)",
+      col3: "With Sec-GPC: 1",
+      kicker: "US SHOPIFY PLUS / DTC BRAND · 48H CLEANUP",
+      title: "CA Visible GPC + Agentic KB + GMC 500×500 Cleanup",
+      price: "$790–$1,290 · 48h",
+      tier: "cutoff-dtc-790",
+      cta: "Lock $790–$1,290 DTC Cutoff Fix →",
+      checklist: [
+        "Suppress Meta, TikTok & Google Ads sale/sharing tags when Sec-GPC: 1 is present",
+        "Render mandatory visible 'Opt-Out Request Honored' UI confirmation badge",
+        "Deliver automated Playwright before/after HAR + screenshot telemetry proof",
+        "Migrate >1,000 Agentic Knowledge Base rows before Jan 15 standalone app sunset",
+        "Export & replace sub-500x500 px product SKUs before Jan 31 GMC disapproval"
+      ],
+      beforeRows: [
+        ["Meta Pixel (facebook.com/tr)", "200 OK · PageView", "FAIL · Still Fired (200 OK)", false],
+        ["TikTok Pixel (/api/v2/pixel)", "200 OK · ViewContent", "FAIL · Still Fired (200 OK)", false],
+        ["Google Ads (/pagead/conversion)", "200 OK · Ad Storage", "FAIL · ad_user_data=granted", false],
+        ["Shopify First-Party Cart", "200 OK · Functional", "PASS · Functional Preserved", true]
+      ],
+      afterRows: [
+        ["Meta Pixel (facebook.com/tr)", "200 OK · PageView", "PASS · Suppressed (0 requests)", true],
+        ["TikTok Pixel (/api/v2/pixel)", "200 OK · ViewContent", "PASS · Suppressed (0 requests)", true],
+        ["Google Ads (/pagead/conversion)", "200 OK · Ad Storage", "PASS · Denied (GCS=G100)", true],
+        ["Shopify First-Party Cart", "200 OK · Functional", "PASS · Checkout Unbroken", true]
+      ],
+      bannerLbl: "ON-PAGE CCPA VISIBLE CONFIRMATION (EFFECTIVE 2027-01-01)",
+      bannerBefore: "MISSING — Zero visible confirmation shown when Sec-GPC: 1 header is received (exposed to automated audit).",
+      bannerAfter: "HONORED — Footer badge live: 'Opt-Out Request Honored (Global Privacy Control detected)'."
+    },
+    appdev: {
+      heading: "SHOPIFY PUBLIC APP CUTOFF AUDIT: JAN 1 / JAN 15 / JAN 18",
+      col3: "Compliance Check",
+      kicker: "SHOPIFY PUBLIC APP DEVELOPERS · 48H RESCUE PR",
+      title: "4-in-1 Jan 1/15 Cutoff Rescue PR (Tokens + IP Allowlist + IDs)",
+      price: "$990–$1,800 · 48h",
+      tier: "cutoff-appdev-990",
+      cta: "Lock $990–$1,800 App Dev Rescue PR →",
+      checklist: [
+        "Switch permanent offline tokens to Expiring Offline Tokens + atomic refresh lock",
+        "Declare Shopify Network Access allowlist in shopify.app.toml (prevents Jan 1 delist)",
+        "Enforce Jan 15 IP Allowlist egress validation (stops forced merchant uninstalls)",
+        "Replace ORDER BY id / id > cursor assumptions ahead of Jan 18 non-sequential IDs",
+        "Deliver tested GitHub PR + automated token refresh & webhook regression suite"
+      ],
+      beforeRows: [
+        ["Offline Access Token Auth", "Static Permanent Token", "FAIL · Blocked Jan 1, 2027", false],
+        ["shopify.app.toml Network Scope", "Undeclared Egress", "FAIL · Install Blocked Jan 1", false],
+        ["IP Allowlist Enforcement", "Dynamic Unlisted IPs", "FAIL · Forced Uninstall Jan 15", false],
+        ["Incremental Sync Pagination", "WHERE id > last_id", "FAIL · Breaks Jan 18 IDs", false]
+      ],
+      afterRows: [
+        ["Offline Access Token Auth", "Expiring + Refresh Mutex", "PASS · Jan 1 Ready", true],
+        ["shopify.app.toml Network Scope", "Explicit Scopes Declared", "PASS · Partner Check Clean", true],
+        ["IP Allowlist Enforcement", "Static Egress + Allowlist", "PASS · Uninstall Prevented", true],
+        ["Incremental Sync Pagination", "Cursor + updated_at", "PASS · Jan 18 Safe", true]
+      ],
+      bannerLbl: "SHOPIFY PARTNER APP COMPLIANCE GATE",
+      bannerBefore: "BLOCKED — Dec 15 merchant uninstall warning active; app risks delisting on Jan 1 & forced uninstall Jan 15.",
+      bannerAfter: "VERIFIED — Expiring token refresh, network access scopes, IP allowlist & cursor pagination passing CI."
+    },
+    agency: {
+      heading: "MULTI-STORE AGENCY PORTFOLIO TRIAGE (WHITE-LABEL)",
+      col3: "Portfolio Status",
+      kicker: "US SHOPIFY AGENCIES · ZERO-BRANDING WHOLESALE",
+      title: "White-Label Multi-Store Cutoff Overflow ($490 / Store)",
+      price: "$490 / store · 48h",
+      tier: "cutoff-agency-490",
+      cta: "Lock $490/Store Agency White-Label →",
+      checklist: [
+        "Zero Past Light branding — unbranded PRs & white-label client proof PDFs",
+        "Parallel 48h remediation across 3–15 client stores during holiday staff shortages",
+        "Verifies Sec-GPC: 1 suppression + visible UI indicator on every client storefront",
+        "Identifies any third-party apps flagged by Dec 15 uninstall notices",
+        "Strict non-solicitation agreement; wholesale $490/store (retail $1,500–$2,500)"
+      ],
+      beforeRows: [
+        ["Client Storefronts (GPC Probe)", "8 of 10 Stores Audited", "FAIL · 7 Leaking Pixels / No UI", false],
+        ["Dec 15 Uninstall App Check", "Legacy Custom Connectors", "FAIL · 3 Stores At Risk Jan 15", false],
+        ["Agentic KB (>1,000 Entries)", "2 Plus Clients Affected", "FAIL · Manual Migration Due", false],
+        ["GMC <500x500 SKU Images", "142 Disapproval Risks", "FAIL · Ads Pause Jan 31", false]
+      ],
+      afterRows: [
+        ["Client Storefronts (GPC Probe)", "10 of 10 Patched", "PASS · 0 Leaks + Visible Badge", true],
+        ["Dec 15 Uninstall App Check", "Patched / Migrated", "PASS · Zero Jan 15 Outage", true],
+        ["Agentic KB (>1,000 Entries)", "Migrated to Agentic Tab", "PASS · Verified Pre-Jan 15", true],
+        ["GMC <500x500 SKU Images", "High-Res Swapped", "PASS · Feed 100% Approved", true]
+      ],
+      bannerLbl: "WHITE-LABEL CLIENT DELIVERABLE PACK",
+      bannerBefore: "UNMITIGATED — Holiday skeleton crew facing stacked Jan 1 / Jan 15 client escalations.",
+      bannerAfter: "READY TO SHIP — Unbranded GitHub PRs + per-store Playwright Sec-GPC: 1 proof PDFs delivered in 48h."
+    }
+  };
+
+  var curPersona = "dtc";
+  var afterMode = false;
+
+  function renderSim() {
+    var s = scenarios[curPersona];
+    document.getElementById("diffHeading").textContent = s.heading;
+    document.getElementById("col3Head").textContent = s.col3;
+    document.getElementById("trKicker").textContent = s.kicker;
+    document.getElementById("trTitle").textContent = s.title;
+    document.getElementById("trPrice").textContent = s.price;
+    document.getElementById("simCtaBtn").textContent = s.cta;
+
+    var ul = document.getElementById("trChecklist");
+    ul.innerHTML = "";
+    s.checklist.forEach(function (txt) {
+      var li = document.createElement("li");
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+
+    var rows = afterMode ? s.afterRows : s.beforeRows;
+    var tb = document.getElementById("traceBody");
+    tb.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td");
+      td1.textContent = r[0];
+      var td2 = document.createElement("td");
+      td2.textContent = r[1];
+      var td3 = document.createElement("td");
+      var sp = document.createElement("span");
+      sp.className = r[3] ? "pill-pass" : "pill-fail";
+      sp.textContent = r[2];
+      td3.appendChild(sp);
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+      tb.appendChild(tr);
+    });
+
+    var prev = document.getElementById("gpcPreview");
+    prev.className = "gpc-banner-preview" + (afterMode ? " honored" : "");
+    document.getElementById("gpcPreviewLbl").textContent = s.bannerLbl;
+    document.getElementById("gpcPreviewVal").textContent = afterMode ? s.bannerAfter : s.bannerBefore;
+
+    var bBefore = document.getElementById("btnBefore");
+    var bAfter = document.getElementById("btnAfter");
+    bBefore.className = "st-btn" + (!afterMode ? " active" : "");
+    bAfter.className = "st-btn" + (afterMode ? " active fixed-mode" : "");
+  }
+
+  document.querySelectorAll("[data-persona]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      curPersona = btn.getAttribute("data-persona");
+      document.querySelectorAll("[data-persona]").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderSim();
+    });
+  });
+  document.getElementById("btnBefore").addEventListener("click", function () { afterMode = false; renderSim(); });
+  document.getElementById("btnAfter").addEventListener("click", function () { afterMode = true; renderSim(); });
+
+  var form = document.getElementById("cutoffForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var statusMsg = document.getElementById("statusMsg");
+  var requestPreview = document.getElementById("requestPreview");
+
+  function buildPayload() {
+    var u = targetUrl.value.trim() || "<storefront-or-app-name>";
+    var c = contactEmail.value.trim() || "<work-email>";
+    var n = notesField.value.trim() || "None provided";
+    return [
+      "[jan-2027-cutoff-page] Past Light — Jan 2027 Emergency Cutoff Rescue",
+      "=====================================================================",
+      "Target Store/App  : " + u,
+      "Contact Email     : " + c,
+      "Selected Package  : " + tierSelect.options[tierSelect.selectedIndex].text,
+      "Simulator Persona : " + curPersona,
+      "Notes             : " + n
+    ].join("\n");
+  }
+  function renderPreview() { requestPreview.textContent = buildPayload(); }
+
+  document.getElementById("simCtaBtn").addEventListener("click", function () {
+    tierSelect.value = scenarios[curPersona].tier;
+    renderPreview();
+    var sec = document.getElementById("cutoff-form");
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+    targetUrl.focus();
+  });
+
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var sec = document.getElementById("cutoff-form");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+  }
+  function setLang(l) {
+    root.setAttribute("data-lang", l);
+    try { localStorage.setItem("pl_lang", l); } catch (e) {}
+    syncLangUI();
+  }
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  themeToggle.addEventListener("click", function () {
+    var nxt = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", nxt);
+    try { localStorage.setItem("pl_theme", nxt); } catch (e) {}
+    syncThemeLabel();
+  });
+
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+
+  function validateForm() {
+    if (targetUrl.value.trim().length < 3) {
+      statusMsg.textContent = "Please enter your storefront URL, Shopify app name, or agency portfolio.";
+      targetUrl.focus();
+      return false;
+    }
+    if (contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = "Please enter your work email.";
+      contactEmail.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validateForm()) return;
+    var subject = "[Jan 2027 Cutoff 48h] " + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = "Submitting Jan 2027 emergency brief to Past Light Edge...";
+    var summaryNotes = "[jan-2027-cutoff-page] persona=" + curPersona + " | " + (notesField.value.trim() || "Jan 2027 emergency triage");
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "checkout-guard",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: getLang(),
+        tier: tierSelect.value,
+        notes: summaryNotes
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = "Queued (#" + res.d.id.slice(0, 8) + "). Direct engineer response & initial triage within 4 hours at " + contactEmail.value.trim();
+        } else {
+          statusMsg.textContent = "Intake endpoint busy — opening email fallback.";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = "Network fallback — opening email client or click Copy Structured Brief.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    if (!validateForm()) return;
+    var text = "To: he2619522@gmail.com\nSubject: [Jan 2027 Cutoff 48h] " + targetUrl.value.trim() + "\n\n" + buildPayload();
+    function ok() {
+      statusMsg.textContent = "Emergency cutoff brief copied — send directly to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { ok(); });
+    } else {
+      ok();
+    }
+  });
+
+  tickAll();
+  setInterval(tickAll, 1000);
+  renderSim();
+  renderPreview();
+  syncLangUI();
+})();
+</script>
+</body>
+</html>
