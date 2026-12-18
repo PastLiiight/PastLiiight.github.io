@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light Demo — GulfGuard Systems — GulfGuard X-Series Industrial Screening Demo · Intersec 2027 Dubai Booth S3-DEMO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='6' y='6' width='8' height='8' rx='2' fill='%23C72043'/%3E%3Crect x='6' y='21' width='20' height='3' rx='1' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<script>
+(function(){try{var t=localStorage.getItem("ces_theme_past-light-demo-gulfguard-systems");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}try{var lg=localStorage.getItem("ces_lang_past-light-demo-gulfguard-systems");if(lg==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F3F1ED;
+  --surface:#FFFFFF;
+  --trough:#ECE9E2;
+  --ink:#141414;
+  --muted:#4E4E4E;
+  --subtle:#6E6E6E;
+  --blue:#123C70;
+  --accent:#C72043;
+  --on-blue:#FFFFFF;
+  --on-accent:#FFFFFF;
+  --line:rgba(20,20,20,0.13);
+  --mono:"Cascadia Mono","Consolas","SFMono-Regular","Liberation Mono",monospace;
+  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans","Liberation Sans",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#141414;
+    --surface:#1E1E1E;
+    --trough:#191919;
+    --ink:#EEEEEE;
+    --muted:#B4B4B4;
+    --subtle:#888888;
+    --blue:#7CB0EE;
+    --accent:#F0415E;
+    --on-blue:#141414;
+    --on-accent:#141414;
+    --line:rgba(238,238,238,0.13);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141414;
+  --surface:#1E1E1E;
+  --trough:#191919;
+  --ink:#EEEEEE;
+  --muted:#B4B4B4;
+  --subtle:#888888;
+  --blue:#7CB0EE;
+  --accent:#F0415E;
+  --on-blue:#141414;
+  --on-accent:#141414;
+  --line:rgba(238,238,238,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.58;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1.5px solid var(--blue);margin-bottom:14px}
+.brand-row{display:flex;align-items:center;gap:8px;min-width:0}
+.mark{width:10px;height:10px;border-radius:2px;background:var(--accent);flex-shrink:0}
+.co-name{font-weight:700;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.hdr-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.booth-pill{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;background:var(--accent);color:var(--on-accent);white-space:nowrap}
+.theme-btn,.lang-btn{appearance:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--blue);border-radius:4px;padding:4px 9px;font-family:var(--mono);font-size:11px;cursor:pointer;min-height:32px;white-space:nowrap}
+.lang-btn{border-bottom-color:var(--accent);font-weight:700}
+[dir="rtl"] body{font-family:"Segoe UI","Tahoma","Noto Sans Arabic","Geeza Pro","Arial",sans-serif;line-height:1.72}
+[dir="rtl"] .kicker,[dir="rtl"] .sub-h,[dir="rtl"] .meta-k,[dir="rtl"] .vid-tag,[dir="rtl"] th{letter-spacing:0;text-transform:none}
+[dir="rtl"] .bidi-val{unicode-bidi:isolate}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:8px;padding:16px 15px;margin-bottom:14px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:0.07em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;overflow-wrap:anywhere}
+h1{font-size:clamp(21px,5vw,28px);line-height:1.2;letter-spacing:-0.02em;margin-bottom:6px;color:var(--ink);overflow-wrap:anywhere}
+.lead{font-size:14px;color:var(--muted);margin-bottom:12px;overflow-wrap:anywhere}
+.hero-acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:5px;padding:9px 13px;font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;min-height:42px;border:1px solid var(--line)}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn-secondary{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.btn-ghost{background:var(--trough);color:var(--ink);border-color:var(--line)}
+.portal{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.tablist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;background:var(--trough);border-bottom:1px solid var(--line)}
+.tab-btn{appearance:none;background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:8px 6px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;text-align:center;min-height:40px;overflow-wrap:anywhere}
+.tab-btn[aria-selected="true"]{background:var(--surface);color:var(--ink);border-bottom-color:var(--accent)}
+.tab-panel{display:none;padding:16px 15px}
+.tab-panel.active{display:block}
+h2{font-size:17px;line-height:1.3;margin-bottom:8px;color:var(--ink)}
+.sub-h{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--blue);margin:14px 0 8px}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.meta-card{background:var(--trough);border-inline-start:2.5px solid var(--blue);border-start-end-radius:5px;border-end-end-radius:5px;padding:10px 11px;min-width:0}
+.meta-k{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--subtle);margin-bottom:2px}
+.meta-v{font-size:13px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:12px}
+.hl-card{background:var(--trough);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-width:0}
+.hl-card strong{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px;overflow-wrap:anywhere}
+.hl-card p{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.vid-card{background:var(--trough);border:1px dashed var(--blue);border-radius:6px;padding:13px;display:flex;flex-direction:column;gap:5px}
+.vid-tag{font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase}
+.vid-card strong{font-size:14px;color:var(--ink)}
+.vid-card p{font-size:12.5px;color:var(--muted)}
+.filter-in{width:100%;background:var(--trough);color:var(--ink);border:1px solid var(--line);border-bottom:1.5px solid var(--blue);border-radius:4px;padding:8px 10px;font-family:var(--mono);font-size:12px;margin-bottom:10px}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:start;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--subtle);background:var(--trough);padding:8px 9px;border-bottom:1px solid var(--blue)}
+td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);overflow-wrap:anywhere}
+tr:last-child td{border-bottom:none}
+.mono{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+.mono-hi{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink)}
+.mono-m{font-family:var(--mono);font-size:11px;color:var(--subtle)}
+.pr-box{background:var(--trough);border:1px solid var(--line);border-inline-start:3px solid var(--blue);border-start-end-radius:6px;border-end-end-radius:6px;padding:12px 13px;margin:10px 0}
+.pr-meta{font-family:var(--mono);font-size:10.5px;color:var(--accent);text-transform:uppercase;margin-bottom:5px}
+.pr-p{font-size:13px;color:var(--ink);margin-bottom:8px;overflow-wrap:anywhere}
+.pr-p:last-child{margin-bottom:0}
+.pr-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.status-line{font-family:var(--mono);font-size:11.5px;color:var(--accent);min-height:18px;margin-top:6px;overflow-wrap:anywhere}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1 / -1}
+label{font-family:var(--mono);font-size:11px;color:var(--ink)}
+input,select,textarea{width:100%;background:var(--trough);color:var(--ink);border:1px solid var(--line);border-bottom:1.5px solid var(--blue);border-radius:4px;padding:8px 10px;font-family:var(--sans);font-size:13.5px}
+textarea{min-height:66px;resize:vertical}
+footer{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--subtle)}
+@media (max-width:520px){
+  .tablist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta-grid,.form-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row"><span class="mark" aria-hidden="true"></span><span class="co-name">Past Light Demo — GulfGuard Systems</span></div>
+    <div class="hdr-right">
+      <span class="booth-pill" id="boothPill"><span data-i18n="boothPrefix">BOOTH</span> <span dir="ltr">S3-DEMO</span></span>
+      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language EN / العربية">العربية</button>
+      <button type="button" class="theme-btn" id="themeToggle">Theme</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker" id="heroKicker">Intersec 2027 Dubai · DWTC Hall S3 (Illustrative Demo) · Jan 12-14, 2027 · Dubai, UAE</div>
+    <h1>GulfGuard X-Series Industrial Screening Demo</h1>
+    <p class="lead" id="heroLead">Illustrative bilingual EN/AR offline-first booth QR portal for Dubai security, medical, and hardware exhibitors — zero external CDN, instant mobile load.</p>
+    <div class="hero-acts">
+      <button type="button" class="btn btn-primary" id="icsBtn" data-i18n="icsBtn">Add Booth to Calendar (.ics)</button>
+      <a class="btn btn-secondary" href="./press-kit.pdf" target="_blank" rel="noopener" data-i18n="pdfBtn">Press Kit PDF</a>
+      <button type="button" class="btn btn-ghost" id="vcfHeroBtn" data-i18n="vcfBtn">Save Contact (.vcf)</button>
+    </div>
+    <div class="status-line" id="heroStatus" aria-live="polite"></div>
+  </section>
+
+  <main class="portal">
+    <div class="tablist" role="tablist" aria-label="Exhibitor Sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview" data-i18n="tabOverview">Overview</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false" data-tab="specs" data-i18n="tabSpecs">Specs</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-press" aria-controls="panel-press" aria-selected="false" data-tab="press" data-i18n="tabPress">Press Kit</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-book" aria-controls="panel-book" aria-selected="false" data-tab="book" data-i18n="tabBook">Book Booth</button>
+    </div>
+
+    <section class="tab-panel active" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+      <h2 data-i18n="hOverview">Booth &amp; Product Overview</h2>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="meta-k" data-i18n="mHall">Exhibition Hall</div><div class="meta-v"><span dir="ltr">DWTC Hall S3 (Illustrative Demo)</span></div></div>
+        <div class="meta-card"><div class="meta-k" data-i18n="mBooth">Booth Number</div><div class="meta-v"><span dir="ltr">S3-DEMO</span></div></div>
+        <div class="meta-card"><div class="meta-k" data-i18n="mDates">Show Dates</div><div class="meta-v"><span dir="ltr">Jan 12-14, 2027 · Dubai, UAE</span></div></div>
+        <div class="meta-card"><div class="meta-k" data-i18n="mDesk">Media &amp; Buyer Desk</div><div class="meta-v"><span dir="ltr">hello@pastlight.dev</span></div></div>
+      </div>
+      <div class="hl-grid"><div class="hl-card"><strong>Zero-CDN Offline Mobile Load (~30KB)</strong><p>Loads instantly inside congested DWTC / DEC exhibition halls even under 4G congestion or weak Wi-Fi.</p></div><div class="hl-card"><strong>Live EN / العربية RTL Switch</strong><p>One-tap Arabic right-to-left typography and specification table tailored for GCC buyers and government tender teams.</p></div><div class="hl-card"><strong>Instant .ics Calendar &amp; .vcf Contact</strong><p>Trade buyers save your booth slot and export desk contact directly to iOS/Android with zero app install.</p></div></div>
+      <div class="vid-card">
+        <span class="vid-tag" data-i18n="demoTag">DEMO PREVIEW · 01:45 · 4K B-Roll Available</span>
+        <strong>GulfGuard X-Series Industrial Screening Demo — Live Hardware Walkthrough</strong>
+        <p>Offline preview placeholder — zero external video bytes loaded over convention Wi-Fi. Request uncompressed 4K B-roll via Press Kit tab.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs">
+      <h2 data-i18n="hSpecs">Technical Specifications</h2>
+      <input type="text" class="filter-in" id="specFilter" placeholder="Filter specs by metric or subsystem..." aria-label="Filter technical specifications" />
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th data-i18n="thParam">Parameter</th><th data-i18n="thSpec">Specification</th><th data-i18n="thGroup">Group</th></tr></thead>
+          <tbody id="specBody"><tr data-spec="tunnel dimensions 650 x 500 mm (illustrative) hardware أبعاد نفق الفحص 650 × 500 مم (نموذج توضيحي) العتاد"><td class="mono"><strong class="sp-lbl" data-en="Tunnel Dimensions" data-ar="أبعاد نفق الفحص">Tunnel Dimensions</strong></td><td class="sp-val" data-en="650 x 500 mm (Illustrative)" data-ar="650 × 500 مم (نموذج توضيحي)"><span class="bidi-val">650 x 500 mm (Illustrative)</span></td><td class="mono-m sp-cat" data-en="Hardware" data-ar="العتاد">Hardware</td></tr><tr data-spec="penetration 43 mm steel equivalent imaging قدرة الاختراق ما يعادل 43 مم فولاذ التصوير"><td class="mono"><strong class="sp-lbl" data-en="Penetration" data-ar="قدرة الاختراق">Penetration</strong></td><td class="sp-val" data-en="43 mm Steel Equivalent" data-ar="ما يعادل 43 مم فولاذ"><span class="bidi-val">43 mm Steel Equivalent</span></td><td class="mono-m sp-cat" data-en="Imaging" data-ar="التصوير">Imaging</td></tr><tr data-spec="certifications iso 9001 / ce / rohs ready compliance الشهادات والاعتمادات iso 9001 / ce / rohs الامتثال"><td class="mono"><strong class="sp-lbl" data-en="Certifications" data-ar="الشهادات والاعتمادات">Certifications</strong></td><td class="sp-val" data-en="ISO 9001 / CE / RoHS Ready" data-ar="ISO 9001 / CE / RoHS"><span class="bidi-val">ISO 9001 / CE / RoHS Ready</span></td><td class="mono-m sp-cat" data-en="Compliance" data-ar="الامتثال">Compliance</td></tr><tr data-spec="power 220v ac · 50/60hz · 0.8 kw hardware الطاقة الكهربائية 220 فولت · 50/60 هرتز · 0.8 كيلوواط العتاد"><td class="mono"><strong class="sp-lbl" data-en="Power" data-ar="الطاقة الكهربائية">Power</strong></td><td class="sp-val" data-en="220V AC · 50/60Hz · 0.8 kW" data-ar="220 فولت · 50/60 هرتز · 0.8 كيلوواط"><span class="bidi-val">220V AC · 50/60Hz · 0.8 kW</span></td><td class="mono-m sp-cat" data-en="Hardware" data-ar="العتاد">Hardware</td></tr><tr data-spec="ip rating ip54 dust &amp; moisture guard safety درجة الحماية ip54 مقاوم للغبار والرطوبة السلامة"><td class="mono"><strong class="sp-lbl" data-en="IP Rating" data-ar="درجة الحماية">IP Rating</strong></td><td class="sp-val" data-en="IP54 Dust &amp; Moisture Guard" data-ar="IP54 مقاوم للغبار والرطوبة"><span class="bidi-val">IP54 Dust &amp; Moisture Guard</span></td><td class="mono-m sp-cat" data-en="Safety" data-ar="السلامة">Safety</td></tr><tr data-spec="lead time 14–21 days fob shenzhen commercial مدة التسليم 14–21 يوم تسليم شنتشن (fob) الشروط التجارية"><td class="mono"><strong class="sp-lbl" data-en="Lead Time" data-ar="مدة التسليم">Lead Time</strong></td><td class="sp-val" data-en="14–21 Days FOB Shenzhen" data-ar="14–21 يوم تسليم شنتشن (FOB)"><span class="bidi-val">14–21 Days FOB Shenzhen</span></td><td class="mono-m sp-cat" data-en="Commercial" data-ar="الشروط التجارية">Commercial</td></tr></tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section class="tab-panel" role="tabpanel" id="panel-press" aria-labelledby="tab-press">
+      <h2 data-i18n="hPress">Media &amp; Buyer Press Kit</h2>
+      <div class="pr-acts">
+        <button type="button" class="btn btn-primary" id="copyPrBtn" data-i18n="copyPrBtn">1-Tap Copy Press Release</button>
+        <a class="btn btn-secondary" href="./press-kit.pdf" target="_blank" rel="noopener" data-i18n="dlPdfBtn">Download 2-Page Press Kit PDF</a>
+      </div>
+      <div class="status-line" id="prStatus" aria-live="polite"></div>
+      <div class="pr-box">
+        <div class="pr-meta">FOR IMMEDIATE RELEASE · DUBAI, UAE — January 2027</div>
+        <p class="pr-p"><strong>Past Light Demo — GulfGuard Systems Unveils GulfGuard X-Series Industrial Screening Demo at Intersec 2027 Dubai (DWTC Hall S3 (Illustrative Demo), Booth S3-DEMO)</strong></p>
+        <p class="pr-p">Past Light Demo — GulfGuard Systems presents this illustrative bilingual English/Arabic digital booth kit built for Chinese industrial security, fire-safety, medical, and hardware exhibitors attending Intersec 2027 and WHX Dubai 2027.</p><p class="pr-p">Unlike heavy 500KB–900KB corporate websites that stall on congested trade-show cellular networks, this standalone offline-first portal renders in under 200ms with zero external scripts, native RTL Arabic switching, searchable technical specs, and a print-ready 2-page distributor fact sheet PDF.</p><p class="pr-p">Note: GulfGuard X-Series is a 100% fictional illustrative demonstration created by Past Light with zero third-party trademarks. Client deliverables are built strictly from each exhibitor&#x27;s real product photography, specifications, and verified certifications.</p>
+        <p class="pr-p"><em>Illustrative Sample Disclaimer: Produced by Past Light (https://pastlight.dev/) to demonstrate 72-hour bilingual EN/AR trade-show digital armory delivery. Contact hello@pastlight.dev for custom booth previews.</em></p>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" id="panel-book" aria-labelledby="tab-book">
+      <h2 data-i18n="hBook">Book Private Booth Demo</h2>
+      <form id="bookForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="bkName" data-i18n="lName">Your Name</label><input id="bkName" type="text" placeholder="Alex Chen" required /></div>
+          <div class="field"><label for="bkOrg" data-i18n="lOrg">Publication / Company</label><input id="bkOrg" type="text" placeholder="Distributor / Buyer / Press" required /></div>
+          <div class="field"><label for="bkDay" data-i18n="lDay">Preferred Show Day</label><select id="bkDay"><option>Day 1</option><option>Day 2</option><option>Day 3</option><option>Day 4</option></select></div>
+          <div class="field"><label for="bkSlot" data-i18n="lSlot">Time Window (GST (Dubai))</label><select id="bkSlot"><option>10:00 AM - 11:30 AM</option><option>1:00 PM - 2:30 PM</option><option>3:00 PM - 5:00 PM</option></select></div>
+          <div class="field full"><label for="bkNote" data-i18n="lNote">Briefing Focus</label><textarea id="bkNote" placeholder="Hands-on hardware demo, distributor MOQ, or technical briefing..."></textarea></div>
+        </div>
+        <div class="pr-acts">
+          <button type="submit" class="btn btn-primary" data-i18n="reqSlotBtn">Request Booth Slot</button>
+          <button type="button" class="btn btn-ghost" id="vcfBookBtn" data-i18n="dlVcfBtn">Download Exhibitor vCard (.vcf)</button>
+        </div>
+        <div class="status-line" id="bookStatus" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>Past Light Demo — GulfGuard Systems · Past Light Trade-Show Desk (hello@pastlight.dev)</span>
+    <span>Intersec 2027 Dubai Fast Mobile Kit · DWTC Hall S3 (Illustrative Demo) Booth S3-DEMO</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var D={"company": "Past Light Demo — GulfGuard Systems", "product": "GulfGuard X-Series Industrial Screening Demo", "booth": "S3-DEMO", "hall": "DWTC Hall S3 (Illustrative Demo)", "eventName": "Intersec 2027 Dubai", "eventNameAr": "معرض إنترسك 2027 دبي (نموذج تجريبي)", "eventLocation": "Dubai, UAE", "tzLabel": "GST (Dubai)", "dates": "Jan 12-14, 2027 · Dubai, UAE", "startUtc": "20270112T060000Z", "endUtc": "20270112T063000Z", "boothUrl": "https://pastlight.dev/samples/dubai-booth-demo/", "meetingUrl": "", "contact": {"name": "Past Light Trade-Show Desk", "title": "72h Bilingual Booth Kit Delivery", "email": "hello@pastlight.dev", "phone": "", "website": "https://pastlight.dev/ces-2027.html"}, "pressPlain": "FOR IMMEDIATE RELEASE — Past Light Demo — GulfGuard Systems Unveils GulfGuard X-Series Industrial Screening Demo at Intersec 2027 Dubai (DWTC Hall S3 (Illustrative Demo), Booth S3-DEMO)\n\nIllustrative bilingual EN/AR offline-first booth QR portal for Dubai security, medical, and hardware exhibitors — zero external CDN, instant mobile load.\n\nDUBAI, UAE — January 2027\n\nPast Light Demo — GulfGuard Systems presents this illustrative bilingual English/Arabic digital booth kit built for Chinese industrial security, fire-safety, medical, and hardware exhibitors attending Intersec 2027 and WHX Dubai 2027.\n\nUnlike heavy 500KB–900KB corporate websites that stall on congested trade-show cellular networks, this standalone offline-first portal renders in under 200ms with zero external scripts, native RTL Arabic switching, searchable technical specs, and a print-ready 2-page distributor fact sheet PDF.\n\nNote: GulfGuard X-Series is a 100% fictional illustrative demonstration created by Past Light with zero third-party trademarks. Client deliverables are built strictly from each exhibitor's real product photography, specifications, and verified certifications.\n\nIllustrative Sample Disclaimer: Produced by Past Light (https://pastlight.dev/) to demonstrate 72-hour bilingual EN/AR trade-show digital armory delivery. Contact hello@pastlight.dev for custom booth previews.\n\nMedia Contact: Past Light Trade-Show Desk (72h Bilingual Booth Kit Delivery) — hello@pastlight.dev", "bilingualAr": true, "enTagline": "Illustrative bilingual EN/AR offline-first booth QR portal for Dubai security, medical, and hardware exhibitors — zero external CDN, instant mobile load.", "arTagline": "نموذج تجريبي ثنائي اللغة (إنجليزي / عربي) لبوابة المسح الضوئي السريعة للمعارض في دبي — يعمل دون إنترنت وبلا أي ملفات خارجية."};
+  var root=document.documentElement;
+  var tKey="ces_theme_past-light-demo-gulfguard-systems";
+  var tBtn=document.getElementById("themeToggle");
+  function isDark(){
+    var a=root.getAttribute("data-theme");
+    if(a==="dark")return true;
+    if(a==="light")return false;
+    return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncTheme(){tBtn.textContent=isDark()?(root.lang==="ar"?"فاتح":"Light"):(root.lang==="ar"?"داكن":"Dark");}
+  tBtn.addEventListener("click",function(){
+    var next=isDark()?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem(tKey,next);}catch(e){}
+    syncTheme();
+  });
+  syncTheme();
+
+  var lBtn=document.getElementById("langToggle");
+  if(lBtn&&D.bilingualAr){
+    var lKey="ces_lang_past-light-demo-gulfguard-systems";
+    var AR={
+      boothPrefix:"جناح",
+      icsBtn:"إضافة الموعد للتقويم (.ics)",
+      pdfBtn:"ملف المواصفات PDF",
+      vcfBtn:"حفظ جهة الاتصال (.vcf)",
+      tabOverview:"نظرة عامة",
+      tabSpecs:"المواصفات الفنية",
+      tabPress:"الملف الصحفي",
+      tabBook:"حجز موعد",
+      hOverview:"نظرة عامة على الجناح والمنتج",
+      mHall:"قاعة المعرض",
+      mBooth:"رقم الجناح",
+      mDates:"تواريخ المعرض",
+      mDesk:"مكتب المشترين والإعلام",
+      hSpecs:"المواصفات الفنية والاعتمادات",
+      thParam:"المعيار",
+      thSpec:"المواصفة",
+      thGroup:"الفئة",
+      hPress:"الملف الصحفي ومواد الموزعين",
+      copyPrBtn:"نسخ البيان الصحفي بنقرة",
+      dlPdfBtn:"تحميل ملف المواصفات (PDF)",
+      hBook:"حجز جلسة عرض خاصة في الجناح",
+      lName:"الاسم الكامل",
+      lOrg:"الشركة / الجهة",
+      lDay:"اليوم المفضل",
+      lSlot:"الفترة الزمنية ("+D.tzLabel+")",
+      lNote:"تفاصيل الاستفسار أو الطلب",
+      reqSlotBtn:"تأكيد طلب الموعد",
+      dlVcfBtn:"تحميل بطاقة الاتصال (.vcf)"
+    };
+    var EN={};
+    document.querySelectorAll("[data-i18n]").forEach(function(el){EN[el.getAttribute("data-i18n")]=el.textContent;});
+    var leadEl=document.getElementById("heroLead");
+    var kickerEl=document.getElementById("heroKicker");
+    var filterEl=document.getElementById("specFilter");
+    var enKicker=kickerEl.textContent;
+    var enFilterPh=filterEl.getAttribute("placeholder");
+    function applyLang(lang){
+      var isAr=(lang==="ar");
+      root.lang=isAr?"ar":"en";
+      root.dir=isAr?"rtl":"ltr";
+      lBtn.textContent=isAr?"EN":"العربية";
+      document.querySelectorAll("[data-i18n]").forEach(function(el){
+        var k=el.getAttribute("data-i18n");
+        if(isAr&&AR[k])el.textContent=AR[k];
+        else if(!isAr&&EN[k])el.textContent=EN[k];
+      });
+      leadEl.textContent=isAr?D.arTagline:D.enTagline;
+      kickerEl.textContent=isAr?(D.eventNameAr+" · "+D.hall+" · "+D.dates):enKicker;
+      filterEl.setAttribute("placeholder",isAr?"ابحث في المواصفات أو الاعتمادات...":enFilterPh);
+      document.querySelectorAll(".sp-lbl,.sp-cat").forEach(function(el){el.textContent=el.getAttribute(isAr?"data-ar":"data-en");});
+      document.querySelectorAll(".sp-val").forEach(function(el){var sp=el.querySelector(".bidi-val");if(sp)sp.textContent=el.getAttribute(isAr?"data-ar":"data-en");});
+      syncTheme();
+    }
+    lBtn.addEventListener("click",function(){
+      var next=root.lang==="ar"?"en":"ar";
+      try{localStorage.setItem(lKey,next);}catch(e){}
+      applyLang(next);
+    });
+    window.__setBoothLang=applyLang;
+    if(root.lang==="ar")applyLang("ar");
+  }
+
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels=Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+  function activate(key){
+    tabs.forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===key?"true":"false");});
+    panels.forEach(function(p){p.classList.toggle("active",p.id==="panel-"+key);});
+  }
+  tabs.forEach(function(btn,idx){
+    btn.addEventListener("click",function(){activate(btn.getAttribute("data-tab"));});
+    btn.addEventListener("keydown",function(ev){
+      if(ev.key==="ArrowRight"){ev.preventDefault();var n=tabs[(idx+1)%tabs.length];n.focus();activate(n.getAttribute("data-tab"));}
+      else if(ev.key==="ArrowLeft"){ev.preventDefault();var p=tabs[(idx-1+tabs.length)%tabs.length];p.focus();activate(p.getAttribute("data-tab"));}
+    });
+  });
+
+  function triggerDownload(filename,mime,text){
+    var blob=new Blob([text],{type:mime});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;
+    a.download=filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }
+
+  function makeIcs(){
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-" + "/" + "/CES2027" + "/" + "/BoothKit" + "/" + "/EN",
+      "BEGIN:VEVENT",
+      "UID:ces2027-past-light-demo-gulfguard-systems-booth@offline",
+      "DTSTAMP:"+D.startUtc,
+      "DTSTART:"+D.startUtc,
+      "DTEND:"+D.endUtc,
+      "SUMMARY:"+D.eventName+" Visit: "+D.company+" ("+D.product+")",
+      "LOCATION:"+D.hall+", Booth "+D.booth+", "+D.eventLocation,
+      "DESCRIPTION:Product: "+D.product+" | Contact: "+D.contact.name+" ("+D.contact.email+") | "+D.boothUrl,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+  }
+
+  function makeVcf(){
+    var lines=[
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "FN:"+D.contact.name,
+      "ORG:"+D.company,
+      "TITLE:"+D.contact.title+" (CES 2027 Booth "+D.booth+")",
+      "EMAIL;TYPE=WORK:"+D.contact.email,
+      "URL:"+D.contact.website,
+      "NOTE:CES 2027 "+D.hall+" Booth "+D.booth+" - "+D.product
+    ];
+    if(D.contact.phone)lines.push("TEL;TYPE=WORK:"+D.contact.phone);
+    lines.push("END:VCARD");
+    return lines.join("\r\n");
+  }
+
+  window.__cesArtifacts={makeIcs:makeIcs,makeVcf:makeVcf};
+
+  var heroStatus=document.getElementById("heroStatus");
+  document.getElementById("icsBtn").addEventListener("click",function(){
+    triggerDownload("past-light-demo-gulfguard-systems-ces2027-booth.ics","text/calendar;charset=utf-8",makeIcs());
+    heroStatus.textContent="Calendar invite (.ics) generated for "+D.hall+" Booth "+D.booth+".";
+  });
+
+  function dlVcf(targetEl){
+    triggerDownload("past-light-demo-gulfguard-systems-ces2027-contact.vcf","text/vcard;charset=utf-8",makeVcf());
+    targetEl.textContent="Offline vCard (.vcf) saved for "+D.contact.name+".";
+  }
+  document.getElementById("vcfHeroBtn").addEventListener("click",function(){dlVcf(heroStatus);});
+  document.getElementById("vcfBookBtn").addEventListener("click",function(){dlVcf(document.getElementById("bookStatus"));});
+
+  var specFilter=document.getElementById("specFilter");
+  specFilter.addEventListener("input",function(){
+    var q=specFilter.value.trim().toLowerCase();
+    document.querySelectorAll("#specBody tr[data-spec]").forEach(function(tr){
+      var h=tr.getAttribute("data-spec")||"";
+      tr.style.display=(!q||h.indexOf(q)!==-1)?"":"none";
+    });
+  });
+
+  var prStatus=document.getElementById("prStatus");
+  document.getElementById("copyPrBtn").addEventListener("click",function(){
+    function ok(){prStatus.textContent="Full English press release & media contact copied to clipboard.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(D.pressPlain).then(ok).catch(function(){
+        var ta=document.createElement("textarea");ta.value=D.pressPlain;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();
+      });
+    }else{
+      var ta=document.createElement("textarea");ta.value=D.pressPlain;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();
+    }
+  });
+
+  var bookForm=document.getElementById("bookForm");
+  var bookStatus=document.getElementById("bookStatus");
+  bookForm.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var nm=document.getElementById("bkName").value.trim();
+    var org=document.getElementById("bkOrg").value.trim();
+    var day=document.getElementById("bkDay").value;
+    var slot=document.getElementById("bkSlot").value;
+    var note=document.getElementById("bkNote").value.trim();
+    if(!nm||!org){bookStatus.textContent="Please enter your name and publication or company.";return;}
+    var subj="CES 2027 Booth "+D.booth+" Briefing Request — "+nm+" ("+org+")";
+    var body="Exhibitor: "+D.company+" ("+D.hall+" Booth "+D.booth+")\nGuest: "+nm+" / "+org+"\nRequested Slot: "+day+" · "+slot+" PST\nNotes: "+(note||"Product briefing & hands-on demo");
+    if(D.meetingUrl){
+      bookStatus.textContent="Briefing details ready — opening booking link ("+day+", "+slot+").";
+      window.open(D.meetingUrl,"_blank","noopener");
+    }else{
+      bookStatus.textContent="Briefing email prepared for "+D.contact.email+" ("+day+", "+slot+").";
+      window.location.href="mailto:"+encodeURIComponent(D.contact.email)+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+    }
+  });
+})();
+</script>
+</body>
+</html>
