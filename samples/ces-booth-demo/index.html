@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LumenCore Robotics (Demo Sample) — LumenCore S2 Autonomous Inspection Rover (Demo) · CES 2027 Booth #61420</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='6' y='6' width='8' height='8' rx='2' fill='%23C72043'/%3E%3Crect x='6' y='21' width='20' height='3' rx='1' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<script>
+(function(){try{var t=localStorage.getItem("ces_theme_lumencore-robotics-demo-sample");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F3F1ED;
+  --surface:#FFFFFF;
+  --trough:#ECE9E2;
+  --ink:#141414;
+  --muted:#4E4E4E;
+  --subtle:#6E6E6E;
+  --blue:#123C70;
+  --accent:#C72043;
+  --on-blue:#FFFFFF;
+  --on-accent:#FFFFFF;
+  --line:rgba(20,20,20,0.13);
+  --mono:"Cascadia Mono","Consolas","SFMono-Regular","Liberation Mono",monospace;
+  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans","Liberation Sans",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#141414;
+    --surface:#1E1E1E;
+    --trough:#191919;
+    --ink:#EEEEEE;
+    --muted:#B4B4B4;
+    --subtle:#888888;
+    --blue:#7CB0EE;
+    --accent:#F0415E;
+    --on-blue:#141414;
+    --on-accent:#141414;
+    --line:rgba(238,238,238,0.13);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141414;
+  --surface:#1E1E1E;
+  --trough:#191919;
+  --ink:#EEEEEE;
+  --muted:#B4B4B4;
+  --subtle:#888888;
+  --blue:#7CB0EE;
+  --accent:#F0415E;
+  --on-blue:#141414;
+  --on-accent:#141414;
+  --line:rgba(238,238,238,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.58;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1.5px solid var(--blue);margin-bottom:14px}
+.brand-row{display:flex;align-items:center;gap:8px;min-width:0}
+.mark{width:10px;height:10px;border-radius:2px;background:var(--accent);flex-shrink:0}
+.co-name{font-weight:700;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.hdr-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.booth-pill{font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;background:var(--accent);color:var(--on-accent);white-space:nowrap}
+.theme-btn{appearance:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--blue);border-radius:4px;padding:4px 9px;font-family:var(--mono);font-size:11px;cursor:pointer;min-height:32px}
+.hero{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:8px;padding:16px 15px;margin-bottom:14px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:0.07em;text-transform:uppercase;color:var(--blue);margin-bottom:6px;overflow-wrap:anywhere}
+h1{font-size:clamp(21px,5vw,28px);line-height:1.2;letter-spacing:-0.02em;margin-bottom:6px;color:var(--ink);overflow-wrap:anywhere}
+.lead{font-size:14px;color:var(--muted);margin-bottom:12px;overflow-wrap:anywhere}
+.hero-acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:5px;padding:9px 13px;font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;min-height:42px;border:1px solid var(--line)}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn-secondary{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.btn-ghost{background:var(--trough);color:var(--ink);border-color:var(--line)}
+.portal{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.tablist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;background:var(--trough);border-bottom:1px solid var(--line)}
+.tab-btn{appearance:none;background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:8px 6px;font-family:var(--mono);font-size:11px;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;text-align:center;min-height:40px;overflow-wrap:anywhere}
+.tab-btn[aria-selected="true"]{background:var(--surface);color:var(--ink);border-bottom-color:var(--accent)}
+.tab-panel{display:none;padding:16px 15px}
+.tab-panel.active{display:block}
+h2{font-size:17px;line-height:1.3;margin-bottom:8px;color:var(--ink)}
+.sub-h{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--blue);margin:14px 0 8px}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.meta-card{background:var(--trough);border-left:2.5px solid var(--blue);border-radius:0 5px 5px 0;padding:10px 11px;min-width:0}
+.meta-k{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--subtle);margin-bottom:2px}
+.meta-v{font-size:13px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:12px}
+.hl-card{background:var(--trough);border:1px solid var(--line);border-radius:6px;padding:11px 12px;min-width:0}
+.hl-card strong{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px;overflow-wrap:anywhere}
+.hl-card p{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.vid-card{background:var(--trough);border:1px dashed var(--blue);border-radius:6px;padding:13px;display:flex;flex-direction:column;gap:5px}
+.vid-tag{font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase}
+.vid-card strong{font-size:14px;color:var(--ink)}
+.vid-card p{font-size:12.5px;color:var(--muted)}
+.filter-in{width:100%;background:var(--trough);color:var(--ink);border:1px solid var(--line);border-bottom:1.5px solid var(--blue);border-radius:4px;padding:8px 10px;font-family:var(--mono);font-size:12px;margin-bottom:10px}
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;color:var(--subtle);background:var(--trough);padding:8px 9px;border-bottom:1px solid var(--blue)}
+td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);overflow-wrap:anywhere}
+tr:last-child td{border-bottom:none}
+.mono{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+.mono-hi{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink)}
+.mono-m{font-family:var(--mono);font-size:11px;color:var(--subtle)}
+.pr-box{background:var(--trough);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:12px 13px;margin:10px 0}
+.pr-meta{font-family:var(--mono);font-size:10.5px;color:var(--accent);text-transform:uppercase;margin-bottom:5px}
+.pr-p{font-size:13px;color:var(--ink);margin-bottom:8px;overflow-wrap:anywhere}
+.pr-p:last-child{margin-bottom:0}
+.pr-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.status-line{font-family:var(--mono);font-size:11.5px;color:var(--accent);min-height:18px;margin-top:6px;overflow-wrap:anywhere}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1 / -1}
+label{font-family:var(--mono);font-size:11px;color:var(--ink)}
+input,select,textarea{width:100%;background:var(--trough);color:var(--ink);border:1px solid var(--line);border-bottom:1.5px solid var(--blue);border-radius:4px;padding:8px 10px;font-family:var(--sans);font-size:13.5px}
+textarea{min-height:66px;resize:vertical}
+footer{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--subtle)}
+@media (max-width:520px){
+  .tablist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta-grid,.form-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row"><span class="mark" aria-hidden="true"></span><span class="co-name">LumenCore Robotics (Demo Sample)</span></div>
+    <div class="hdr-right">
+      <span class="booth-pill">BOOTH #61420</span>
+      <button type="button" class="theme-btn" id="themeToggle">Theme</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">CES 2027 · Eureka Park · Venetian Expo · Jan 6-9, 2027 · Las Vegas, NV (Demo Fixture)</div>
+    <h1>LumenCore S2 Autonomous Inspection Rover (Demo)</h1>
+    <p class="lead">Demonstration sample kit — 18 TOPS offline edge vision, 45-minute hot-swap LiFePO4 battery, and zero-cloud ROS 2 SDK.</p>
+    <div class="hero-acts">
+      <button type="button" class="btn btn-primary" id="icsBtn">Add Booth to Calendar (.ics)</button>
+      <a class="btn btn-secondary" href="./press-kit.pdf" target="_blank" rel="noopener">Press Kit PDF</a>
+      <button type="button" class="btn btn-ghost" id="vcfHeroBtn">Save Contact (.vcf)</button>
+    </div>
+    <div class="status-line" id="heroStatus" aria-live="polite"></div>
+  </section>
+
+  <main class="portal">
+    <div class="tablist" role="tablist" aria-label="CES 2027 Exhibitor Sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Overview</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false" data-tab="specs">Specs</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-press" aria-controls="panel-press" aria-selected="false" data-tab="press">Press Kit</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-book" aria-controls="panel-book" aria-selected="false" data-tab="book">Book Booth</button>
+    </div>
+
+    <section class="tab-panel active" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+      <h2>Booth &amp; Product Overview</h2>
+      <div class="meta-grid">
+        <div class="meta-card"><div class="meta-k">Exhibition Hall</div><div class="meta-v">Eureka Park · Venetian Expo</div></div>
+        <div class="meta-card"><div class="meta-k">Booth Number</div><div class="meta-v">#61420</div></div>
+        <div class="meta-card"><div class="meta-k">Show Dates</div><div class="meta-v">Jan 6-9, 2027 · Las Vegas, NV (Demo Fixture)</div></div>
+        <div class="meta-card"><div class="meta-k">Media &amp; Buyer Desk</div><div class="meta-v">he2619522@gmail.com</div></div>
+      </div>
+      <div class="hl-grid"><div class="hl-card"><strong>0.18s Edge Load Inside LVCC</strong><p>Demonstration fixture compiled as a ~26KB zero-external-request HTML page built for saturated convention Wi-Fi.</p></div><div class="hl-card"><strong>Real Footage Policy Only</strong><p>Past Light CES booth kits showcase verified client prototype clips and CAD assets — zero AI-hallucinated hardware.</p></div><div class="hl-card"><strong>1-Tap Press &amp; Buyer Capture</strong><p>Journalists download a 2-page Press Kit PDF, copy native US-English release copy, or add the booth to calendar offline.</p></div></div>
+      <div class="vid-card">
+        <span class="vid-tag">DEMO PREVIEW · 00:45 · 60fps USB Master + Vertical Cut</span>
+        <strong>LumenCore S2 — 60fps Silent Booth Loop &amp; US Voiceover (Demo)</strong>
+        <p>Demonstration sample built by Past Light CES Kit Engine — zero heavy video bytes loaded on convention Wi-Fi until requested.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs">
+      <h2>Technical Specifications</h2>
+      <input type="text" class="filter-in" id="specFilter" placeholder="Filter specs by metric or subsystem..." aria-label="Filter technical specifications" />
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Parameter</th><th>Specification</th><th>Group</th></tr></thead>
+          <tbody id="specBody"><tr data-spec="edge compute 18 tops local npu (11ms on-device vision inference) compute"><td class="mono"><strong>Edge Compute</strong></td><td>18 TOPS Local NPU (11ms on-device vision inference)</td><td class="mono-m">Compute</td></tr><tr data-spec="runtime &amp; battery 6.5h continuous duty · 45-min fast charge · hot-swap pack power"><td class="mono"><strong>Runtime &amp; Battery</strong></td><td>6.5h continuous duty · 45-min fast charge · hot-swap pack</td><td class="mono-m">Power</td></tr><tr data-spec="payload &amp; chassis 4.2 kg curb weight · 3.0 kg modular sensor payload · ip54 mechanical"><td class="mono"><strong>Payload &amp; Chassis</strong></td><td>4.2 kg curb weight · 3.0 kg modular sensor payload · IP54</td><td class="mono-m">Mechanical</td></tr><tr data-spec="developer sdk native ros 2 humble/jazzy + python grpc api (100% offline) software"><td class="mono"><strong>Developer SDK</strong></td><td>Native ROS 2 Humble/Jazzy + Python gRPC API (100% offline)</td><td class="mono-m">Software</td></tr><tr data-spec="target msrp / fob $1,299 us msrp · distributor fob tiers at moq 200+ commercial"><td class="mono"><strong>Target MSRP / FOB</strong></td><td>$1,299 US MSRP · Distributor FOB tiers at MOQ 200+</td><td class="mono-m">Commercial</td></tr><tr data-spec="compliance target fcc part 15b / ce / un38.3 testing scheduled q2 2027 regulatory"><td class="mono"><strong>Compliance Target</strong></td><td>FCC Part 15B / CE / UN38.3 testing scheduled Q2 2027</td><td class="mono-m">Regulatory</td></tr></tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">Benchmark Comparison</h3><div class="table-scroll"><table><thead><tr><th>Metric</th><th>LumenCore S2 Autonomous Inspection Rover (Demo)</th><th>Industry Baseline</th></tr></thead><tbody><tr><td><strong>Mobile Load on LVCC 5G</strong></td><td class="mono-hi">0.18s (~26 KB static)</td><td class="mono-m">6.4s - 14s (domestic WordPress)</td></tr><tr><td><strong>Offline .ics / .vcf Capture</strong></td><td class="mono-hi">1-Tap Zero-Tracker</td><td class="mono-m">Multi-page form / 4s Calendly bloat</td></tr><tr><td><strong>On-Device AI Latency</strong></td><td class="mono-hi">11ms Local NPU (Demo)</td><td class="mono-m">180ms+ Cloud Round-Trip</td></tr></tbody></table></div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" id="panel-press" aria-labelledby="tab-press">
+      <h2>US Tech Journalist Media Press Kit</h2>
+      <div class="pr-acts">
+        <button type="button" class="btn btn-primary" id="copyPrBtn">1-Tap Copy Press Release</button>
+        <a class="btn btn-secondary" href="./press-kit.pdf" target="_blank" rel="noopener">Download 2-Page Press Kit PDF</a>
+      </div>
+      <div class="status-line" id="prStatus" aria-live="polite"></div>
+      <div class="pr-box">
+        <div class="pr-meta">FOR IMMEDIATE RELEASE · LAS VEGAS, NV — January 6, 2027 (DEMONSTRATION SAMPLE)</div>
+        <p class="pr-p"><strong>LumenCore Robotics Showcases S2 Autonomous Edge Rover at CES 2027 Eureka Park (Demo Sample)</strong></p>
+        <p class="pr-p">LumenCore Robotics (fictional demonstration exhibitor) today showcased the S2 Autonomous Inspection Rover at CES 2027 Eureka Park, Booth #61420, demonstrating 11ms on-device edge vision navigation without cloud connectivity.</p><p class="pr-p">Engineered around a 4.2 kg IP54 chassis with a 45-minute hot-swap LiFePO4 battery and native ROS 2 SDK, the S2 targets warehouse, solar farm, and commercial facility teams evaluating autonomous inspection hardware for Q2 2027 deployment.</p><p class="pr-p">This 2-page Press Kit PDF and companion 26KB mobile booth portal are an anonymized demonstration sample generated by Past Light&#x27;s 48-hour CES 2027 Pre-Flight Digital Armory pipeline.</p>
+        <p class="pr-p"><em>Demonstration Sample Notice: LumenCore Robotics and Booth #61420 are an anonymized demonstration fixture created by Past Light to showcase real production output speed, mobile ergonomics, scannable A5 standee QR vectors, and US-journalist press kit formatting.</em></p>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" id="panel-book" aria-labelledby="tab-book">
+      <h2>Book Private CES Booth Demo</h2>
+      <form id="bookForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="bkName">Your Name</label><input id="bkName" type="text" placeholder="Alex Chen" required /></div>
+          <div class="field"><label for="bkOrg">Publication / Company</label><input id="bkOrg" type="text" placeholder="The Verge / Hardware Buyer" required /></div>
+          <div class="field"><label for="bkDay">Preferred CES Day</label><select id="bkDay"><option>Tue Jan 5, 2027</option><option>Wed Jan 6, 2027</option><option>Thu Jan 7, 2027</option><option>Fri Jan 8, 2027</option></select></div>
+          <div class="field"><label for="bkSlot">Time Window (PST)</label><select id="bkSlot"><option>10:00 AM - 11:30 AM</option><option>1:00 PM - 2:30 PM</option><option>3:00 PM - 5:00 PM</option></select></div>
+          <div class="field full"><label for="bkNote">Briefing Focus</label><textarea id="bkNote" placeholder="Hands-on hardware demo, embargoed review unit, or distributor pricing..."></textarea></div>
+        </div>
+        <div class="pr-acts">
+          <button type="submit" class="btn btn-primary">Request Booth Slot</button>
+          <button type="button" class="btn btn-ghost" id="vcfBookBtn">Download Exhibitor vCard (.vcf)</button>
+        </div>
+        <div class="status-line" id="bookStatus" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>LumenCore Robotics (Demo Sample) · Demo Media Desk (Past Light Sample) (he2619522@gmail.com)</span>
+    <span>CES 2027 Fast Mobile Kit · Eureka Park · Venetian Expo Booth #61420</span>
+  </footer>
+</div>
+<script>
+(function(){
+  var D={"company": "LumenCore Robotics (Demo Sample)", "product": "LumenCore S2 Autonomous Inspection Rover (Demo)", "booth": "#61420", "hall": "Eureka Park · Venetian Expo", "dates": "Jan 6-9, 2027 · Las Vegas, NV (Demo Fixture)", "startUtc": "20270106T180000Z", "endUtc": "20270106T183000Z", "boothUrl": "https://pastlight.dev/samples/ces-booth-demo/", "meetingUrl": "", "contact": {"name": "Demo Media Desk (Past Light Sample)", "title": "CES 2027 Demonstration Fixture", "email": "he2619522@gmail.com", "phone": "", "website": "https://pastlight.dev/ces-2027.html"}, "pressPlain": "FOR IMMEDIATE RELEASE — LumenCore Robotics Showcases S2 Autonomous Edge Rover at CES 2027 Eureka Park (Demo Sample)\n\nAnonymized demonstration fixture illustrating Past Light's 48-hour CES 2027 Digital Armory deliverable for hardware exhibitors.\n\nLAS VEGAS, NV — January 6, 2027 (DEMONSTRATION SAMPLE)\n\nLumenCore Robotics (fictional demonstration exhibitor) today showcased the S2 Autonomous Inspection Rover at CES 2027 Eureka Park, Booth #61420, demonstrating 11ms on-device edge vision navigation without cloud connectivity.\n\nEngineered around a 4.2 kg IP54 chassis with a 45-minute hot-swap LiFePO4 battery and native ROS 2 SDK, the S2 targets warehouse, solar farm, and commercial facility teams evaluating autonomous inspection hardware for Q2 2027 deployment.\n\nThis 2-page Press Kit PDF and companion 26KB mobile booth portal are an anonymized demonstration sample generated by Past Light's 48-hour CES 2027 Pre-Flight Digital Armory pipeline.\n\nDemonstration Sample Notice: LumenCore Robotics and Booth #61420 are an anonymized demonstration fixture created by Past Light to showcase real production output speed, mobile ergonomics, scannable A5 standee QR vectors, and US-journalist press kit formatting.\n\nMedia Contact: Demo Media Desk (Past Light Sample) (CES 2027 Demonstration Fixture) — he2619522@gmail.com"};
+  var root=document.documentElement;
+  var tKey="ces_theme_lumencore-robotics-demo-sample";
+  var tBtn=document.getElementById("themeToggle");
+  function isDark(){
+    var a=root.getAttribute("data-theme");
+    if(a==="dark")return true;
+    if(a==="light")return false;
+    return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncTheme(){tBtn.textContent=isDark()?"Light":"Dark";}
+  tBtn.addEventListener("click",function(){
+    var next=isDark()?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem(tKey,next);}catch(e){}
+    syncTheme();
+  });
+  syncTheme();
+
+  var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels=Array.prototype.slice.call(document.querySelectorAll(".tab-panel"));
+  function activate(key){
+    tabs.forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===key?"true":"false");});
+    panels.forEach(function(p){p.classList.toggle("active",p.id==="panel-"+key);});
+  }
+  tabs.forEach(function(btn,idx){
+    btn.addEventListener("click",function(){activate(btn.getAttribute("data-tab"));});
+    btn.addEventListener("keydown",function(ev){
+      if(ev.key==="ArrowRight"){ev.preventDefault();var n=tabs[(idx+1)%tabs.length];n.focus();activate(n.getAttribute("data-tab"));}
+      else if(ev.key==="ArrowLeft"){ev.preventDefault();var p=tabs[(idx-1+tabs.length)%tabs.length];p.focus();activate(p.getAttribute("data-tab"));}
+    });
+  });
+
+  function triggerDownload(filename,mime,text){
+    var blob=new Blob([text],{type:mime});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;
+    a.download=filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }
+
+  function makeIcs(){
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-" + "/" + "/CES2027" + "/" + "/BoothKit" + "/" + "/EN",
+      "BEGIN:VEVENT",
+      "UID:ces2027-lumencore-robotics-demo-sample-booth@offline",
+      "DTSTAMP:"+D.startUtc,
+      "DTSTART:"+D.startUtc,
+      "DTEND:"+D.endUtc,
+      "SUMMARY:CES 2027 Visit: "+D.company+" ("+D.product+")",
+      "LOCATION:"+D.hall+", Booth "+D.booth+", Las Vegas, NV",
+      "DESCRIPTION:Product: "+D.product+" | Contact: "+D.contact.name+" ("+D.contact.email+") | "+D.boothUrl,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+  }
+
+  function makeVcf(){
+    var lines=[
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "FN:"+D.contact.name,
+      "ORG:"+D.company,
+      "TITLE:"+D.contact.title+" (CES 2027 Booth "+D.booth+")",
+      "EMAIL;TYPE=WORK:"+D.contact.email,
+      "URL:"+D.contact.website,
+      "NOTE:CES 2027 "+D.hall+" Booth "+D.booth+" - "+D.product
+    ];
+    if(D.contact.phone)lines.push("TEL;TYPE=WORK:"+D.contact.phone);
+    lines.push("END:VCARD");
+    return lines.join("\r\n");
+  }
+
+  window.__cesArtifacts={makeIcs:makeIcs,makeVcf:makeVcf};
+
+  var heroStatus=document.getElementById("heroStatus");
+  document.getElementById("icsBtn").addEventListener("click",function(){
+    triggerDownload("lumencore-robotics-demo-sample-ces2027-booth.ics","text/calendar;charset=utf-8",makeIcs());
+    heroStatus.textContent="Calendar invite (.ics) generated for "+D.hall+" Booth "+D.booth+".";
+  });
+
+  function dlVcf(targetEl){
+    triggerDownload("lumencore-robotics-demo-sample-ces2027-contact.vcf","text/vcard;charset=utf-8",makeVcf());
+    targetEl.textContent="Offline vCard (.vcf) saved for "+D.contact.name+".";
+  }
+  document.getElementById("vcfHeroBtn").addEventListener("click",function(){dlVcf(heroStatus);});
+  document.getElementById("vcfBookBtn").addEventListener("click",function(){dlVcf(document.getElementById("bookStatus"));});
+
+  var specFilter=document.getElementById("specFilter");
+  specFilter.addEventListener("input",function(){
+    var q=specFilter.value.trim().toLowerCase();
+    document.querySelectorAll("#specBody tr[data-spec]").forEach(function(tr){
+      var h=tr.getAttribute("data-spec")||"";
+      tr.style.display=(!q||h.indexOf(q)!==-1)?"":"none";
+    });
+  });
+
+  var prStatus=document.getElementById("prStatus");
+  document.getElementById("copyPrBtn").addEventListener("click",function(){
+    function ok(){prStatus.textContent="Full English press release & media contact copied to clipboard.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(D.pressPlain).then(ok).catch(function(){
+        var ta=document.createElement("textarea");ta.value=D.pressPlain;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();
+      });
+    }else{
+      var ta=document.createElement("textarea");ta.value=D.pressPlain;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();
+    }
+  });
+
+  var bookForm=document.getElementById("bookForm");
+  var bookStatus=document.getElementById("bookStatus");
+  bookForm.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var nm=document.getElementById("bkName").value.trim();
+    var org=document.getElementById("bkOrg").value.trim();
+    var day=document.getElementById("bkDay").value;
+    var slot=document.getElementById("bkSlot").value;
+    var note=document.getElementById("bkNote").value.trim();
+    if(!nm||!org){bookStatus.textContent="Please enter your name and publication or company.";return;}
+    var subj="CES 2027 Booth "+D.booth+" Briefing Request — "+nm+" ("+org+")";
+    var body="Exhibitor: "+D.company+" ("+D.hall+" Booth "+D.booth+")\nGuest: "+nm+" / "+org+"\nRequested Slot: "+day+" · "+slot+" PST\nNotes: "+(note||"Product briefing & hands-on demo");
+    if(D.meetingUrl){
+      bookStatus.textContent="Briefing details ready — opening booking link ("+day+", "+slot+").";
+      window.open(D.meetingUrl,"_blank","noopener");
+    }else{
+      bookStatus.textContent="Briefing email prepared for "+D.contact.email+" ("+day+", "+slot+").";
+      window.location.href="mailto:"+encodeURIComponent(D.contact.email)+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+    }
+  });
+})();
+</script>
+</body>
+</html>
