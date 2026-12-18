@@ -1315,7 +1315,7 @@
         var wildHit = false;
         for (var a = 0; a < grp.agents.length; a++) {
           var ag = grp.agents[a];
-          if (ag === botLc || (ag !== "*" && botLc.indexOf(ag) === 0)) exactHit = true;
+          if (ag === botLc) exactHit = true;
           if (ag === "*") wildHit = true;
         }
         if (exactHit) matchedRules = matchedRules.concat(grp.rules);
@@ -1558,6 +1558,12 @@
         }
         return res;
       }
+      if (data === null || typeof data !== "object") {
+        res.emptyArrayBug = true;
+        res.detailEn = "Shopify /api/mcp returned a primitive or null JSON value instead of structured policy objects.";
+        res.detailZh = "Shopify /api/mcp 返回了空值或非对象 JSON，智能体无法读取门店政策。";
+        return res;
+      }
       var content = data && data.result && Array.isArray(data.result.content) ? data.result.content : null;
       if (content) {
         if (content.length === 0) {
@@ -1569,7 +1575,7 @@
             var item = content[i];
             if (item && typeof item.text === "string") {
               var inner = item.text.trim();
-              if (inner === "[]" || inner === "{}") {
+              if (!inner || inner === "[]" || inner === "{}") {
                 emptyArraySeen = true;
               } else {
                 try {
@@ -1580,8 +1586,10 @@
                   } else if (innerObj && Array.isArray(innerObj.policies)) {
                     if (innerObj.policies.length === 0) emptyArraySeen = true;
                     else nonEmptyHits += innerObj.policies.length;
-                  } else if (innerObj && Object.keys(innerObj).length > 0) {
+                  } else if (innerObj && typeof innerObj === "object" && Object.keys(innerObj).length > 0) {
                     nonEmptyHits += 1;
+                  } else {
+                    emptyArraySeen = true;
                   }
                 } catch (err) {
                   if (inner.length > 20) nonEmptyHits += 1;
@@ -1589,7 +1597,7 @@
               }
             }
           }
-          if (nonEmptyHits === 0 && emptyArraySeen) {
+          if (nonEmptyHits === 0) {
             res.emptyArrayBug = true;
           } else {
             res.policyItemsCount = nonEmptyHits;
@@ -1601,7 +1609,12 @@
       } else if (data && data.error) {
         res.emptyArrayBug = true;
       } else {
-        res.policyItemsCount = Object.keys(data || {}).length;
+        var topKeys = Object.keys(data);
+        if (topKeys.length === 0) {
+          res.emptyArrayBug = true;
+        } else {
+          res.policyItemsCount = topKeys.length;
+        }
       }
 
       if (res.emptyArrayBug) {
@@ -1729,6 +1742,8 @@
     var hRaw = htmlInput.value;
     var mRaw = mcpInput.value;
     if (!rRaw.trim() && !hRaw.trim() && !mRaw.trim()) {
+      lastAudit = null;
+      resultsSection.hidden = true;
       scanError.textContent = getLang() === "zh"
         ? "请先在任意标签页粘贴 robots.txt / HTML / MCP 内容，或点击上方“一键试跑”样例。"
         : "Paste robots.txt, HTML/JSON-LD, or /api/mcp JSON first — or click a 1-click sample above.";
