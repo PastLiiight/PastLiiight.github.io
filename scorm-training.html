@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light Accessible HTML5 SCORM 1.2 &amp; 2004 Courseware Buyout — Zero Articulate 360 Lock-In</title>
+<meta name="description" content="Convert static SOP PDFs and employee manuals into WCAG 2.1/2.2 AA accessible HTML5 SCORM 1.2 &amp; 2004 courseware ($1,290–$2,990 buyout). Try our live playable 3-slide warehouse safety mini-module with a real-time SCORM API telemetry inspector. Zero $1,400/yr Articulate 360 license lock-in." />
+<link rel="canonical" href="https://pastlight.dev/scorm-training.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='8' width='3' height='16' rx='1' fill='%23F0415E'/%3E%3Crect x='13' y='15' width='12' height='2' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light — Zero-Subscription Accessible HTML5 SCORM 1.2 &amp; 2004 Courseware Buyout" />
+<meta property="og:description" content="Play a live 3-slide Warehouse Safety SOP SCORM mini-module right on this page and watch live cmi.core.lesson_status, score.raw &amp; session_time telemetry fire with keyboard WCAG 2.1 AA compliance." />
+<meta property="og:url" content="https://pastlight.dev/scorm-training.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Accessible HTML5 SCORM 1.2 &amp; 2004 Courseware — $1,290 Buyout" />
+<meta name="twitter:description" content="PDF/SOP to SCORM 1.2/2004 HTML5 source code tested on SCORM Cloud with WCAG 2.1 AA keyboard access &amp; captions. Zero Articulate 360 annual seat fees." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Past Light Accessible HTML5 SCORM 1.2 & 2004 Courseware Engineering",
+  "provider": { "@type": "Organization", "name": "Past Light", "url": "https://pastlight.dev/" },
+  "url": "https://pastlight.dev/scorm-training.html",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "1290",
+    "highPrice": "2990",
+    "priceCurrency": "USD"
+  },
+  "description": "Custom WCAG 2.1/2.2 AA accessible HTML5/JS SCORM 1.2 and SCORM 2004 interactive training packages tested on SCORM Cloud with full editable JSON/HTML5 source code transfer."
+}
+</script>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--ink);
+    color: var(--surface);
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    z-index: 99;
+    border-left: 3px solid var(--accent);
+  }
+  .skip-link:focus { left: 16px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 30px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before { content: ""; width: 3px; height: 14px; background: var(--accent); border-radius: 1px; }
+  nav { display: flex; align-items: center; gap: 10px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch { width: 1px; height: 10px; background: var(--blue-notch); transform: skewX(-16deg); pointer-events: none; }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch { display: inline-flex; background: var(--trough); border-radius: 4px; padding: 2px; gap: 2px; user-select: none; }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active { background: var(--surface); color: var(--ink); border-bottom-color: var(--accent); border-radius: 3px 3px 0 0; font-weight: 600; }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--blue-axis); pointer-events: none; }
+  .caliper-horizon::before, .caliper-horizon::after { content: ""; position: absolute; top: -2px; width: 1px; height: 5px; background: var(--blue-tick); }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin { position: absolute; left: 0; top: -0.5px; width: 22px; height: 2px; background: var(--blue-tick); }
+  .kicker { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; user-select: none; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.26; margin-bottom: 12px; max-width: 860px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 790px; margin-bottom: 20px; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 9px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 24px 26px 26px;
+    margin-bottom: 22px;
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider { display: flex; align-items: flex-end; height: 8px; margin: 0 0 16px; user-select: none; pointer-events: none; }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%); }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .scorm-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .slide-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; user-select: none; }
+  .slide-tab {
+    appearance: none;
+    background: var(--trough);
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px 4px 0 0;
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 105ms var(--ease), border-color 105ms var(--ease), background-color 105ms var(--ease);
+  }
+  .slide-tab:hover { color: var(--ink); }
+  .slide-tab.active { background: var(--bg); color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  .proto-toggle { display: inline-flex; background: var(--trough); border-radius: 4px; padding: 2px; gap: 2px; user-select: none; }
+  .proto-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 4px 9px;
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .proto-btn.active { background: var(--surface); color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; border-radius: 3px 3px 0 0; }
+  .scorm-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 18px; align-items: start; }
+  .course-stage { background: var(--trough); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .progress-rail { width: 100%; height: 4px; background: var(--hairline); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); width: 33%; transition: width 165ms var(--ease); }
+  .slide-panel[hidden] { display: none; }
+  .slide-kicker { font-family: var(--mono); font-size: 11px; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+  .sop-cards { display: grid; gap: 10px; margin: 12px 0; }
+  .sop-btn {
+    appearance: none;
+    text-align: left;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-left: 2.5px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 120ms var(--ease);
+  }
+  .sop-btn:hover { border-left-color: var(--accent); }
+  .sop-btn.checked { border-left-color: var(--accent); }
+  .sop-btn strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+  .sop-btn span { display: block; font-size: 12.5px; color: var(--muted); }
+  .sop-badge { font-family: var(--mono); font-size: 11px; color: var(--muted); flex-shrink: 0; padding-top: 2px; }
+  .sop-btn.checked .sop-badge { color: var(--accent); font-weight: 700; }
+  .branch-options { display: grid; gap: 9px; margin: 12px 0; }
+  .branch-btn {
+    appearance: none;
+    text-align: left;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-left: 2.5px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 11px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 120ms var(--ease);
+  }
+  .branch-btn:hover { border-left-color: var(--accent); }
+  .branch-btn.selected { border-left-color: var(--accent); font-weight: 600; }
+  .feedback-box {
+    background: var(--surface);
+    border-left: 2.5px solid var(--blue-tick);
+    border-radius: 0 5px 5px 0;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    margin-top: 10px;
+  }
+  .feedback-box.alert { border-left-color: var(--accent); }
+  .feedback-box[hidden] { display: none; }
+  .quiz-q { background: var(--surface); border-radius: 5px; padding: 12px 14px; margin-bottom: 10px; }
+  .quiz-q legend { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .quiz-fieldset { border: 0; display: grid; gap: 7px; }
+  .quiz-opt { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+  .quiz-opt input { accent-color: var(--accent); margin-top: 3px; flex: 0 0 15px; }
+  .slide-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--hairline); }
+  .caption-drawer {
+    background: var(--surface);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 13px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .caption-drawer[hidden] { display: none; }
+  .telemetry-panel { background: var(--trough); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .telemetry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .telemetry-head strong { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .cmi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cmi-cell { background: var(--surface); border-radius: 5px; padding: 9px 11px; min-width: 0; }
+  .cmi-cell.focus { border-left: 2.5px solid var(--accent); border-radius: 0 5px 5px 0; }
+  .cmi-key { font-family: var(--mono); font-size: 10px; color: var(--subtle); word-break: break-all; }
+  .cmi-val { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px; word-break: break-word; }
+  .api-log {
+    background: var(--surface);
+    border-left: 2px solid var(--blue-tick);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-height: 196px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    user-select: text;
+  }
+  .telemetry-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .fact { padding: 13px 15px 14px; background: var(--surface); border-radius: 6px; box-shadow: var(--shadow-lift); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .fact::before { content: ""; display: block; width: 16px; height: 2px; background: var(--blue-tick); margin-bottom: 8px; }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .plan { background: var(--trough); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .plan.featured { background: var(--bg); border-left: 2.5px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .plan-name { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; }
+  .plan-price span { font-size: 12px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    padding: 2px 0;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .disclosure-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .disclosure-band strong { color: var(--ink); }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 9px 11px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 84px; font-family: var(--mono); font-size: 12px; }
+  .auth-box { background: var(--trough); border-left: 2.5px solid var(--accent); border-radius: 0 6px 6px 0; padding: 12px 14px; margin: 10px 0 14px; }
+  .check-item { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; user-select: none; }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; flex: 0 0 15px; }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 8px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre { background: var(--trough); border-left: 2px solid var(--ink-line); border-radius: 0 6px 6px 0; padding: 12px 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; color: var(--muted); user-select: text; }
+  footer { position: relative; margin-top: 34px; padding-top: 18px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; user-select: none; }
+  @media (max-width: 780px) {
+    .wrap { padding: 24px 14px 56px; }
+    .sheet { padding: 18px 16px 20px; }
+    h1 { font-size: 23px; }
+    .scorm-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#live-scorm" data-en>Skip to playable SCORM module</a>
+  <a class="skip-link" href="#live-scorm" data-zh>跳转到可交互 SCORM 课件演练</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav aria-label="Primary navigation">
+        <a href="./"><span data-en>Home</span><span data-zh>首页</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./scorm-training.html"><span data-en>SCORM Courses</span><span data-zh>SCORM 课件</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./roi-calculator.html"><span data-en>ROI Calculator</span><span data-zh>ROI 计算器</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./interactive-demo.html"><span data-en>Interactive Demos</span><span data-zh>交互沙盒</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-accessibility.html">PDF/UA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-check.html"><span data-en>PDF Check</span><span data-zh>PDF 体检</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>Past Light Corporate L&amp;D Engineering · Zero-Subscription Accessible HTML5 SCORM 1.2 &amp; 2004 Buyout</div>
+    <div class="kicker" data-zh>Past Light 企业培训工程线 · 零订阅无障碍 HTML5 SCORM 1.2 / 2004 互动课件买断</div>
+
+    <h1 data-en>Turn static SOP PDFs into accessible HTML5 SCORM 1.2 &amp; 2004 courses — own the clean source code forever with zero $1,400/yr Articulate lock-in.</h1>
+    <h1 data-zh>把枯燥的 SOP / 安全规范 PDF 升级为 WCAG 2.1 AA 无障碍 HTML5 SCORM 互动课件，100% 移交源码，永久告别每年 $1,400 的 Articulate 订阅绑架。</h1>
+
+    <p class="lead" data-en>Built for manufacturing plants, logistics fleets, multi-unit franchises, industrial distributors, and HR/L&amp;D teams running TalentLMS, Docebo, Moodle, Absorb, or Cornerstone. Every ZIP package ships WCAG 2.1/2.2 AA keyboard navigation, synced captions, editable JSON copy files, and SCORM Cloud completion verification.</p>
+    <p class="lead" data-zh>专为制造工厂、物流车队、连锁加盟总部及企业培训团队打造，开箱兼容 TalentLMS、Docebo、Moodle、Absorb 与 Cornerstone。全套附带 WCAG 2.1/2.2 AA 键盘无障碍、同步字幕、改字即重打包的 JSON 源码及 SCORM Cloud 完课回传验证。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#live-scorm" data-en>Play Live 3-Slide SCORM Module &amp; API Telemetry →</a>
+      <a class="btn-primary" href="#live-scorm" data-zh>在线试玩 3 页仓储安全 SCORM 课件与实时 API 遥测 →</a>
+      <a class="btn-secondary" href="#pricing" data-en>Transparent Buyout Pricing ($1,290–$2,990)</a>
+      <a class="btn-secondary" href="#pricing" data-zh>查看一次买断报价（$1,290–$2,990）</a>
+    </div>
+
+    <main id="live-scorm" class="sheet">
+      <div class="sheet-head">
+        <h2 data-en>Live Playable Mini-Module — Warehouse Safety SOP + Real-Time SCORM Runtime Inspector</h2>
+        <h2 data-zh>可运行样板课件 — 仓储安全 SOP 互动演练 + 实时 SCORM API 遥测台</h2>
+        <span class="meta" data-en>Keyboard Tab / Arrow Accessible · Live window.API &amp; API_1484_11 Shim</span>
+        <span class="meta" data-zh>全键盘 Tab/方向键无障碍 · 真实挂载 SCORM 1.2 / 2004 运行时接口</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="scorm-topbar">
+        <div class="slide-tabs" role="tablist" aria-label="Course Slides">
+          <button type="button" class="slide-tab active" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-slide="1"><span data-en>01 · Forklift Zone SOP</span><span data-zh>01 · 叉车隔离区 SOP</span></button>
+          <button type="button" class="slide-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-slide="2"><span data-en>02 · Spill Decision Tree</span><span data-zh>02 · 泄漏应急分支</span></button>
+          <button type="button" class="slide-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-slide="3"><span data-en>03 · Scored Quiz (80%)</span><span data-zh>03 · 计分考核 (80%及格)</span></button>
+        </div>
+        <div class="proto-toggle" role="group" aria-label="SCORM standard">
+          <button type="button" class="proto-btn active" id="proto12" data-proto="1.2">SCORM 1.2</button>
+          <button type="button" class="proto-btn" id="proto2004" data-proto="2004">SCORM 2004</button>
+        </div>
+      </div>
+
+      <div class="scorm-grid">
+        <div class="course-stage">
+          <div class="progress-rail" aria-label="Course completion progress"><div class="progress-fill" id="progressFill"></div></div>
+
+          <section class="slide-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <div class="slide-kicker" data-en>SLIDE 1 OF 3 · INTERACTIVE PRE-SHIFT CHECKLIST</div>
+            <div class="slide-kicker" data-zh>第 1 / 3 页 · 班前安全核验互动卡</div>
+            <h3 data-en>Verify all 3 forklift pedestrian exclusion protocols before entering Aisle B:</h3>
+            <h3 data-zh>进入 B 区通道前，点击核验全部 3 项叉车人车分流安全规程：</h3>
+            <div class="sop-cards">
+              <button type="button" class="sop-btn" data-sop="buffer" aria-pressed="false">
+                <div>
+                  <strong data-en>1. Enforce the 3-Meter (10 ft) Pedestrian Halo</strong>
+                  <strong data-zh>1. 严守 3 米（10 英尺）行人安全隔离半径</strong>
+                  <span data-en>Never approach a moving forklift until the operator lowers forks to floor and signals eye contact.</span>
+                  <span data-zh>叉车未彻底停稳落叉并与驾驶员眼神确认前，严禁进入 3 米隔离区。</span>
+                </div>
+                <span class="sop-badge" data-badge-for="buffer">VERIFY</span>
+              </button>
+              <button type="button" class="sop-btn" data-sop="horn" aria-pressed="false">
+                <div>
+                  <strong data-en>2. Sound Horn &amp; Drop to 5 km/h at Blind Intersections</strong>
+                  <strong data-zh>2. 盲区交叉口鸣笛示警并降速至 5 km/h</strong>
+                  <span data-en>Check convex overhead mirrors before crossing racking intersections or cold-room curtains.</span>
+                  <span data-zh>通过货架盲区或冷库门帘前必须鸣笛并确认顶部广角镜无人通过。</span>
+                </div>
+                <span class="sop-badge" data-badge-for="horn">VERIFY</span>
+              </button>
+              <button type="button" class="sop-btn" data-sop="dock" aria-pressed="false">
+                <div>
+                  <strong data-en>3. Confirm Green Dock-Lock Interlock Before Trailer Entry</strong>
+                  <strong data-zh>3. 进厢作业前确认装卸月台绿灯锁止状态</strong>
+                  <span data-en>Verify wheel chocks and dock-lock green status before driving across dock leveler plates.</span>
+                  <span data-zh>核对车轮止动块与月台锁止绿灯信号，防止作业期间挂车提前驶离。</span>
+                </div>
+                <span class="sop-badge" data-badge-for="dock">VERIFY</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="slide-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <div class="slide-kicker" data-en>SLIDE 2 OF 3 · BRANCHING SCENARIO DECISION</div>
+            <div class="slide-kicker" data-zh>第 2 / 3 页 · 情境分支应急决策</div>
+            <h3 data-en>Scenario: A pallet jack clips an unlabeled 20L chemical drum near Dock 4, leaking liquid toward a floor drain. What is your FIRST action?</h3>
+            <h3 data-zh>情景：4 号月台旁液压托盘车撞破一只无标签 20L 液体桶，渗液正流向地漏。你的第一步动作是？</h3>
+            <div class="branch-options">
+              <button type="button" class="branch-btn" data-branch="wrong-mop" data-en>A. Grab warehouse paper towels and wash the spill down the drain with water.</button>
+              <button type="button" class="branch-btn" data-branch="wrong-mop" data-zh>A. 拿普通抹布擦拭，并直接用水将渗液冲入地漏。</button>
+              <button type="button" class="branch-btn" data-branch="correct-isolate" data-en>B. Clear personnel upwind, deploy drain blocker/spill berm if safe, and alert EHS supervisor with container location.</button>
+              <button type="button" class="branch-btn" data-branch="correct-isolate" data-zh>B. 立即向上风向疏散人员，在安全距离用防渗堤堵住地漏，并第一时间上报 EHS 主管与具体位置。</button>
+              <button type="button" class="branch-btn" data-branch="wrong-smell" data-en>C. Open the drum cap to smell the liquid and identify whether it is hazardous.</button>
+              <button type="button" class="branch-btn" data-branch="wrong-smell" data-zh>C. 打开桶盖凑近闻气味，先判断是不是危险化学品。</button>
+            </div>
+            <div class="feedback-box" id="branchFeedback" role="status" aria-live="polite" hidden></div>
+          </section>
+
+          <section class="slide-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <div class="slide-kicker" data-en>SLIDE 3 OF 3 · SCORED KNOWLEDGE CHECK (PASSING SCORE: 80%)</div>
+            <div class="slide-kicker" data-zh>第 3 / 3 页 · 计分考核（80 分通过并回传 LMS）</div>
+            <div class="quiz-q">
+              <fieldset class="quiz-fieldset">
+                <legend data-en>Q1. When may a pedestrian step inside the 3-meter forklift exclusion halo?</legend>
+                <legend data-zh>Q1. 行人何时才可进入叉车 3 米安全隔离半径？</legend>
+                <label class="quiz-opt"><input type="radio" name="q1" value="a" /><span data-en>Whenever the forklift slows below 5 km/h</span><span data-zh>只要叉车减速到 5 km/h 以下即可</span></label>
+                <label class="quiz-opt"><input type="radio" name="q1" value="b" /><span data-en>Only after forks are lowered to the floor, vehicle is stopped, and operator confirms eye contact</span><span data-zh>必须等叉车停稳、货叉落地且与驾驶员完成眼神确认后</span></label>
+                <label class="quiz-opt"><input type="radio" name="q1" value="c" /><span data-en>When wearing a high-visibility vest in a wide aisle</span><span data-zh>宽通道中只要穿了反光背心即可</span></label>
+              </fieldset>
+            </div>
+            <div class="quiz-q">
+              <fieldset class="quiz-fieldset">
+                <legend data-en>Q2. Which response is mandatory for an unlabeled leaking drum near a floor drain?</legend>
+                <legend data-zh>Q2. 面对靠近地漏的无标签渗漏桶，哪项操作是规范要求？</legend>
+                <label class="quiz-opt"><input type="radio" name="q2" value="a" /><span data-en>Flush immediately with water to dilute</span><span data-zh>立刻大量冲水稀释排入下水道</span></label>
+                <label class="quiz-opt"><input type="radio" name="q2" value="b" /><span data-en>Clear upwind, protect the floor drain safely, and escalate to EHS</span><span data-zh>上风向撤离人员、安全封堵地漏并立即上报 EHS</span></label>
+                <label class="quiz-opt"><input type="radio" name="q2" value="c" /><span data-en>Wait until shift end and note it on the handover clipboard</span><span data-zh>等换班时写在交接记录板上即可</span></label>
+              </fieldset>
+            </div>
+            <button type="button" class="btn-primary" id="submitQuizBtn"><span data-en>Submit Quiz &amp; Commit Score to SCORM API →</span><span data-zh>提交考核并回传分数至 SCORM 接口 →</span></button>
+            <div class="feedback-box" id="quizFeedback" role="status" aria-live="polite" hidden></div>
+          </section>
+
+          <div class="caption-drawer" id="captionDrawer" hidden></div>
+
+          <div class="slide-nav">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn-secondary" id="prevSlideBtn"><span data-en>← Prev</span><span data-zh>← 上一页</span></button>
+              <button type="button" class="btn-secondary" id="nextSlideBtn"><span data-en>Next →</span><span data-zh>下一页 →</span></button>
+              <button type="button" class="btn-secondary" id="toggleCaptionsBtn"><span data-en>CC Transcript</span><span data-zh>字幕脚本</span></button>
+            </div>
+            <span class="meta" id="slideCounter">Slide 1 / 3 · SOP 0/3</span>
+          </div>
+        </div>
+
+        <aside class="telemetry-panel" aria-label="Live SCORM Runtime API Telemetry Inspector">
+          <div class="telemetry-head">
+            <strong id="protoHeading">SCORM 1.2 Runtime API Telemetry</strong>
+            <span class="meta" id="apiStateBadge">Initialized</span>
+          </div>
+          <div class="cmi-grid">
+            <div class="cmi-cell focus">
+              <div class="cmi-key" id="kStatus">cmi.core.lesson_status</div>
+              <div class="cmi-val" id="vStatus">incomplete</div>
+            </div>
+            <div class="cmi-cell">
+              <div class="cmi-key" id="kScore">cmi.core.score.raw</div>
+              <div class="cmi-val" id="vScore">0</div>
+            </div>
+            <div class="cmi-cell">
+              <div class="cmi-key" id="kTime">cmi.core.session_time</div>
+              <div class="cmi-val" id="vTime">00:00:00</div>
+            </div>
+            <div class="cmi-cell">
+              <div class="cmi-key" id="kLoc">cmi.core.lesson_location</div>
+              <div class="cmi-val" id="vLoc">slide-1</div>
+            </div>
+          </div>
+          <div class="api-log" id="apiLog" aria-live="polite"></div>
+          <div class="telemetry-actions">
+            <button type="button" class="btn-secondary" id="resetScormBtn"><span data-en>Reset Session</span><span data-zh>重置模拟会话</span></button>
+            <button type="button" class="btn-secondary" id="downloadManifestBtn"><span data-en>Download imsmanifest.xml ↓</span><span data-zh>下载 SCORM 清单 XML ↓</span></button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div class="facts">
+      <div class="fact"><strong data-en>Zero $1,400/yr Lock-In</strong><strong data-zh>永久免交 $1,400/年软件税</strong><span data-en>Edit copy in JSON &amp; re-zip free</span><span data-zh>改字只需改 JSON 重新打包</span></div>
+      <div class="fact"><strong data-en>SCORM Cloud Tested</strong><strong data-zh>SCORM Cloud 真沙箱验收</strong><span data-en>Verified 1.2 &amp; 2004 score commit</span><span data-zh>完课率、分数与时长实测回传</span></div>
+      <div class="fact"><strong data-en>WCAG 2.1/2.2 AA Native</strong><strong data-zh>原生无障碍与字幕达标</strong><span data-en>Keyboard Tab, ARIA &amp; .vtt captions</span><span data-zh>键盘聚焦、读屏语义与同步字幕</span></div>
+      <div class="fact"><strong data-en>5–7 Day Turnaround</strong><strong data-zh>5–7 天极速交付</strong><span data-en>vs $12k–$25k 10-week agencies</span><span data-zh>对比传统课件机构 $12k+ / 10 周</span></div>
+    </div>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>Transparent Courseware Buyout Pricing (USD)</h2>
+        <h2 data-zh>透明课件买断报价（含全套 HTML5 / JSON 源码 + SCORM ZIP）</h2>
+        <span class="meta" data-en>Compatible with TalentLMS, Docebo, Moodle, Absorb, Cornerstone &amp; Canvas</span>
+        <span class="meta" data-zh>开箱兼容 TalentLMS / Docebo / Moodle / Absorb / Cornerstone，支持美元或人民币结算</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <div>
+            <div class="plan-name" data-en>TIER 01 · CORE SOP MODULE</div>
+            <div class="plan-name" data-zh>档位 1 · 标准 SOP 互动课件</div>
+            <div class="plan-price">$1,290<span> · 5 days</span></div>
+            <ul>
+              <li data-en>15–20 minute single-language HTML5 SCORM 1.2 or 2004 module</li>
+              <li data-zh>15–20 分钟单语互动课件（支持 SCORM 1.2 或 2004 封装）</li>
+              <li data-en>Interactive checklists, step accordions &amp; scored final quiz</li>
+              <li data-zh>交互式步骤核验卡、点击展开流程与计分结业测验</li>
+              <li data-en>WCAG 2.1 AA keyboard navigation + SCORM Cloud verification log</li>
+              <li data-zh>WCAG 2.1 AA 全键盘无障碍 + SCORM Cloud 完课测试日志</li>
+              <li data-en>100% clean HTML5/JS/JSON source buyout (zero annual seat fee)</li>
+              <li data-zh>100% 移交纯净 HTML5/JS/JSON 源码（永久零年费）</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="core-1290"><span data-en>Select Core Module ($1,290) →</span><span data-zh>选择标准互动课件（$1,290）→</span></button>
+        </div>
+
+        <div class="plan featured">
+          <div>
+            <div class="plan-name" data-en>TIER 02 · INTERACTIVE COMPLIANCE COURSE</div>
+            <div class="plan-name" data-zh>档位 2 · 情境分支 + 配音合规课件（主力）</div>
+            <div class="plan-price">$1,990<span> · 7 days · most chosen</span></div>
+            <ul>
+              <li data-en>25–35 minute course with branching scenarios &amp; mastery tracking</li>
+              <li data-zh>25–35 分钟含情境分支决策演练与分项交互跟踪课件</li>
+              <li data-en>Mastered commercial voiceover + synced WebVTT closed captions</li>
+              <li data-zh>商用级英文配音 + 同步 WebVTT 隐藏字幕与全文脚本抽屉</li>
+              <li data-en>2 custom 60fps animated workflow explainers embedded offline</li>
+              <li data-zh>内嵌 2 段 60 帧关键操作步骤离线动画（零外链加载）</li>
+              <li data-en>Dual SCORM 1.2 + SCORM 2004 ZIPs tested on SCORM Cloud</li>
+              <li data-zh>同步交付 SCORM 1.2 与 2004 双版本 ZIP 并通过沙箱验收</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="compliance-1990"><span data-en>Select Compliance Course ($1,990) →</span><span data-zh>选择合规分支课件（$1,990）→</span></button>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="plan-name" data-en>TIER 03 · BILINGUAL + FULL ACCESSIBILITY</div>
+            <div class="plan-name" data-zh>档位 3 · 双语配音 + 完整无障碍旗舰课</div>
+            <div class="plan-price">$2,990<span> · 7–10 days</span></div>
+            <ul>
+              <li data-en>30–45 minute dual-language package (EN + ES, ZH, or FR)</li>
+              <li data-zh>30–45 分钟完整双语版本（英+西、英+中或英+法一键切换）</li>
+              <li data-en>Dual mastered voiceover tracks + bilingual .vtt caption packs</li>
+              <li data-zh>双语商业配音母带 + 对应双语同步字幕与屏幕阅读器适配</li>
+              <li data-en>Full WCAG 2.2 AA / Section 508 engineering verification checklist</li>
+              <li data-zh>交付完整 WCAG 2.2 AA / Section 508 无障碍工程复核清单</li>
+              <li data-en>Editable JSON localization bundle + 2 structured revision rounds</li>
+              <li data-zh>交付可自助改字的 JSON 多语种源码包 + 含 2 轮集中修改</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="bilingual-2990"><span data-en>Select Bilingual Suite ($2,990) →</span><span data-zh>选择双语旗舰课件（$2,990）→</span></button>
+        </div>
+      </div>
+
+      <div class="disclosure-band">
+        <strong data-en>Honest Source &amp; Regulatory Disclosure:</strong>
+        <strong data-zh>坦诚交付与合规划界声明：</strong>
+        <span data-en>Delivers clean self-hosted HTML5/JS/JSON SCORM 1.2 &amp; 2004 ZIP source code tested on SCORM Cloud — NOT proprietary Articulate Storyline <code>.story</code> project files. Engineering and interactive packaging only; client subject-matter experts (SMEs) review and approve all OSHA, HR, safety, or regulatory content accuracy prior to employee rollout.</span>
+        <span data-zh>本项目交付通过 SCORM Cloud 验收的纯净自托管 HTML5/JS/JSON 源码与标准 SCORM ZIP 安装包（无需续费 Articulate 即可自行改字重打包），不交付 Articulate Storyline 私有 <code>.story</code> 工程文件。我方仅负责教学交互工程与 SCORM 封装，涉及 OSHA、HR、安全或行业法规的内容准确性须由客户方业务专家（SME）审核终签。</span>
+      </div>
+    </section>
+
+    <section class="sheet" id="intake-form">
+      <div class="sheet-head">
+        <h2 data-en>Request a Free 3-Slide Sample Outline &amp; SCORM Build Quote</h2>
+        <h2 data-zh>提交现有 SOP / 培训手册概况，24 小时内获取互动改写方案与报价</h2>
+        <span class="meta" data-en>24h turnaround · Zero Articulate subscription · Public/non-sensitive SOPs</span>
+        <span class="meta" data-zh>24 小时内回复 · 源码买断 · 仅受理非涉密公开/企业常规培训资料</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <form id="scormForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="targetUrl"><span data-en>Company Website or SOP Reference URL *</span><span data-zh>企业官网或公开培训资料链接 *</span></label>
+            <input type="text" id="targetUrl" required placeholder="https://yourcompany.com/training" />
+          </div>
+          <div class="field">
+            <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>联系邮箱或微信号 *</span></label>
+            <input type="text" id="contactEmail" required placeholder="ld-lead@yourcompany.com or WeChat ID" />
+          </div>
+          <div class="field">
+            <label for="tierSelect"><span data-en>Courseware Package</span><span data-zh>意向课件档位</span></label>
+            <select id="tierSelect">
+              <option value="core-1290">Core 15–20m HTML5 SCORM Module ($1,290 · 5 days)</option>
+              <option value="compliance-1990" selected>Interactive Compliance + VO + Captions ($1,990 · 7 days)</option>
+              <option value="bilingual-2990">Bilingual (EN+ES/ZH/FR) + Full WCAG 2.2 AA ($2,990 · 7–10 days)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lmsSelect"><span data-en>Target LMS &amp; SCORM Standard</span><span data-zh>目标 LMS 与 SCORM 版本</span></label>
+            <select id="lmsSelect">
+              <option value="scorm-1.2-talentlms">SCORM 1.2 (TalentLMS / Moodle / Absorb)</option>
+              <option value="scorm-2004-docebo">SCORM 2004 4th Ed. (Docebo / Cornerstone)</option>
+              <option value="dual-1.2-2004" selected>Dual SCORM 1.2 + SCORM 2004 Packages</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notesField"><span data-en>Source Material &amp; Languages (page count, target seat time, languages)</span><span data-zh>原始手册概况与语种要求（页数、目标学时、语种与考核要求）</span></label>
+            <textarea id="notesField" placeholder="e.g. 38-page warehouse forklift &amp; dock SOP PDF; need 25-min interactive SCORM 1.2 course in English + Spanish for TalentLMS."></textarea>
+          </div>
+        </div>
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="authConfirm" required />
+            <span data-en>I confirm our team owns/authorizes the training material (zero PII/HIPAA/ITAR), understands deliverables are clean HTML5/JS SCORM source ZIPs (not .story files), and that our SME reviews all regulatory accuracy.</span>
+            <span data-zh>本人确认我方合法持有培训素材授权（不含 PII/HIPAA/ITAR 涉敏数据），知悉交付物为纯净 HTML5/JS SCORM 源码包（非 .story 文件），且法规内容准确性由我方业务专家审核确认。</span>
+          </label>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary"><span data-en>Submit SCORM Course Brief →</span><span data-zh>提交 SCORM 课件定制需求 →</span></button>
+          <button type="button" class="btn-secondary" id="copyRequestBtn"><span data-en>Copy Structured Brief</span><span data-zh>一键复制需求单</span></button>
+        </div>
+        <div class="preview-label" data-en>Live Structured Intake Payload Preview (Zero Third-Party Trackers)</div>
+        <div class="preview-label" data-zh>结构化需求单实时预览（零第三方追踪脚本）</div>
+        <pre class="preview-pre" id="requestPreview"></pre>
+      </form>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span data-en>Past Light · Accessible HTML5 SCORM 1.2 &amp; 2004 Courseware Engineering</span>
+      <span data-zh>Past Light · 零订阅无障碍 HTML5 SCORM 1.2 / 2004 课件工程</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./roi-calculator.html">ROI Calculator</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./interactive-demo.html">Interactive Demos</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./pdf-accessibility.html">PDF/UA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var proto12 = document.getElementById("proto12");
+  var proto2004 = document.getElementById("proto2004");
+  var protoHeading = document.getElementById("protoHeading");
+  var apiStateBadge = document.getElementById("apiStateBadge");
+  var kStatus = document.getElementById("kStatus");
+  var kScore = document.getElementById("kScore");
+  var kTime = document.getElementById("kTime");
+  var kLoc = document.getElementById("kLoc");
+  var vStatus = document.getElementById("vStatus");
+  var vScore = document.getElementById("vScore");
+  var vTime = document.getElementById("vTime");
+  var vLoc = document.getElementById("vLoc");
+  var apiLog = document.getElementById("apiLog");
+  var progressFill = document.getElementById("progressFill");
+  var slideCounter = document.getElementById("slideCounter");
+  var branchFeedback = document.getElementById("branchFeedback");
+  var quizFeedback = document.getElementById("quizFeedback");
+  var captionDrawer = document.getElementById("captionDrawer");
+  var prevSlideBtn = document.getElementById("prevSlideBtn");
+  var nextSlideBtn = document.getElementById("nextSlideBtn");
+  var toggleCaptionsBtn = document.getElementById("toggleCaptionsBtn");
+  var submitQuizBtn = document.getElementById("submitQuizBtn");
+  var resetScormBtn = document.getElementById("resetScormBtn");
+  var downloadManifestBtn = document.getElementById("downloadManifestBtn");
+  var form = document.getElementById("scormForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var lmsSelect = document.getElementById("lmsSelect");
+  var notesField = document.getElementById("notesField");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var requestPreview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+
+  var CAPTIONS = {
+    1: {
+      en: "[CC · Slide 1] Before entering active forklift aisles, verify three mandatory rules: keep a 3-meter pedestrian halo until forks touch the floor and eye contact is confirmed, sound the horn at blind racking intersections, and verify the green dock-lock interlock before entering trailers.",
+      zh: "[字幕 · 第 1 页] 进入叉车作业通道前须核验三项强制规程：叉车落叉停稳并眼神确认前严守 3 米安全半径；盲区交叉口鸣笛降速至 5 km/h；进厢前核对月台绿灯锁止状态。"
+    },
+    2: {
+      en: "[CC · Slide 2] For any unlabeled leaking container near a floor drain, never flush with water or smell the container. Clear workers upwind, deploy a drain blocker or spill berm only from a safe distance, and notify your EHS supervisor immediately.",
+      zh: "[字幕 · 第 2 页] 遇到地漏旁无标签渗漏桶时，严禁冲水稀释或凑近闻味。立即向上风向疏散人员，在安全距离封堵地漏并第一时间上报 EHS 主管。"
+    },
+    3: {
+      en: "[CC · Slide 3] Complete the two-question mastery check. Scoring 80 percent or higher commits passed status and raw score directly to the LMS runtime API.",
+      zh: "[字幕 · 第 3 页] 完成两道掌握度考核题。得分达到 80 分及以上后，课件会向 LMS 运行时接口写入 passed 通过状态与原始成绩。"
+    }
+  };
+
+  var TIER_LABELS = {
+    "core-1290": { en: "Core 15–20m HTML5 SCORM Module ($1,290 · 5 days)", zh: "标准 15–20 分钟 HTML5 SCORM 互动课件（$1,290 · 5 天）" },
+    "compliance-1990": { en: "Interactive Compliance + VO + Captions ($1,990 · 7 days)", zh: "合规分支演练 + 商用配音 + 字幕课件（$1,990 · 7 天）" },
+    "bilingual-2990": { en: "Bilingual (EN+ES/ZH/FR) + Full WCAG 2.2 AA ($2,990 · 7–10 days)", zh: "双语配音 + 完整 WCAG 2.2 AA 旗舰课件（$2,990 · 7–10 天）" }
+  };
+
+  var proto = "1.2";
+  var currentSlide = 1;
+  var sopChecks = { buffer: false, horn: false, dock: false };
+  var branchDone = false;
+  var startEpoch = Date.now();
+  var logLines = [];
+  var cmi = {
+    lesson_status: "incomplete",
+    completion_status: "incomplete",
+    success_status: "unknown",
+    score_raw: 0,
+    location: "slide-1",
+    session_seconds: 0
+  };
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function fmtScorm12Time(sec) {
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    return pad2(h) + ":" + pad2(m) + ":" + pad2(s);
+  }
+  function fmtScorm2004Time(sec) {
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    return "PT" + h + "H" + m + "M" + s + "S";
+  }
+  function logCall(line) {
+    var ts = fmtScorm12Time(cmi.session_seconds);
+    logLines.push("[" + ts + "] " + line);
+    if (logLines.length > 40) logLines.shift();
+    apiLog.textContent = logLines.join("\n");
+    apiLog.scrollTop = apiLog.scrollHeight;
+  }
+
+  window.API = {
+    LMSInitialize: function () { logCall('LMSInitialize("") -> "true"'); return "true"; },
+    LMSSetValue: function (k, v) {
+      if (k === "cmi.core.lesson_status") cmi.lesson_status = String(v);
+      if (k === "cmi.core.score.raw") cmi.score_raw = Number(v);
+      if (k === "cmi.core.lesson_location") cmi.location = String(v);
+      logCall('LMSSetValue("' + k + '", "' + v + '") -> "true"');
+      renderTelemetry();
+      return "true";
+    },
+    LMSGetValue: function (k) {
+      if (k === "cmi.core.lesson_status") return cmi.lesson_status;
+      if (k === "cmi.core.score.raw") return String(cmi.score_raw);
+      if (k === "cmi.core.lesson_location") return cmi.location;
+      if (k === "cmi.core.session_time") return fmtScorm12Time(cmi.session_seconds);
+      return "";
+    },
+    LMSCommit: function () { logCall('LMSCommit("") -> "true"'); return "true"; },
+    LMSFinish: function () { logCall('LMSFinish("") -> "true"'); return "true"; },
+    LMSGetLastError: function () { return "0"; }
+  };
+
+  window.API_1484_11 = {
+    Initialize: function () { logCall('Initialize("") -> "true"'); return "true"; },
+    SetValue: function (k, v) {
+      if (k === "cmi.completion_status") cmi.completion_status = String(v);
+      if (k === "cmi.success_status") cmi.success_status = String(v);
+      if (k === "cmi.score.raw") cmi.score_raw = Number(v);
+      if (k === "cmi.location") cmi.location = String(v);
+      logCall('SetValue("' + k + '", "' + v + '") -> "true"');
+      renderTelemetry();
+      return "true";
+    },
+    GetValue: function (k) {
+      if (k === "cmi.completion_status") return cmi.completion_status;
+      if (k === "cmi.success_status") return cmi.success_status;
+      if (k === "cmi.score.raw") return String(cmi.score_raw);
+      if (k === "cmi.location") return cmi.location;
+      if (k === "cmi.session_time") return fmtScorm2004Time(cmi.session_seconds);
+      return "";
+    },
+    Commit: function () { logCall('Commit("") -> "true"'); return "true"; },
+    Terminate: function () { logCall('Terminate("") -> "true"'); return "true"; },
+    GetLastError: function () { return "0"; }
+  };
+
+  function scormSet(key12, key2004, val) {
+    if (proto === "1.2") {
+      window.API.LMSSetValue(key12, val);
+    } else {
+      window.API_1484_11.SetValue(key2004, val);
+    }
+  }
+  function scormCommit() {
+    if (proto === "1.2") {
+      window.API.LMSSetValue("cmi.core.session_time", fmtScorm12Time(cmi.session_seconds));
+      window.API.LMSCommit("");
+    } else {
+      window.API_1484_11.SetValue("cmi.session_time", fmtScorm2004Time(cmi.session_seconds));
+      window.API_1484_11.Commit("");
+    }
+  }
+  function renderTelemetry() {
+    var is12 = proto === "1.2";
+    protoHeading.textContent = is12 ? "SCORM 1.2 Runtime API Telemetry" : "SCORM 2004 (4th Ed.) API Telemetry";
+    kStatus.textContent = is12 ? "cmi.core.lesson_status" : "cmi.completion / success";
+    vStatus.textContent = is12 ? cmi.lesson_status : (cmi.completion_status + " / " + cmi.success_status);
+    kScore.textContent = is12 ? "cmi.core.score.raw" : "cmi.score.raw (scaled)";
+    vScore.textContent = is12 ? String(cmi.score_raw) : (cmi.score_raw + " (" + (cmi.score_raw / 100).toFixed(2) + ")");
+    kTime.textContent = is12 ? "cmi.core.session_time" : "cmi.session_time";
+    vTime.textContent = is12 ? fmtScorm12Time(cmi.session_seconds) : fmtScorm2004Time(cmi.session_seconds);
+    kLoc.textContent = is12 ? "cmi.core.lesson_location" : "cmi.location";
+    vLoc.textContent = cmi.location;
+  }
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function updateProgress() {
+    var checkedCount = (sopChecks.buffer ? 1 : 0) + (sopChecks.horn ? 1 : 0) + (sopChecks.dock ? 1 : 0);
+    var pct = Math.round(((currentSlide - 1) / 3) * 60 + (checkedCount / 3) * 20 + (branchDone ? 10 : 0) + (cmi.lesson_status === "passed" ? 10 : 0));
+    pct = Math.max(25, Math.min(100, pct));
+    progressFill.style.width = pct + "%";
+    slideCounter.textContent = (getLang() === "zh" ? "第 " + currentSlide + " / 3 页 · 核验 " : "Slide " + currentSlide + " / 3 · SOP ") + checkedCount + "/3";
+    captionDrawer.textContent = CAPTIONS[currentSlide][getLang()];
+  }
+  function goSlide(n, shouldFocusTab) {
+    currentSlide = Math.max(1, Math.min(3, n));
+    for (var i = 1; i <= 3; i++) {
+      var tab = document.getElementById("tab-" + i);
+      var panel = document.getElementById("panel-" + i);
+      var act = i === currentSlide;
+      tab.classList.toggle("active", act);
+      tab.setAttribute("aria-selected", act ? "true" : "false");
+      tab.setAttribute("tabindex", act ? "0" : "-1");
+      panel.hidden = !act;
+      if (act && shouldFocusTab) tab.focus();
+    }
+    scormSet("cmi.core.lesson_location", "cmi.location", "slide-" + currentSlide);
+    updateProgress();
+  }
+
+  document.querySelectorAll("[data-slide]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      goSlide(Number(tab.getAttribute("data-slide")), false);
+    });
+    tab.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight") { ev.preventDefault(); goSlide(currentSlide === 3 ? 1 : currentSlide + 1, true); }
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); goSlide(currentSlide === 1 ? 3 : currentSlide - 1, true); }
+    });
+  });
+
+  document.querySelectorAll("[data-sop]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-sop");
+      sopChecks[key] = !sopChecks[key];
+      btn.classList.toggle("checked", sopChecks[key]);
+      btn.setAttribute("aria-pressed", sopChecks[key] ? "true" : "false");
+      var badge = btn.querySelector("[data-badge-for]");
+      if (badge) badge.textContent = sopChecks[key] ? "CHECKED" : "VERIFY";
+      var done = (sopChecks.buffer ? 1 : 0) + (sopChecks.horn ? 1 : 0) + (sopChecks.dock ? 1 : 0);
+      logCall('Interaction("sop_' + key + '", "' + (sopChecks[key] ? "verified" : "unchecked") + '") · ' + done + '/3');
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll("[data-branch]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var choice = btn.getAttribute("data-branch");
+      document.querySelectorAll("[data-branch]").forEach(function (b) { b.classList.toggle("selected", b === btn); });
+      var zh = getLang() === "zh";
+      branchDone = true;
+      branchFeedback.hidden = false;
+      if (choice === "correct-isolate") {
+        branchFeedback.className = "feedback-box";
+        branchFeedback.textContent = zh
+          ? "判定正确：上风向撤离、安全封堵地漏并上报 EHS 可防止毒气吸入与污水管网污染。已写入交互遥测。"
+          : "Correct decision: Clearing upwind, protecting the floor drain safely, and escalating to EHS prevents inhalation hazards and stormwater contamination. Logged to SCORM interactions.";
+        logCall('LMSSetValue("cmi.interactions.0.result", "correct")');
+      } else {
+        branchFeedback.className = "feedback-box alert";
+        branchFeedback.textContent = zh
+          ? "高危误操作：严禁冲水或凑近闻味（部分化学品遇水放热/产毒气）。请改选 B 项安全隔离流程。"
+          : "Unsafe response: Never flush unknown chemicals into drains or inhale vapors. Select Option B to verify proper upwind containment.";
+        logCall('LMSSetValue("cmi.interactions.0.result", "wrong")');
+      }
+      updateProgress();
+    });
+  });
+
+  submitQuizBtn.addEventListener("click", function () {
+    var q1 = document.querySelector('input[name="q1"]:checked');
+    var q2 = document.querySelector('input[name="q2"]:checked');
+    var zh = getLang() === "zh";
+    if (!q1 || !q2) {
+      quizFeedback.hidden = false;
+      quizFeedback.className = "feedback-box alert";
+      quizFeedback.textContent = zh ? "请先完成全部 2 道考核题再提交分数。" : "Please answer both quiz questions before committing your score.";
+      return;
+    }
+    var correct = (q1.value === "b" ? 1 : 0) + (q2.value === "b" ? 1 : 0);
+    var score = correct * 50;
+    var passed = score >= 80;
+    cmi.score_raw = score;
+    cmi.lesson_status = passed ? "passed" : "failed";
+    cmi.completion_status = "completed";
+    cmi.success_status = passed ? "passed" : "failed";
+    if (proto === "1.2") {
+      window.API.LMSSetValue("cmi.core.score.min", "0");
+      window.API.LMSSetValue("cmi.core.score.max", "100");
+      window.API.LMSSetValue("cmi.core.score.raw", String(score));
+      window.API.LMSSetValue("cmi.core.lesson_status", cmi.lesson_status);
+      scormCommit();
+    } else {
+      window.API_1484_11.SetValue("cmi.score.raw", String(score));
+      window.API_1484_11.SetValue("cmi.score.scaled", (score / 100).toFixed(2));
+      window.API_1484_11.SetValue("cmi.completion_status", "completed");
+      window.API_1484_11.SetValue("cmi.success_status", cmi.success_status);
+      scormCommit();
+    }
+    apiStateBadge.textContent = passed ? "Committed · Passed" : "Committed · Retry";
+    quizFeedback.hidden = false;
+    quizFeedback.className = passed ? "feedback-box" : "feedback-box alert";
+    quizFeedback.textContent = passed
+      ? (zh ? "考核通过（" + score + "/100）！已向 LMS 提交 passed 状态与会话时长。" : "Mastery passed (" + score + "/100). Committed passed status, raw score, and session time to LMS runtime.")
+      : (zh ? "当前得分 " + score + "/100（未达 80 分及格线）。已回传 failed，可核对第 1–2 页后重测。" : "Score " + score + "/100 (below 80% threshold). Committed failed status — review Slides 1–2 and retry.");
+    updateProgress();
+    renderTelemetry();
+  });
+
+  function switchProto(next) {
+    proto = next === "2004" ? "2004" : "1.2";
+    proto12.classList.toggle("active", proto === "1.2");
+    proto2004.classList.toggle("active", proto === "2004");
+    if (proto === "1.2") {
+      window.API.LMSInitialize("");
+    } else {
+      window.API_1484_11.Initialize("");
+    }
+    renderTelemetry();
+  }
+  proto12.addEventListener("click", function () { switchProto("1.2"); });
+  proto2004.addEventListener("click", function () { switchProto("2004"); });
+  prevSlideBtn.addEventListener("click", function () { goSlide(currentSlide - 1, false); });
+  nextSlideBtn.addEventListener("click", function () { goSlide(currentSlide + 1, false); });
+  toggleCaptionsBtn.addEventListener("click", function () { captionDrawer.hidden = !captionDrawer.hidden; });
+
+  resetScormBtn.addEventListener("click", function () {
+    sopChecks = { buffer: false, horn: false, dock: false };
+    branchDone = false;
+    startEpoch = Date.now();
+    cmi = { lesson_status: "incomplete", completion_status: "incomplete", success_status: "unknown", score_raw: 0, location: "slide-1", session_seconds: 0 };
+    logLines = [];
+    document.querySelectorAll("[data-sop]").forEach(function (b) {
+      b.classList.remove("checked");
+      b.setAttribute("aria-pressed", "false");
+      var badge = b.querySelector("[data-badge-for]");
+      if (badge) badge.textContent = "VERIFY";
+    });
+    document.querySelectorAll("[data-branch]").forEach(function (b) { b.classList.remove("selected"); });
+    document.querySelectorAll('input[name="q1"], input[name="q2"]').forEach(function (r) { r.checked = false; });
+    branchFeedback.hidden = true;
+    quizFeedback.hidden = true;
+    apiStateBadge.textContent = "Initialized";
+    if (proto === "1.2") { window.API.LMSInitialize(""); } else { window.API_1484_11.Initialize(""); }
+    goSlide(1, false);
+    renderTelemetry();
+  });
+
+  downloadManifestBtn.addEventListener("click", function () {
+    var xml = proto === "1.2"
+      ? '<?xml version="1.0" encoding="UTF-8"?>\n<manifest identifier="com.pastlight.warehouse.sop.12" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2">\n  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>\n  <organizations default="org_1"><organization identifier="org_1"><title>Warehouse Safety SOP (Accessible HTML5)</title><item identifier="item_1" identifierref="res_1"><title>Forklift &amp; Spill SOP + Mastery Check</title><adlcp:masteryscore>80</adlcp:masteryscore></item></organization></organizations>\n  <resources><resource identifier="res_1" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/><file href="course-data.json"/></resource></resources>\n</manifest>\n'
+      : '<?xml version="1.0" encoding="UTF-8"?>\n<manifest identifier="com.pastlight.warehouse.sop.2004" version="1.0" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3">\n  <metadata><schema>ADL SCORM</schema><schemaversion>2004 4th Edition</schemaversion></metadata>\n  <organizations default="org_1"><organization identifier="org_1"><title>Warehouse Safety SOP (Accessible HTML5)</title><item identifier="item_1" identifierref="res_1"><title>Forklift &amp; Spill SOP + Mastery Check</title></item></organization></organizations>\n  <resources><resource identifier="res_1" type="webcontent" adlcp:scormType="sco" href="index.html"><file href="index.html"/><file href="course-data.json"/></resource></resources>\n</manifest>\n';
+    var blob = new Blob([xml], { type: "application/xml" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "imsmanifest-scorm-" + proto + ".xml";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    logCall('Exported imsmanifest-scorm-' + proto + '.xml (' + xml.length + ' bytes)');
+  });
+
+  setInterval(function () {
+    cmi.session_seconds = Math.floor((Date.now() - startEpoch) / 1000);
+    vTime.textContent = proto === "1.2" ? fmtScorm12Time(cmi.session_seconds) : fmtScorm2004Time(cmi.session_seconds);
+  }, 1000);
+
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncSelectOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://yourcompany.com/training（官网或资料地址）" : "https://yourcompany.com/training";
+    contactEmail.placeholder = zh ? "邮箱或微信号（例如 ld@company.com / wxid）" : "ld-lead@yourcompany.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "例如：38 页仓库叉车与安全 SOP PDF，需 25 分钟英西双语 SCORM 1.2 互动课件，上传 TalentLMS。"
+      : "e.g. 38-page warehouse forklift & dock SOP PDF; need 25-min interactive SCORM 1.2 course in English + Spanish for TalentLMS.";
+    document.title = zh
+      ? "Past Light 无障碍 HTML5 SCORM 1.2 / 2004 互动课件买断 — 告别 Articulate 年费"
+      : "Past Light Accessible HTML5 SCORM 1.2 & 2004 Courseware Buyout — Zero Articulate 360 Lock-In";
+  }
+  function buildNotes() {
+    var raw = notesField.value.trim();
+    return "[scorm-training-page] [lms:" + lmsSelect.value + "] " + (raw || "SOP to SCORM buyout inquiry");
+  }
+  function currentTierLabel() {
+    var cfg = TIER_LABELS[tierSelect.value];
+    return cfg ? cfg[getLang()] : tierSelect.value;
+  }
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim() || (zh ? "<官网或资料链接>" : "<company-or-sop-url>");
+    var cVal = contactEmail.value.trim() || (zh ? "<联系邮箱或微信号>" : "<email-or-wechat>");
+    if (zh) {
+      return [
+        "Past Light 无障碍 HTML5 SCORM 课件 — 定制需求单",
+        "=============================================",
+        "资料链接 : " + uVal,
+        "联系方式 : " + cVal,
+        "意向档位 : " + currentTierLabel(),
+        "目标 LMS : " + lmsSelect.value,
+        "合规确认 : " + (authConfirm.checked ? "已确认（HTML5/JS SCORM 源码交付，SME 审核法规内容）" : "待勾选确认"),
+        "补充说明 : " + buildNotes()
+      ].join("\n");
+    }
+    return [
+      "Past Light — Accessible HTML5 SCORM Courseware Brief",
+      "====================================================",
+      "Reference URL : " + uVal,
+      "Contact       : " + cVal,
+      "Package       : " + currentTierLabel(),
+      "Target LMS    : " + lmsSelect.value,
+      "Disclosure    : " + (authConfirm.checked ? "CONFIRMED (Clean HTML5/JS SCORM ZIP, not .story; client SME reviews compliance)" : "PENDING"),
+      "Notes         : " + buildNotes()
+    ].join("\n");
+  }
+  function renderRequestPreview() {
+    requestPreview.textContent = buildPayload();
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncSelectOptions();
+    syncPlaceholders();
+    updateProgress();
+    renderRequestPreview();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) { apply(); return; }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+  function validate() {
+    var zh = getLang() === "zh";
+    if (!targetUrl.value.trim() || targetUrl.value.trim().length < 4) {
+      statusMsg.textContent = zh ? "请填写有效的企业官网或培训资料链接。" : "Please enter your company website or SOP reference URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (!contactEmail.value.trim() || contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写有效的联系邮箱或微信号。" : "Please enter a work email or WeChat ID so we can reply.";
+      contactEmail.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认源码交付口径与法规内容由业务方审核声明。" : "Please confirm the HTML5 SCORM source disclosure and SME review notice before submitting.";
+      authConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderRequestPreview();
+      var sec = document.getElementById("intake-form");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderRequestPreview);
+  form.addEventListener("change", renderRequestPreview);
+
+  window.API.LMSInitialize("");
+  window.API.LMSSetValue("cmi.core.lesson_status", "incomplete");
+  window.API.LMSSetValue("cmi.core.lesson_location", "slide-1");
+  syncLangUI();
+  renderTelemetry();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[SCORM互动课件买断] 定制申请 — " : "[SCORM Courseware Buyout] Brief — ") + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交课件需求到 Past Light 边缘节点..." : "Submitting SCORM course brief to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "pdf-ua",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: buildNotes()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将 3 页互动改写大纲与报价发至 " + contactEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Your 3-slide sample outline & buyout schedule will arrive within 24h at " + contactEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh ? "在线接口暂忙，正在切换邮件通道（或点右侧一键复制）。" : "Direct intake busy — opening email fallback (or click Copy Structured Brief).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；若未弹出请复制发往 he2619522@gmail.com。" : "Network fallback — opening email client. If none opens, copy and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[SCORM互动课件买断] 定制申请 — " : "[SCORM Courseware Buyout] Brief — ") + targetUrl.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。" : "Structured brief copied — send directly to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

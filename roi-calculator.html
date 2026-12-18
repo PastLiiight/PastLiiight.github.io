@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light Self-Hosted B2B Interactive ROI &amp; Quote Calculators — Zero-Rent Buyout + CFO PDF Export</title>
+<meta name="description" content="One-time buyout self-hosted B2B interactive ROI &amp; quote calculators ($1,490–$3,500) with live multi-year SVG payback charts and 1-click browser-side branded Executive PDF Business Case export. Zero Outgrow/Calculoid monthly rent, 100% source code ownership, US agency wholesale $1,190–$1,990." />
+<link rel="canonical" href="https://pastlight.dev/roi-calculator.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='8' width='3' height='16' rx='1' fill='%23F0415E'/%3E%3Crect x='13' y='15' width='12' height='2' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Past Light — Self-Hosted B2B Interactive ROI Calculators + 1-Click CFO PDF Export" />
+<meta property="og:description" content="Try our live embedded Commercial 3PL / Industrial HVAC / SaaS Ops ROI Calculator right on this page and export a branded Executive PDF Business Case in 1 click with zero backend." />
+<meta property="og:url" content="https://pastlight.dev/roi-calculator.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Self-Hosted B2B ROI Calculator + CFO PDF Exporter — $1,490 Buyout" />
+<meta name="twitter:description" content="Replace $12k agencies and $500/mo calculator SaaS. Interactive multi-variable ROI engine + instant browser PDF business case export. Delivered in 72h." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Past Light Self-Hosted B2B Interactive ROI & Quote Calculator Engineering",
+  "provider": { "@type": "Organization", "name": "Past Light", "url": "https://pastlight.dev/" },
+  "url": "https://pastlight.dev/roi-calculator.html",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "1190",
+    "highPrice": "3500",
+    "priceCurrency": "USD"
+  },
+  "description": "Custom self-hosted HTML5/JS B2B ROI and quote calculators with live SVG payback visualization, instant browser-side branded Executive PDF business case generation, and CRM webhook integration."
+}
+</script>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 30px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before { content: ""; width: 3px; height: 14px; background: var(--accent); border-radius: 1px; }
+  nav { display: flex; align-items: center; gap: 10px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch { width: 1px; height: 10px; background: var(--blue-notch); transform: skewX(-16deg); pointer-events: none; }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch { display: inline-flex; background: var(--trough); border-radius: 4px; padding: 2px; gap: 2px; user-select: none; }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active { background: var(--surface); color: var(--ink); border-bottom-color: var(--accent); border-radius: 3px 3px 0 0; font-weight: 600; }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--blue-axis); pointer-events: none; }
+  .caliper-horizon::before, .caliper-horizon::after { content: ""; position: absolute; top: -2px; width: 1px; height: 5px; background: var(--blue-tick); }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin { position: absolute; left: 0; top: -0.5px; width: 22px; height: 2px; background: var(--blue-tick); }
+  .kicker { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; user-select: none; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.26; margin-bottom: 12px; max-width: 860px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 790px; margin-bottom: 20px; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 24px 26px 26px;
+    margin-bottom: 22px;
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider { display: flex; align-items: flex-end; height: 8px; margin: 0 0 16px; user-select: none; pointer-events: none; }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%); }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .preset-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; user-select: none; }
+  .preset-tab {
+    appearance: none;
+    background: var(--trough);
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px 4px 0 0;
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 105ms var(--ease), border-color 105ms var(--ease), background-color 105ms var(--ease);
+  }
+  .preset-tab:hover { color: var(--ink); }
+  .preset-tab.active { background: var(--bg); color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  .calc-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; align-items: start; }
+  .calc-inputs { background: var(--trough); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .slider-row { display: flex; flex-direction: column; gap: 6px; }
+  .slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+  .slider-head label { font-weight: 600; color: var(--ink); font-family: var(--sans); font-size: 13px; }
+  .slider-val { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); user-select: text; }
+  input[type="range"] {
+    width: 100%;
+    height: 4px;
+    appearance: none;
+    background: var(--ink-line);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--ink);
+    border-left: 3px solid var(--accent);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 2px;
+    background: var(--ink);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    cursor: pointer;
+  }
+  input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .slider-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--subtle); user-select: none; }
+  .calc-results { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi-card { background: var(--trough); border-radius: 6px; padding: 13px 14px; }
+  .kpi-card.focus { border-left: 2.5px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .kpi-card::before { content: ""; display: block; width: 16px; height: 2px; background: var(--blue-tick); margin-bottom: 6px; }
+  .kpi-card.focus::before { background: var(--accent); }
+  .kpi-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.02em; }
+  .kpi-num { font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--ink); line-height: 1.25; margin-top: 2px; word-break: break-word; }
+  .kpi-sub { font-family: var(--mono); font-size: 11px; color: var(--subtle); margin-top: 2px; }
+  .chart-stage { background: var(--trough); border-radius: 6px; padding: 14px 14px 12px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chart-title { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink); }
+  .chart-legend { display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); user-select: none; }
+  .lg-dot { display: inline-block; width: 8px; height: 8px; margin-right: 4px; vertical-align: middle; }
+  .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .export-bar {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .export-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .export-meta strong { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
+  .export-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .exec-preview {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 15px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-top: 4px;
+    user-select: text;
+  }
+  .exec-preview[hidden] { display: none; }
+  .pdf-status { font-family: var(--mono); font-size: 11.5px; color: var(--accent); min-height: 16px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .fact { padding: 13px 15px 14px; background: var(--surface); border-radius: 6px; box-shadow: var(--shadow-lift); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .fact::before { content: ""; display: block; width: 16px; height: 2px; background: var(--blue-tick); margin-bottom: 8px; }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .plan { background: var(--trough); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .plan.featured { background: var(--bg); border-left: 2.5px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .plan-name { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .plan-price { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; }
+  .plan-price span { font-size: 12px; font-weight: 400; color: var(--muted); font-family: var(--mono); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    padding: 2px 0;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .agency-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 18px;
+    margin: 14px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .agency-band strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+  .agency-band p { font-size: 13px; color: var(--muted); margin: 0; max-width: 640px; }
+  .boundary-band {
+    background: var(--trough);
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 16px;
+    font-size: 12.8px;
+    color: var(--muted);
+  }
+  .boundary-band strong { color: var(--ink); }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 9px 11px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 120ms var(--ease);
+  }
+  .calc-inputs input[type="text"] { background: var(--surface); font-family: var(--mono); font-size: 12.5px; padding: 8px 10px; }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 84px; font-family: var(--mono); font-size: 12px; }
+  .auth-box { background: var(--trough); border-left: 2.5px solid var(--accent); border-radius: 0 6px 6px 0; padding: 12px 14px; margin: 10px 0 14px; }
+  .check-item { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; user-select: none; }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; flex: 0 0 15px; }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 8px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; user-select: none; }
+  .preview-pre { background: var(--trough); border-left: 2px solid var(--ink-line); border-radius: 0 6px 6px 0; padding: 12px 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; color: var(--muted); user-select: text; }
+  footer { position: relative; margin-top: 34px; padding-top: 18px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; user-select: none; }
+  @media (max-width: 780px) {
+    .wrap { padding: 24px 14px 56px; }
+    .sheet { padding: 18px 16px 20px; }
+    h1 { font-size: 23px; }
+    .calc-layout { grid-template-columns: 1fr; }
+    .kpi-num { font-size: 18px; }
+  }
+  @media print {
+    header, .hero-actions, .preset-tabs, .calc-inputs, .export-actions, .facts, #pricing, #intake-form, footer { display: none !important; }
+    body, .sheet { background: #FFFFFF !important; color: #141414 !important; box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav aria-label="Primary navigation">
+        <a href="./"><span data-en>Home</span><span data-zh>首页</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./roi-calculator.html"><span data-en>ROI Calculator</span><span data-zh>ROI 计算器</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./scorm-training.html"><span data-en>SCORM Courses</span><span data-zh>SCORM 课件</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./interactive-demo.html"><span data-en>Interactive Demos</span><span data-zh>交互沙盒</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./trust-center.html"><span data-en>Trust Center</span><span data-zh>信任中心</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./launch-film.html"><span data-en>Films</span><span data-zh>发布片</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>Past Light Interactive Sales Assets · Self-Hosted B2B ROI &amp; Quote Engine + CFO PDF Export</div>
+    <div class="kicker" data-zh>Past Light 交互式销售转化引擎 · 自托管 B2B ROI 报价计算器 + 一键生成 CFO 级 PDF 论证报告</div>
+
+    <h1 data-en>Turn static B2B pricing forms into a self-hosted ROI calculator that exports a CFO-ready PDF business case in 1 click.</h1>
+    <h1 data-zh>把转化率仅 1% 的静态询盘表，升级为一键导出 CFO 级商业论证 PDF 的买断制交互 ROI 计算器。</h1>
+
+    <p class="lead" data-en>Built for commercial 3PL/fleet operators, industrial HVAC/solar contractors, packaging machinery distributors, B2B SaaS, and US digital agencies. Zero Outgrow or Calculoid monthly rent, zero backend required, 100% source code ownership delivered in 72 hours.</p>
+    <p class="lead" data-zh>专为商用物流/车队、暖通储能工程商、工业设备分销商、B2B SaaS 及美国数字代理商打造。零第三方月租、零后端依赖、源码 100% 移交，72 小时嵌入 WordPress / Webflow / Shopify 官网。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#live-calculator" data-en>Test Live Calculator &amp; Export PDF Below →</a>
+      <a class="btn-primary" href="#live-calculator" data-zh>立即试算并一键导出真实 PDF 报告 →</a>
+      <a class="btn-secondary" href="#pricing" data-en>Buyout Pricing ($1,490–$3,500 · Agency $1,190)</a>
+      <a class="btn-secondary" href="#pricing" data-zh>查看一次买断报价（$1,490 起 / 代理商批发 $1,190）</a>
+    </div>
+
+    <section class="sheet" id="live-calculator">
+      <div class="sheet-head">
+        <h2 data-en>Live Interactive Demo — Commercial 3PL, Industrial HVAC &amp; SaaS Ops ROI Engine</h2>
+        <h2 data-zh>在线实测样板 — 商用 3PL 物流 / 工业暖通 / SaaS 运营多变量 ROI 测算引擎</h2>
+        <span class="meta" data-en>0 Backend · 0 External CDNs · Real Binary PDF 1.4 Export in Browser RAM</span>
+        <span class="meta" data-zh>零后端 · 零外链脚本 · 浏览器内存毫秒生成真二进制 PDF 报告</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="preset-tabs" role="tablist" aria-label="Industry ROI Presets">
+        <button type="button" class="preset-tab active" role="tab" aria-selected="true" data-preset="3pl"><span data-en>01 · Commercial 3PL &amp; Fleet</span><span data-zh>01 · 商用 3PL 物流与车队</span></button>
+        <button type="button" class="preset-tab" role="tab" aria-selected="false" data-preset="hvac"><span data-en>02 · Industrial HVAC &amp; Solar</span><span data-zh>02 · 工业暖通与储能改造</span></button>
+        <button type="button" class="preset-tab" role="tab" aria-selected="false" data-preset="saas"><span data-en>03 · B2B SaaS &amp; RevOps</span><span data-zh>03 · B2B SaaS 与运营自动化</span></button>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-inputs">
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="prospectCompany" data-en>Prospect Company Name (Brands Your PDF)</label>
+              <label for="prospectCompany" data-zh>客户公司抬头（实时写入导出 PDF 封面）</label>
+            </div>
+            <input type="text" id="prospectCompany" value="Meridian Freight &amp; 3PL" maxlength="64" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="inp1" id="lbl1">Monthly Fulfilled Orders</label>
+              <span class="slider-val" id="val1">42,000</span>
+            </div>
+            <input type="range" id="inp1" min="5000" max="200000" step="1000" value="42000" />
+            <div class="slider-scale"><span id="min1">5,000</span><span id="max1">200,000</span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="inp2" id="lbl2">Avg Handling Cost / Order ($)</label>
+              <span class="slider-val" id="val2">$4.85</span>
+            </div>
+            <input type="range" id="inp2" min="1.5" max="15" step="0.05" value="4.85" />
+            <div class="slider-scale"><span id="min2">$1.50</span><span id="max2">$15.00</span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="inp3" id="lbl3">Mis-Pick &amp; Re-Ship Error Rate (%)</label>
+              <span class="slider-val" id="val3">2.6%</span>
+            </div>
+            <input type="range" id="inp3" min="0.5" max="10" step="0.1" value="2.6" />
+            <div class="slider-scale"><span id="min3">0.5%</span><span id="max3">10.0%</span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="inp4" id="lbl4">Target Efficiency &amp; Error Reduction (%)</label>
+              <span class="slider-val" id="val4">24%</span>
+            </div>
+            <input type="range" id="inp4" min="5" max="60" step="1" value="24" />
+            <div class="slider-scale"><span id="min4">5%</span><span id="max4">60%</span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="inp5" id="lbl5">One-Time Rollout &amp; Integration CapEx ($)</label>
+              <span class="slider-val" id="val5">$68,000</span>
+            </div>
+            <input type="range" id="inp5" min="10000" max="350000" step="2000" value="68000" />
+            <div class="slider-scale"><span id="min5">$10,000</span><span id="max5">$350,000</span></div>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="kpi-grid">
+            <div class="kpi-card focus">
+              <div class="kpi-label" data-en>3-Year Cumulative Net Benefit</div>
+              <div class="kpi-label" data-zh>3 年累计净收益</div>
+              <div class="kpi-num" id="kpiNet3y">$0</div>
+              <div class="kpi-sub" id="kpiGrossAnnual">$0/yr gross savings</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-en>Estimated Payback Period</div>
+              <div class="kpi-label" data-zh>预计回本周期</div>
+              <div class="kpi-num" id="kpiPayback">0.0 mo</div>
+              <div class="kpi-sub" id="kpiBreakevenNote">Break-even milestone</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-en>Year-1 Net Cash Impact</div>
+              <div class="kpi-label" data-zh>首年净现金流影响</div>
+              <div class="kpi-num" id="kpiYr1">$0</div>
+              <div class="kpi-sub" id="kpiCapexNote">After initial investment</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" data-en>3-Year Net ROI Multiple</div>
+              <div class="kpi-label" data-zh>3 年净投资回报率</div>
+              <div class="kpi-num" id="kpiRoi">0%</div>
+              <div class="kpi-sub" id="kpiScenarioSub">Scenario baseline</div>
+            </div>
+          </div>
+
+          <div class="chart-stage">
+            <div class="chart-head">
+              <span class="chart-title" data-en>Multi-Year Cumulative Cash Flow &amp; Payback Trajectory (Yr 0 – Yr 3)</span>
+              <span class="chart-title" data-zh>多年累计净现金流与回本拐点曲线（第 0 年 – 第 3 年）</span>
+              <span class="chart-legend">
+                <span><i class="lg-dot" style="background:var(--ink)"></i><span data-en>Annual Gross Savings</span><span data-zh>年均毛节省</span></span>
+                <span><i class="lg-dot" style="background:var(--accent)"></i><span data-en>Cumulative Net Line</span><span data-zh>累计净收益曲线</span></span>
+              </span>
+            </div>
+            <svg class="chart-svg" id="roiChart" viewBox="0 0 600 220" role="img" aria-label="Multi-year ROI cumulative payback chart"></svg>
+          </div>
+
+          <div class="export-bar">
+            <div class="export-meta">
+              <strong data-en>1-Click Branded Executive PDF Business Case</strong>
+              <strong data-zh>一键导出带公司抬头的高管级 PDF 商业论证报告</strong>
+              <span data-en>Generated 100% locally in browser RAM · Ready to forward to a CFO or procurement committee</span>
+              <span data-zh>纯浏览器内存直接合成真二进制 PDF 文件 · 零数据上传，方便访客直接转发给财务总监批预算</span>
+            </div>
+            <div class="export-actions">
+              <button type="button" class="btn-primary" id="exportPdfBtn"><span data-en>Export Executive PDF Business Case ↓</span><span data-zh>一键导出高管级 PDF 报告 ↓</span></button>
+              <button type="button" class="btn-secondary" id="toggleExecBtn"><span data-en>Inspect Brief Text</span><span data-zh>预览论证摘要</span></button>
+            </div>
+          </div>
+          <div class="pdf-status" id="pdfStatus" role="status" aria-live="polite"></div>
+          <pre class="exec-preview" id="execPreview" hidden></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><strong data-en>3%–10% Lead Conversion</strong><strong data-zh>3%–10% 高意向留资率</strong><span data-en>vs 1%–3% on static contact forms</span><span data-zh>远超传统静态联系表单 1%–3%</span></div>
+      <div class="fact"><strong data-en>$0 / Month Forever</strong><strong data-zh>永久零月租源码买断</strong><span data-en>Replaces $50–$500/mo SaaS embeds</span><span data-zh>免交 Outgrow / Calculoid 按月订阅</span></div>
+      <div class="fact"><strong data-en>72-Hour Turnaround</strong><strong data-zh>72 小时快速上线</strong><span data-en>vs $12k–$35k 8-week agencies</span><span data-zh>对比美国机构 $12k–$35k / 8 周排期</span></div>
+      <div class="fact"><strong data-en>Agency Wholesale $1,190</strong><strong data-zh>代理商白标批发 $1,190</strong><span data-en>Resell at $6,000–$18,000 cleanly</span><span data-zh>美国精品代理商轻松加价 5–10 倍</span></div>
+    </div>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>Transparent Zero-Rent Buyout Pricing (USD)</h2>
+        <h2 data-zh>透明一次买断报价（源码 100% 移交，永久零月租）</h2>
+        <span class="meta" data-en>Drop-in HTML/JS/CSS for WordPress, Webflow, Shopify, Next.js or HubSpot CMS</span>
+        <span class="meta" data-zh>即插即用嵌入 WordPress / Webflow / Shopify / 官网，支持派安盈美元或人民币结算</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <div>
+            <div class="plan-name" data-en>TIER 01 · STARTER BUYOUT</div>
+            <div class="plan-name" data-zh>档位 1 · 标准单场景买断版</div>
+            <div class="plan-price">$1,490<span> · 48–72h</span></div>
+            <ul>
+              <li data-en>Custom single-scenario ROI or quote engine (up to 6 variables)</li>
+              <li data-zh>定制单行业多变量 ROI 或报价计算引擎（最多 6 组参数）</li>
+              <li data-en>Dynamic SVG payback chart tuned to your exact sales spreadsheet</li>
+              <li data-zh>按您销售团队真实表格公式精准校验的动态 SVG 收益图</li>
+              <li data-en>Zero-dependency drop-in embed for WordPress, Webflow or Shopify</li>
+              <li data-zh>零依赖纯前端源码，直接嵌入 WordPress / Webflow / Shopify</li>
+              <li data-en>Mobile-first 390px verified + 2 revision rounds included</li>
+              <li data-zh>390px 移动端零溢出实测 + 合同包含 2 轮修改</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="starter-1490"><span data-en>Select Starter ($1,490) →</span><span data-zh>选择标准买断版（$1,490）→</span></button>
+        </div>
+
+        <div class="plan featured">
+          <div>
+            <div class="plan-name" data-en>TIER 02 · FULL MULTI-VARIABLE + PDF EXPORTER</div>
+            <div class="plan-name" data-zh>档位 2 · 完整多变量 + 一键 CFO PDF 导出（主力）</div>
+            <div class="plan-price">$2,490<span> · 72h · most chosen</span></div>
+            <ul>
+              <li data-en>Everything in Starter + up to 12 interdependent commercial variables</li>
+              <li data-zh>包含标准版全部内容 + 最多 12 组联动商业公式参数</li>
+              <li data-en>1-click browser-side branded Executive PDF Business Case download</li>
+              <li data-zh>内置零后端浏览器端一键生成带公司抬头的 CFO 商业论证 PDF</li>
+              <li data-en>Custom brand tokens (Light/Dark) + gated or open lead capture</li>
+              <li data-zh>完全贴合客户官网色板与字体规范，可选留资后下载或开放导出</li>
+              <li data-en>100% source code transfer · $0/mo ongoing SaaS rent forever</li>
+              <li data-zh>100% 移交完整源码与公式配置文件，永久免付月租</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="full-pdf-2490"><span data-en>Select Full + PDF Export ($2,490) →</span><span data-zh>选择完整 + PDF 导出（$2,490）→</span></button>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="plan-name" data-en>TIER 03 · MULTI-SCENARIO + CRM WEBHOOK</div>
+            <div class="plan-name" data-zh>档位 3 · 多场景矩阵 + CRM 线索回传</div>
+            <div class="plan-price">$3,500<span> · 5 days</span></div>
+            <ul>
+              <li data-en>Up to 3 selectable industry / product vertical presets in one engine</li>
+              <li data-zh>单套引擎支持最多 3 个细分行业或产品线预设自由切换</li>
+              <li data-en>Structured JSON webhook straight into HubSpot, Salesforce, Pipedrive or Slack</li>
+              <li data-zh>访客测算参数与联系方式自动 Webhook 推送至 HubSpot / Salesforce / Slack</li>
+              <li data-en>Multi-language edition (EN + ES / ZH / DE) + CFO PDF export included</li>
+              <li data-zh>支持双语切换（英+西 / 中 / 德）并同步输出对应语种 PDF 报告</li>
+              <li data-en>Full QA sign-off + custom formula documentation for internal teams</li>
+              <li data-zh>附完整公式逻辑交接文档与自动化回归验收清单</li>
+            </ul>
+          </div>
+          <button type="button" class="plan-pick" data-pick-tier="multi-crm-3500"><span data-en>Select Multi-Scenario ($3,500) →</span><span data-zh>选择多场景 + CRM 版（$3,500）→</span></button>
+        </div>
+      </div>
+
+      <div class="agency-band" id="agency-wholesale">
+        <div>
+          <strong data-en>US Digital &amp; RevOps Agency White-Label Wholesale — $1,190–$1,990 / calculator</strong>
+          <strong data-zh>美国数字营销与建站代理商白标批发 — $1,190–$1,990 / 套</strong>
+          <p data-en>Agency white-label builds routinely cost $5,500–$7,500 from traditional dev shops while end-clients pay $8,000–$18,000. We deliver unbranded, self-hosted interactive ROI engines + CFO PDF exporters directly to your agency team in 72h — zero client contact, zero recurring license tax.</p>
+          <p data-zh>传统外包机构白标代工动辄 $5,500–$7,500、终端售价高达 $8,000–$18,000。我们 72 小时直交去品牌纯净源码 + CFO PDF 导出引擎给代理商内部团队，绝不接触终端客户、零月费分成。</p>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="agency-wholesale-1190"><span data-en>Book Agency Wholesale ($1,190–$1,990) →</span><span data-zh>预约代理商白标批发（$1,190 起）→</span></button>
+      </div>
+
+      <div class="boundary-band">
+        <strong data-en>Estimation &amp; Formula Boundary Notice:</strong>
+        <strong data-zh>测算口径与责任边界声明：</strong>
+        <span data-en>All ROI calculations, payback periods, and exported PDF summaries are illustrative mathematical estimates derived strictly from user-entered assumptions and client-approved business formulas. Delivered as self-hosted front-end software only — not a formal contract quote, guaranteed savings commitment, or financial/tax advice.</span>
+        <span data-zh>本页交互测算结果及导出 PDF 摘要均严格基于用户输入假设与客户书面确认的商业公式推演，仅作估算演示用途，不构成正式合同报价、收益保底承诺或任何财务/税务意见。</span>
+      </div>
+    </section>
+
+    <section class="sheet" id="intake-form">
+      <div class="sheet-head">
+        <h2 data-en>Request a Custom Formula Blueprint &amp; 72h Build Slot</h2>
+        <h2 data-zh>提交业务场景与现有报价表，24 小时获取定制公式方案与排期</h2>
+        <span class="meta" data-en>24h response · Direct to engineer · Zero SaaS lock-in</span>
+        <span class="meta" data-zh>24 小时内工程师直复 · 一次性买断 · 永久零月租</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <form id="roiForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="targetUrl"><span data-en>Company Website or Target Embed URL *</span><span data-zh>官网地址或待嵌入页面网址 *</span></label>
+            <input type="text" id="targetUrl" required placeholder="https://yourcompany.com/roi" />
+          </div>
+          <div class="field">
+            <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>联系邮箱或微信号 *</span></label>
+            <input type="text" id="contactEmail" required placeholder="vp-sales@yourcompany.com or WeChat ID" />
+          </div>
+          <div class="field full">
+            <label for="tierSelect"><span data-en>Selected Buyout Tier</span><span data-zh>意向买断档位</span></label>
+            <select id="tierSelect">
+              <option value="starter-1490">Starter Single-Scenario ROI Calculator Buyout ($1,490 · 48–72h)</option>
+              <option value="full-pdf-2490" selected>Full Multi-Variable ROI Engine + Branded CFO PDF Exporter ($2,490 · 72h)</option>
+              <option value="multi-crm-3500">Multi-Scenario Matrix + HubSpot/Salesforce CRM Webhook ($3,500 · 5 days)</option>
+              <option value="agency-wholesale-1190">US Agency White-Label Wholesale ($1,190–$1,990 · unbranded source)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notesField"><span data-en>Industry, Key Variables &amp; CMS Platform (Optional)</span><span data-zh>所属行业、核心测算变量与建站平台说明（选填）</span></label>
+            <textarea id="notesField" placeholder="e.g. Commercial HVAC contractor on Webflow — need 6 sliders (sq ft, tonnage, utility rate, downtime) + branded 2-page CFO PDF + HubSpot webhook."></textarea>
+          </div>
+        </div>
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="authConfirm" required />
+            <span data-en>I confirm I am requesting a custom quote for our organization (or agency client) and understand all calculator formulas and financial assumptions require our business sign-off prior to launch.</span>
+            <span data-zh>本人确认代表所属企业（或代理商团队）咨询定制报价，并知悉上线前所有商业测算公式与假设口径须由我方业务团队审核确认。</span>
+          </label>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary"><span data-en>Submit Calculator Brief →</span><span data-zh>提交定制测算需求 →</span></button>
+          <button type="button" class="btn-secondary" id="copyRequestBtn"><span data-en>Copy Structured Brief</span><span data-zh>一键复制需求单</span></button>
+        </div>
+        <div class="preview-label" data-en>Live Structured Intake Payload Preview (Zero Third-Party Trackers)</div>
+        <div class="preview-label" data-zh>结构化需求单实时预览（零第三方追踪脚本）</div>
+        <pre class="preview-pre" id="requestPreview"></pre>
+      </form>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span data-en>Past Light · Self-Hosted B2B Interactive ROI &amp; Quote Calculator Engineering</span>
+      <span data-zh>Past Light · 买断制自托管 B2B 交互式 ROI 与报价计算器工程</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./scorm-training.html">SCORM Courses</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./interactive-demo.html">Interactive Demos</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./trust-center.html">Trust Center</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var prospectCompany = document.getElementById("prospectCompany");
+  var inp1 = document.getElementById("inp1");
+  var inp2 = document.getElementById("inp2");
+  var inp3 = document.getElementById("inp3");
+  var inp4 = document.getElementById("inp4");
+  var inp5 = document.getElementById("inp5");
+  var lbl1 = document.getElementById("lbl1");
+  var lbl2 = document.getElementById("lbl2");
+  var lbl3 = document.getElementById("lbl3");
+  var lbl4 = document.getElementById("lbl4");
+  var lbl5 = document.getElementById("lbl5");
+  var val1 = document.getElementById("val1");
+  var val2 = document.getElementById("val2");
+  var val3 = document.getElementById("val3");
+  var val4 = document.getElementById("val4");
+  var val5 = document.getElementById("val5");
+  var min1 = document.getElementById("min1");
+  var max1 = document.getElementById("max1");
+  var min2 = document.getElementById("min2");
+  var max2 = document.getElementById("max2");
+  var min3 = document.getElementById("min3");
+  var max3 = document.getElementById("max3");
+  var min4 = document.getElementById("min4");
+  var max4 = document.getElementById("max4");
+  var min5 = document.getElementById("min5");
+  var max5 = document.getElementById("max5");
+  var kpiNet3y = document.getElementById("kpiNet3y");
+  var kpiGrossAnnual = document.getElementById("kpiGrossAnnual");
+  var kpiPayback = document.getElementById("kpiPayback");
+  var kpiBreakevenNote = document.getElementById("kpiBreakevenNote");
+  var kpiYr1 = document.getElementById("kpiYr1");
+  var kpiCapexNote = document.getElementById("kpiCapexNote");
+  var kpiRoi = document.getElementById("kpiRoi");
+  var kpiScenarioSub = document.getElementById("kpiScenarioSub");
+  var roiChart = document.getElementById("roiChart");
+  var exportPdfBtn = document.getElementById("exportPdfBtn");
+  var toggleExecBtn = document.getElementById("toggleExecBtn");
+  var pdfStatus = document.getElementById("pdfStatus");
+  var execPreview = document.getElementById("execPreview");
+  var form = document.getElementById("roiForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var requestPreview = document.getElementById("requestPreview");
+  var copyBtn = document.getElementById("copyRequestBtn");
+
+  var PRESETS = {
+    "3pl": {
+      nameEn: "Commercial 3PL & Fleet Ops",
+      nameZh: "商用 3PL 物流与车队运营",
+      company: "Meridian Freight & 3PL",
+      fields: [
+        { en: "Monthly Fulfilled Orders", zh: "月均履约订单量", min: 5000, max: 200000, step: 1000, val: 42000, fmt: "int" },
+        { en: "Avg Handling Cost / Order ($)", zh: "单票平均履约成本 ($)", min: 1.5, max: 15, step: 0.05, val: 4.85, fmt: "dec2" },
+        { en: "Mis-Pick & Re-Ship Error Rate (%)", zh: "错发漏发重寄率 (%)", min: 0.5, max: 10, step: 0.1, val: 2.6, fmt: "pct1" },
+        { en: "Projected Ops & Error Reduction (%)", zh: "目标效率提升与减错率 (%)", min: 5, max: 60, step: 1, val: 24, fmt: "pct0" },
+        { en: "Rollout & Integration CapEx ($)", zh: "一次性上线改造投入 ($)", min: 10000, max: 350000, step: 2000, val: 68000, fmt: "usd0" }
+      ],
+      compute: function (v) {
+        var annualHandling = v[0] * 12 * v[1];
+        var annualErrorCost = v[0] * 12 * (v[2] / 100) * (v[1] * 3.8);
+        var grossAnnual = (annualHandling * 0.28 + annualErrorCost) * (v[3] / 100);
+        return { annualBaseline: annualHandling + annualErrorCost, grossAnnual: grossAnnual, capex: v[4] };
+      }
+    },
+    "hvac": {
+      nameEn: "Industrial HVAC & Solar Retrofit",
+      nameZh: "工业暖通与商用储能改造",
+      company: "Northstar Cold Storage Facilities",
+      fields: [
+        { en: "Conditioned Facility Area (sq ft)", zh: "厂房/商建温控面积 (平方英尺)", min: 20000, max: 500000, step: 5000, val: 145000, fmt: "int" },
+        { en: "Annual Utility Spend / sq ft ($)", zh: "年均单位能耗支出 ($/平方英尺)", min: 1.0, max: 8.0, step: 0.1, val: 2.9, fmt: "dec2" },
+        { en: "Unplanned Maintenance Overhead (%)", zh: "非计划停机与维保损耗 (%)", min: 2, max: 35, step: 1, val: 18, fmt: "pct0" },
+        { en: "Verified Retrofit Energy Reduction (%)", zh: "改造后预计能耗降幅 (%)", min: 8, max: 55, step: 1, val: 28, fmt: "pct0" },
+        { en: "Turnkey Retrofit Investment ($)", zh: "交钥匙工程总投入 ($)", min: 25000, max: 600000, step: 5000, val: 185000, fmt: "usd0" }
+      ],
+      compute: function (v) {
+        var annualUtility = v[0] * v[1];
+        var annualMaint = annualUtility * (v[2] / 100);
+        var grossAnnual = (annualUtility + annualMaint * 0.65) * (v[3] / 100);
+        return { annualBaseline: annualUtility + annualMaint, grossAnnual: grossAnnual, capex: v[4] };
+      }
+    },
+    "saas": {
+      nameEn: "B2B SaaS & RevOps Automation",
+      nameZh: "B2B SaaS 与运营工作流自动化",
+      company: "Vanguard Industrial Software",
+      fields: [
+        { en: "Operations & RevOps Team Size", zh: "运营与销售支持团队人数", min: 3, max: 120, step: 1, val: 18, fmt: "int" },
+        { en: "Loaded Annual Cost / Seat ($)", zh: "单人年综合人力成本 ($)", min: 45000, max: 180000, step: 1000, val: 92000, fmt: "usd0" },
+        { en: "Manual Workflow Share of Week (%)", zh: "每周重复手工工时占比 (%)", min: 5, max: 60, step: 1, val: 28, fmt: "pct0" },
+        { en: "Automatable Hours Recovered (%)", zh: "可自动化回收工时比例 (%)", min: 15, max: 75, step: 1, val: 45, fmt: "pct0" },
+        { en: "Year-1 Rollout & Licensing Cost ($)", zh: "首年部署与授权投入 ($)", min: 8000, max: 200000, step: 2000, val: 42000, fmt: "usd0" }
+      ],
+      compute: function (v) {
+        var annualPayroll = v[0] * v[1];
+        var manualDrag = annualPayroll * (v[2] / 100);
+        var grossAnnual = manualDrag * (v[3] / 100);
+        return { annualBaseline: manualDrag, grossAnnual: grossAnnual, capex: v[4] };
+      }
+    }
+  };
+
+  var TIER_LABELS = {
+    "starter-1490": { en: "Starter Single-Scenario ROI Calculator Buyout ($1,490 · 48–72h)", zh: "标准单场景 ROI 计算器一次买断（$1,490 · 48–72h）" },
+    "full-pdf-2490": { en: "Full Multi-Variable ROI Engine + Branded CFO PDF Exporter ($2,490 · 72h)", zh: "完整多变量 ROI 引擎 + 一键 CFO PDF 导出（$2,490 · 72h）" },
+    "multi-crm-3500": { en: "Multi-Scenario Matrix + HubSpot/Salesforce CRM Webhook ($3,500 · 5 days)", zh: "多场景矩阵 + CRM 线索回传（$3,500 · 5 天）" },
+    "agency-wholesale-1190": { en: "US Agency White-Label Wholesale ($1,190–$1,990 · unbranded source)", zh: "美国代理商白标批发代工（$1,190–$1,990 · 去品牌源码）" }
+  };
+
+  var activePreset = "3pl";
+  var lastCalc = null;
+  var inputs = [inp1, inp2, inp3, inp4, inp5];
+  var labels = [lbl1, lbl2, lbl3, lbl4, lbl5];
+  var valEls = [val1, val2, val3, val4, val5];
+  var minEls = [min1, min2, min3, min4, min5];
+  var maxEls = [max1, max2, max3, max4, max5];
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+  function fmtNum(n, mode) {
+    if (mode === "usd0") return "$" + Math.round(n).toLocaleString("en-US");
+    if (mode === "dec2") return "$" + Number(n).toFixed(2);
+    if (mode === "pct1") return Number(n).toFixed(1) + "%";
+    if (mode === "pct0") return Math.round(n) + "%";
+    return Math.round(n).toLocaleString("en-US");
+  }
+  function fmtUsdSigned(n) {
+    var abs = Math.round(Math.abs(n)).toLocaleString("en-US");
+    return (n < 0 ? "-$" : "$") + abs;
+  }
+  function fmtShortUsd(n) {
+    var sign = n < 0 ? "-" : "";
+    var a = Math.abs(n);
+    if (a >= 1000000) return sign + "$" + (a / 1000000).toFixed(1) + "M";
+    if (a >= 1000) return sign + "$" + Math.round(a / 1000) + "k";
+    return sign + "$" + Math.round(a);
+  }
+  function loadPreset(key, resetCompany) {
+    activePreset = PRESETS[key] ? key : "3pl";
+    var cfg = PRESETS[activePreset];
+    var lang = getLang();
+    if (resetCompany) prospectCompany.value = cfg.company;
+    for (var i = 0; i < 5; i++) {
+      var f = cfg.fields[i];
+      labels[i].textContent = lang === "zh" ? f.zh : f.en;
+      inputs[i].min = String(f.min);
+      inputs[i].max = String(f.max);
+      inputs[i].step = String(f.step);
+      if (resetCompany) inputs[i].value = String(f.val);
+      minEls[i].textContent = fmtNum(f.min, f.fmt);
+      maxEls[i].textContent = fmtNum(f.max, f.fmt);
+    }
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      var isAct = b.getAttribute("data-preset") === activePreset;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    recalculate();
+  }
+  function recalculate() {
+    var cfg = PRESETS[activePreset];
+    var zh = getLang() === "zh";
+    var vals = [];
+    for (var i = 0; i < 5; i++) {
+      var v = parseFloat(inputs[i].value);
+      vals.push(v);
+      valEls[i].textContent = fmtNum(v, cfg.fields[i].fmt);
+    }
+    var out = cfg.compute(vals);
+    var grossAnnual = Math.max(1, out.grossAnnual);
+    var capex = Math.max(1, out.capex);
+    var yr0 = -capex;
+    var yr1 = grossAnnual - capex;
+    var yr2 = grossAnnual * 2 - capex;
+    var yr3 = grossAnnual * 3 - capex;
+    var paybackMonths = (capex / grossAnnual) * 12;
+    var roiPct = (yr3 / capex) * 100;
+
+    kpiNet3y.textContent = fmtUsdSigned(yr3);
+    kpiGrossAnnual.textContent = (zh ? "年均毛节省 " : "Annual gross savings: ") + fmtUsdSigned(grossAnnual);
+    kpiPayback.textContent = paybackMonths.toFixed(1) + (zh ? " 个月" : " mo");
+    kpiBreakevenNote.textContent = paybackMonths <= 12
+      ? (zh ? "首年内收回全部投入" : "Sub-12 month rapid payback")
+      : (zh ? "约 " + (paybackMonths / 12).toFixed(1) + " 年回本" : "~" + (paybackMonths / 12).toFixed(1) + " yr break-even");
+    kpiYr1.textContent = fmtUsdSigned(yr1);
+    kpiCapexNote.textContent = (zh ? "已扣除初期投入 " : "Net of ") + fmtUsdSigned(capex);
+    kpiRoi.textContent = Math.round(roiPct) + "%";
+    kpiScenarioSub.textContent = zh ? cfg.nameZh : cfg.nameEn;
+
+    lastCalc = {
+      presetKey: activePreset,
+      scenarioEn: cfg.nameEn,
+      scenarioZh: cfg.nameZh,
+      company: (prospectCompany.value || cfg.company).trim() || cfg.company,
+      vals: vals,
+      fields: cfg.fields,
+      annualBaseline: out.annualBaseline,
+      grossAnnual: grossAnnual,
+      capex: capex,
+      cum: [yr0, yr1, yr2, yr3],
+      paybackMonths: paybackMonths,
+      roiPct: roiPct
+    };
+
+    renderChart(lastCalc);
+    execPreview.textContent = buildExecutiveText(lastCalc);
+  }
+  function renderChart(c) {
+    var W = 600, H = 220;
+    var padL = 62, padR = 24, padT = 22, padB = 34;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var minY = Math.min(-c.capex * 1.15, 0);
+    var maxY = Math.max(c.cum[3] * 1.18, c.grossAnnual * 1.25, 10000);
+    var span = Math.max(1, maxY - minY);
+    function yPos(val) {
+      return padT + plotH - ((val - minY) / span) * plotH;
+    }
+    var zeroY = yPos(0);
+    var xs = [
+      padL + plotW * 0.08,
+      padL + plotW * 0.36,
+      padL + plotW * 0.64,
+      padL + plotW * 0.92
+    ];
+    var barW = 46;
+    var parts = [];
+    var ticks = [minY, 0, maxY * 0.5, maxY];
+    for (var t = 0; t < ticks.length; t++) {
+      var ty = yPos(ticks[t]);
+      var isZero = Math.abs(ticks[t]) < 1;
+      parts.push('<line x1="' + padL + '" y1="' + ty.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ty.toFixed(1) + '" stroke="' + (isZero ? 'var(--blue-tick)' : 'var(--hairline)') + '" stroke-width="' + (isZero ? '1.2' : '1') + '" />');
+      parts.push('<text x="' + (padL - 8) + '" y="' + (ty + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--subtle)" font-family="var(--mono)" font-size="10">' + fmtShortUsd(ticks[t]) + '</text>');
+    }
+    var yrLabels = ["Yr 0", "Yr 1", "Yr 2", "Yr 3"];
+    for (var i = 0; i < 4; i++) {
+      var bVal = i === 0 ? -c.capex : c.grossAnnual;
+      var byTop = bVal >= 0 ? yPos(bVal) : zeroY;
+      var byH = Math.max(2, Math.abs(yPos(bVal) - zeroY));
+      var bx = xs[i] - barW / 2;
+      var fill = i === 0 ? "var(--ink-line)" : "var(--ink)";
+      parts.push('<rect x="' + bx.toFixed(1) + '" y="' + byTop.toFixed(1) + '" width="' + barW + '" height="' + byH.toFixed(1) + '" rx="2" fill="' + fill + '" opacity="' + (i === 0 ? '0.85' : '0.26') + '" />');
+      parts.push('<text x="' + xs[i].toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)" font-size="11">' + yrLabels[i] + '</text>');
+    }
+    var pts = [];
+    for (var p = 0; p < 4; p++) {
+      pts.push(xs[p].toFixed(1) + "," + yPos(c.cum[p]).toFixed(1));
+    }
+    parts.push('<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' + pts.join(" ") + '" />');
+    if (c.paybackMonths > 0 && c.paybackMonths <= 36) {
+      var fracYr = c.paybackMonths / 12;
+      var seg = Math.min(2, Math.floor(fracYr));
+      var localT = fracYr - seg;
+      var px = xs[seg] + (xs[seg + 1] - xs[seg]) * localT;
+      parts.push('<line x1="' + px.toFixed(1) + '" y1="' + padT + '" x2="' + px.toFixed(1) + '" y2="' + (H - padB) + '" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" />');
+      parts.push('<circle cx="' + px.toFixed(1) + '" cy="' + zeroY.toFixed(1) + '" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />');
+      parts.push('<text x="' + Math.min(W - 60, Math.max(padL + 36, px)).toFixed(1) + '" y="' + (padT + 10) + '" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="10" font-weight="700">Payback ' + c.paybackMonths.toFixed(1) + 'm</text>');
+    }
+    for (var n = 0; n < 4; n++) {
+      var cy = yPos(c.cum[n]);
+      parts.push('<circle cx="' + xs[n].toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="var(--accent)" />');
+      var ly = n === 0 ? cy + 14 : cy - 9;
+      parts.push('<text x="' + xs[n].toFixed(1) + '" y="' + Math.max(12, Math.min(H - 26, ly)).toFixed(1) + '" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-size="10.5" font-weight="700">' + fmtShortUsd(c.cum[n]) + '</text>');
+    }
+    roiChart.innerHTML = parts.join("");
+  }
+  function toAsciiSafe(str) {
+    return String(str || "").replace(/[^\x20-\x7E]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function pdfEsc(str) {
+    return toAsciiSafe(str).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+  function buildExecutiveText(c) {
+    var lines = [
+      "EXECUTIVE ROI BUSINESS CASE — " + c.company,
+      "================================================================",
+      "Scenario              : " + c.scenarioEn,
+      "Generated Locally     : " + new Date().toISOString().slice(0, 10) + " (0 bytes uploaded)",
+      "",
+      "KEY FINANCIAL PROJECTIONS",
+      "  Initial Investment  : " + fmtUsdSigned(c.capex),
+      "  Annual Gross Impact : " + fmtUsdSigned(c.grossAnnual) + " / yr",
+      "  Year-1 Net Cash     : " + fmtUsdSigned(c.cum[1]),
+      "  3-Year Cumulative   : " + fmtUsdSigned(c.cum[3]),
+      "  Estimated Payback   : " + c.paybackMonths.toFixed(1) + " months",
+      "  3-Year Net ROI      : " + Math.round(c.roiPct) + "%",
+      "",
+      "MODEL INPUT ASSUMPTIONS"
+    ];
+    for (var i = 0; i < 5; i++) {
+      lines.push("  [" + (i + 1) + "] " + c.fields[i].en + ": " + fmtNum(c.vals[i], c.fields[i].fmt));
+    }
+    lines.push("");
+    lines.push("ESTIMATION BOUNDARY: Mathematical illustration derived solely from user-entered parameters. Not a binding quote or financial/tax advice.");
+    return lines.join("\n");
+  }
+  function generateExecutivePdfBytes(c) {
+    var company = pdfEsc(c.company || "Enterprise Prospect").slice(0, 56);
+    var scenario = pdfEsc(c.scenarioEn);
+    var dateStr = new Date().toISOString().slice(0, 10);
+    var stream = [];
+    stream.push("0.953 0.945 0.929 rg 0 0 595 842 re f");
+    stream.push("0.078 0.078 0.078 rg 0 742 595 100 re f");
+    stream.push("0.780 0.125 0.263 rg 36 764 4 54 re f");
+    stream.push("0.486 0.690 0.933 rg 36 742 523 1.5 re f");
+    stream.push("BT /F2 10 Tf 0.72 0.72 0.72 rg 50 806 Td (EXECUTIVE ROI BUSINESS CASE  |  GENERATED CLIENT-SIDE) Tj ET");
+    stream.push("BT /F2 20 Tf 0.96 0.96 0.96 rg 50 780 Td (" + company + ") Tj ET");
+    stream.push("BT /F1 10 Tf 0.78 0.78 0.78 rg 50 760 Td (Scenario: " + scenario + "  |  Date: " + dateStr + ") Tj ET");
+
+    var cards = [
+      { k: "3-YEAR NET BENEFIT", v: fmtUsdSigned(c.cum[3]), hi: true },
+      { k: "ESTIMATED PAYBACK", v: c.paybackMonths.toFixed(1) + " months", hi: false },
+      { k: "ANNUAL GROSS SAVINGS", v: fmtUsdSigned(c.grossAnnual) + "/yr", hi: false },
+      { k: "3-YEAR NET ROI", v: Math.round(c.roiPct) + "%", hi: false }
+    ];
+    for (var i = 0; i < 4; i++) {
+      var cx = 36 + i * 133;
+      stream.push("1 1 1 rg " + cx + " 654 123 68 re f");
+      if (cards[i].hi) {
+        stream.push("0.780 0.125 0.263 rg " + cx + " 654 3 68 re f");
+      } else {
+        stream.push("0.071 0.235 0.439 rg " + (cx + 10) + " 712 18 2 re f");
+      }
+      stream.push("BT /F3 7.5 Tf 0.36 0.36 0.36 rg " + (cx + 10) + " 696 Td (" + pdfEsc(cards[i].k) + ") Tj ET");
+      stream.push("BT /F2 14 Tf 0.08 0.08 0.08 rg " + (cx + 10) + " 672 Td (" + pdfEsc(cards[i].v) + ") Tj ET");
+    }
+
+    stream.push("1 1 1 rg 36 456 523 178 re f");
+    stream.push("0.071 0.235 0.439 rg 36 604 523 1 re f");
+    stream.push("BT /F2 12 Tf 0.08 0.08 0.08 rg 48 614 Td (1. Multi-Year Cumulative Cash Flow Summary) Tj ET");
+    var cols = ["Milestone", "CapEx / Investment", "Annual Gross Savings", "Cumulative Net Cash"];
+    var colX = [48, 175, 315, 445];
+    for (var h = 0; h < 4; h++) {
+      stream.push("BT /F3 8.5 Tf 0.35 0.35 0.35 rg " + colX[h] + " 586 Td (" + cols[h] + ") Tj ET");
+    }
+    var rows = [
+      ["Year 0 (Rollout)", fmtUsdSigned(-c.capex), "$0", fmtUsdSigned(c.cum[0])],
+      ["Year 1", "$0", fmtUsdSigned(c.grossAnnual), fmtUsdSigned(c.cum[1])],
+      ["Year 2", "$0", fmtUsdSigned(c.grossAnnual), fmtUsdSigned(c.cum[2])],
+      ["Year 3", "$0", fmtUsdSigned(c.grossAnnual), fmtUsdSigned(c.cum[3])]
+    ];
+    for (var r = 0; r < 4; r++) {
+      var ry = 560 - r * 24;
+      stream.push("0.92 0.91 0.89 rg 48 " + (ry - 6) + " 499 0.7 re f");
+      for (var j = 0; j < 4; j++) {
+        var isNet = j === 3;
+        stream.push("BT " + (isNet ? "/F2" : "/F3") + " 9.5 Tf " + (isNet && r === 3 ? "0.780 0.125 0.263 rg " : "0.10 0.10 0.10 rg ") + colX[j] + " " + ry + " Td (" + pdfEsc(rows[r][j]) + ") Tj ET");
+      }
+    }
+
+    stream.push("1 1 1 rg 36 226 523 210 re f");
+    stream.push("0.071 0.235 0.439 rg 36 406 523 1 re f");
+    stream.push("BT /F2 12 Tf 0.08 0.08 0.08 rg 48 416 Td (2. Verified Model Input Parameters) Tj ET");
+    for (var k = 0; k < 5; k++) {
+      var iy = 382 - k * 28;
+      stream.push("0.92 0.91 0.89 rg 48 " + (iy - 8) + " 499 0.7 re f");
+      stream.push("BT /F1 10 Tf 0.25 0.25 0.25 rg 48 " + iy + " Td (" + pdfEsc((k + 1) + ". " + c.fields[k].en) + ") Tj ET");
+      stream.push("BT /F2 10.5 Tf 0.08 0.08 0.08 rg 430 " + iy + " Td (" + pdfEsc(fmtNum(c.vals[k], c.fields[k].fmt)) + ") Tj ET");
+    }
+
+    stream.push("0.925 0.914 0.886 rg 36 96 523 108 re f");
+    stream.push("0.780 0.125 0.263 rg 36 96 3 108 re f");
+    stream.push("BT /F2 10 Tf 0.08 0.08 0.08 rg 50 184 Td (3. Estimation & Commercial Boundary Disclaimer) Tj ET");
+    stream.push("BT /F1 8.8 Tf 0.30 0.30 0.30 rg 50 164 Td (This business case is an illustrative mathematical model based exclusively on user-entered inputs.) Tj ET");
+    stream.push("BT /F1 8.8 Tf 0.30 0.30 0.30 rg 50 148 Td (Actual savings depend on operational execution, baseline audits, and signed vendor SOW terms.) Tj ET");
+    stream.push("BT /F1 8.8 Tf 0.30 0.30 0.30 rg 50 132 Td (Not a binding price quote, financial guarantee, or tax/accounting advice.) Tj ET");
+    stream.push("BT /F3 8.5 Tf 0.08 0.08 0.08 rg 50 110 Td (Built with Past Light Zero-Rent Interactive ROI Engine  |  https://pastlight.dev/roi-calculator.html) Tj ET");
+
+    var content = stream.join("\n");
+    var objs = [
+      "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+      "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
+      "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >> endobj\n",
+      "4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n",
+      "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj\n",
+      "6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj\n",
+      "7 0 obj << /Length " + content.length + " >> stream\n" + content + "\nendstream endobj\n"
+    ];
+    var pdf = "%PDF-1.4\n";
+    var offsets = [0];
+    for (var o = 0; o < objs.length; o++) {
+      offsets.push(pdf.length);
+      pdf += objs[o];
+    }
+    var xrefPos = pdf.length;
+    pdf += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n";
+    for (var x = 1; x <= objs.length; x++) {
+      pdf += String(offsets[x]).padStart(10, "0") + " 00000 n \n";
+    }
+    pdf += "trailer << /Size " + (objs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+    var bytes = new Uint8Array(pdf.length);
+    for (var b = 0; b < pdf.length; b++) bytes[b] = pdf.charCodeAt(b) & 255;
+    return bytes;
+  }
+
+  exportPdfBtn.addEventListener("click", function () {
+    if (!lastCalc) recalculate();
+    var bytes = generateExecutivePdfBytes(lastCalc);
+    var blob = new Blob([bytes], { type: "application/pdf" });
+    var slug = toAsciiSafe(lastCalc.company).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "executive";
+    var fileName = slug + "-roi-business-case.pdf";
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    window.__lastExportedPdf = { fileName: fileName, bytes: bytes.length, header: String.fromCharCode.apply(null, bytes.slice(0, 8)) };
+    pdfStatus.textContent = getLang() === "zh"
+      ? "已在浏览器本地生成真 PDF：" + fileName + "（" + bytes.length.toLocaleString("en-US") + " 字节，零外传）。"
+      : "Exported client-side PDF: " + fileName + " (" + bytes.length.toLocaleString("en-US") + " bytes, 0 bytes uploaded).";
+  });
+
+  toggleExecBtn.addEventListener("click", function () {
+    execPreview.hidden = !execPreview.hidden;
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      loadPreset(btn.getAttribute("data-preset"), true);
+    });
+  });
+  inputs.forEach(function (el) { el.addEventListener("input", recalculate); });
+  prospectCompany.addEventListener("input", recalculate);
+
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+  function syncSelectOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://yourcompany.com/roi（官网或待嵌入网址）" : "https://yourcompany.com/roi";
+    contactEmail.placeholder = zh ? "邮箱或微信号（例如 vp@company.com / wxid）" : "vp-sales@yourcompany.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "例如：工业暖通/物流设备官网（Webflow），需 6 组报价变量 + 一键导出 CFO PDF + HubSpot 线索回传。"
+      : "e.g. Commercial HVAC contractor on Webflow — need 6 sliders (sq ft, tonnage, utility rate, downtime) + branded CFO PDF + HubSpot webhook.";
+    document.title = zh
+      ? "Past Light 自托管 B2B 交互式 ROI 与报价计算器 — 零月租买断 + CFO PDF 导出"
+      : "Past Light Self-Hosted B2B Interactive ROI & Quote Calculators — Zero-Rent Buyout + CFO PDF Export";
+  }
+  function buildNotes() {
+    var raw = notesField.value.trim();
+    return "[roi-calculator-page] " + (raw || "Scenario interest: " + activePreset);
+  }
+  function currentTierLabel() {
+    var cfg = TIER_LABELS[tierSelect.value];
+    return cfg ? cfg[getLang()] : tierSelect.value;
+  }
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim() || (zh ? "<官网或待嵌入网址>" : "<target-embed-url>");
+    var cVal = contactEmail.value.trim() || (zh ? "<联系邮箱或微信号>" : "<email-or-wechat>");
+    if (zh) {
+      return [
+        "Past Light 自托管 B2B ROI 计算器 — 定制需求单",
+        "============================================",
+        "目标网址 : " + uVal,
+        "联系方式 : " + cVal,
+        "意向档位 : " + currentTierLabel(),
+        "授权确认 : " + (authConfirm.checked ? "已确认（公式口径上线前由我方审核）" : "待勾选确认"),
+        "备注信息 : " + buildNotes()
+      ].join("\n");
+    }
+    return [
+      "Past Light — Self-Hosted B2B ROI Calculator Brief",
+      "=================================================",
+      "Target URL : " + uVal,
+      "Contact    : " + cVal,
+      "Tier       : " + currentTierLabel(),
+      "Approval   : " + (authConfirm.checked ? "CONFIRMED (Client formula sign-off before launch)" : "PENDING"),
+      "Notes      : " + buildNotes()
+    ].join("\n");
+  }
+  function renderRequestPreview() {
+    requestPreview.textContent = buildPayload();
+  }
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncSelectOptions();
+    syncPlaceholders();
+    loadPreset(activePreset, false);
+    renderRequestPreview();
+  }
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) { apply(); return; }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+  function validate() {
+    var zh = getLang() === "zh";
+    if (!targetUrl.value.trim() || targetUrl.value.trim().length < 4) {
+      statusMsg.textContent = zh ? "请填写有效的官网或待嵌入页面网址。" : "Please enter your company website or target embed URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (!contactEmail.value.trim() || contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写有效的联系邮箱或微信号。" : "Please enter a work email or WeChat ID so we can reply.";
+      contactEmail.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认公式审核边界声明。" : "Please confirm the formula review boundary before submitting.";
+      authConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderRequestPreview();
+      var sec = document.getElementById("intake-form");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  form.addEventListener("input", renderRequestPreview);
+  form.addEventListener("change", renderRequestPreview);
+  loadPreset("3pl", true);
+  syncLangUI();
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[ROI计算器买断] 定制申请 — " : "[ROI Calculator Buyout] Brief — ") + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交需求到 Past Light 边缘节点..." : "Submitting calculator brief to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "ai-rescue",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: buildNotes()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将定制公式蓝图与排期发至 " + contactEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Your custom formula blueprint & 72h slot will arrive within 24h at " + contactEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh ? "在线接口暂忙，正在切换邮件通道（或点右侧一键复制）。" : "Direct intake busy — opening email fallback (or click Copy Structured Brief).";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；若未弹出请复制发往 he2619522@gmail.com。" : "Network fallback — opening email client. If none opens, copy and send to he2619522@gmail.com.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    if (!validate()) return;
+    var zh = getLang() === "zh";
+    var subject = (zh ? "[ROI计算器买断] 定制申请 — " : "[ROI Calculator Buyout] Brief — ") + targetUrl.value.trim();
+    var text = "To: he2619522@gmail.com\nSubject: " + subject + "\n\n" + buildPayload();
+    function done() {
+      statusMsg.textContent = zh ? "已复制到剪贴板，请直接粘贴发送至 he2619522@gmail.com 或微信对接。" : "Structured brief copied — send directly to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
