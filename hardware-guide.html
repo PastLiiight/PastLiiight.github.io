@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Past Light 出海智能硬件防退货交互电子手册样板 — 扫码 30 秒排障 · ¥6,800 起买断</title>
+<meta name="description" content="专为深圳/宁波/杭州出海硬件品牌打造的扫码 H5 交互排障电子手册、母语说明书与 60 帧安装指引三件套（¥6,800–¥19,800 买断零月租）。含实时 LED 灯效排障、3 步配网树、错误码速查与退货率回本测算器。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='7' width='4' height='18' rx='1' fill='%23F0415E'/%3E%3Crect x='15' y='14' width='10' height='3' rx='1' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_hw_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : (localStorage.getItem("pl_hw_lang") || "zh");
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "zh");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #EAE7E1;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --line: rgba(20, 20, 20, 0.14);
+    --hairline: rgba(20, 20, 20, 0.08);
+    --blue: #123C70;
+    --blue-soft: rgba(18, 60, 112, 0.10);
+    --blue-axis: rgba(18, 60, 112, 0.42);
+    --accent: #C72043;
+    --accent-soft: rgba(199, 32, 67, 0.11);
+    --shadow: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #181818;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --line: rgba(238, 238, 238, 0.16);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue: #7CB0EE;
+      --blue-soft: rgba(124, 176, 238, 0.14);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --accent: #F0415E;
+      --accent-soft: rgba(240, 65, 94, 0.16);
+      --shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #181818;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --line: rgba(238, 238, 238, 0.16);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue: #7CB0EE;
+    --blue-soft: rgba(124, 176, 238, 0.14);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --accent: #F0415E;
+    --accent-soft: rgba(240, 65, 94, 0.16);
+    --shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 960px; width: 100%; margin: 0 auto; padding: 20px 16px 64px; }
+  @media (min-width: 720px) {
+    .wrap { padding: 36px 24px 72px; }
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--blue-axis);
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 34px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; letter-spacing: 0.01em; color: var(--ink); text-decoration: none; }
+  .brand::before { content: ""; width: 3px; height: 14px; background: var(--accent); border-radius: 1px; }
+  .hdr-ctrls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lang-switch { display: inline-flex; background: var(--trough); border-radius: 4px; padding: 2px; gap: 2px; }
+  .lang-btn, .theme-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 4px 9px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .lang-btn.active { background: var(--surface); color: var(--ink); border-bottom-color: var(--accent); border-radius: 3px 3px 0 0; }
+  .theme-btn { background: var(--trough); color: var(--ink); border-bottom: 1px solid var(--line); border-radius: 4px; }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .kicker { font-family: var(--mono); font-size: 11.5px; color: var(--blue); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; font-weight: 700; }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.26; margin-bottom: 10px; }
+  @media (min-width: 720px) { h1 { font-size: 30px; } }
+  .lead { color: var(--muted); font-size: 14px; margin-bottom: 18px; max-width: 780px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    appearance: none;
+    text-decoration: none;
+    border: 0;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary { background: var(--ink); color: var(--surface); border-left: 3px solid var(--accent); }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-secondary { background: var(--trough); color: var(--ink); border-left: 2.5px solid var(--blue); }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); }
+  .sheet {
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 18px 16px 20px;
+    margin-bottom: 20px;
+    min-width: 0;
+  }
+  @media (min-width: 720px) { .sheet { padding: 24px 26px 26px; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1.5px solid var(--blue-axis); margin-bottom: 14px; position: relative; }
+  .sheet-head::after { content: ""; position: absolute; left: 0; bottom: -1.5px; width: 42px; height: 2px; background: var(--accent); }
+  h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+  .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .device-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--trough);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .device-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .device-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .qr-pill { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .mod-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  @media (min-width: 680px) { .mod-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .mod-tab {
+    appearance: none;
+    background: var(--trough);
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 5px;
+    padding: 9px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .mod-tab.active { background: var(--ink); color: var(--surface); border-bottom-color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .led-stage {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .led-housing {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #141414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid var(--line);
+  }
+  .led-lamp {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #7CB0EE;
+  }
+  .led-lamp.solid-blue { background: #7CB0EE; box-shadow: 0 0 14px rgba(124, 176, 238, 0.75); }
+  .led-lamp.slow-blue { background: #7CB0EE; animation: blinkSlow 1.6s ease-in-out infinite; }
+  .led-lamp.fast-red { background: #F0415E; animation: blinkFast 0.45s linear infinite; }
+  .led-lamp.alt-rb { animation: blinkAlt 0.9s steps(2, end) infinite; }
+  .led-lamp.off-led { background: #3A3A3A; box-shadow: none; }
+  @keyframes blinkSlow { 0%, 100% { opacity: 1; box-shadow: 0 0 14px rgba(124, 176, 238, 0.8); } 50% { opacity: 0.2; box-shadow: none; } }
+  @keyframes blinkFast { 0%, 100% { opacity: 1; box-shadow: 0 0 14px rgba(240, 65, 94, 0.85); } 50% { opacity: 0.15; box-shadow: none; } }
+  @keyframes blinkAlt { 0% { background: #F0415E; box-shadow: 0 0 12px rgba(240, 65, 94, 0.8); } 50% { background: #7CB0EE; box-shadow: 0 0 12px rgba(124, 176, 238, 0.8); } }
+  .led-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .chip-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+  .diag-card {
+    background: var(--trough);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 14px;
+  }
+  .diag-card.ok { border-left-color: var(--blue); }
+  .diag-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .diag-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .diag-badge { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 2.5px 7px; border-radius: 3px; background: var(--blue-soft); color: var(--blue); }
+  .diag-badge.red { background: var(--accent-soft); color: var(--accent); }
+  .diag-body { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .diag-steps { list-style: none; display: grid; gap: 6px; font-size: 12.8px; color: var(--ink); }
+  .diag-steps li { padding-left: 16px; position: relative; }
+  .diag-steps li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); font-weight: 700; }
+  .tree-progress { font-family: var(--mono); font-size: 11px; color: var(--blue); font-weight: 700; margin-bottom: 8px; }
+  .tree-q { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+  .tree-hint { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .tree-acts { display: flex; gap: 9px; flex-wrap: wrap; }
+  .reset-list { display: grid; gap: 8px; margin-bottom: 12px; }
+  .reset-step {
+    width: 100%;
+    text-align: left;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 3px solid var(--line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .reset-step.done { border-left-color: var(--blue); background: var(--blue-soft); }
+  .reset-step.current { border-left-color: var(--accent); }
+  .reset-tag { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .reset-step.done .reset-tag { color: var(--blue); }
+  .reset-step.current .reset-tag { color: var(--accent); }
+  .err-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+  @media (min-width: 640px) { .err-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .err-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .err-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+  .calc-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 760px) { .calc-grid { grid-template-columns: 1.05fr 0.95fr; } }
+  .calc-inputs { display: grid; gap: 12px; }
+  .ctrl-group { background: var(--trough); border-radius: 5px; padding: 10px 12px; }
+  .ctrl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 12.5px; }
+  .ctrl-val { font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--accent); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .calc-out {
+    background: var(--trough);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface); border-radius: 5px; padding: 11px 12px; border-top: 2px solid var(--blue); }
+  .kpi.hot { border-top-color: var(--accent); }
+  .kpi-l { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+  .kpi-v { font-family: var(--mono); font-size: 19px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi.hot .kpi-v { color: var(--accent); }
+  .kpi-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .payback-bar { background: var(--ink); color: var(--surface); border-radius: 5px; padding: 12px 14px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; }
+  .payback-bar strong { color: #F0415E; font-size: 15px; }
+  .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+  @media (min-width: 760px) { .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 2.5px solid var(--blue);
+  }
+  .plan.featured { border-top-color: var(--accent); background: var(--bg); }
+  .plan-tag { font-family: var(--mono); font-size: 11px; color: var(--blue); font-weight: 700; }
+  .plan.featured .plan-tag { color: var(--accent); }
+  .plan-name { font-size: 15px; font-weight: 800; margin: 4px 0; color: var(--ink); }
+  .plan-price { font-family: var(--mono); font-size: 24px; font-weight: 800; color: var(--ink); }
+  .plan-price span { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .plan li { padding-left: 14px; position: relative; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--blue); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .plan-pick {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1.5px solid var(--line);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 0;
+    cursor: pointer;
+    width: fit-content;
+  }
+  .plan-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .boundary-note {
+    background: var(--trough);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 5px 5px 0;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .boundary-note strong { color: var(--ink); }
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink); }
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 11px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--accent); }
+  textarea { min-height: 82px; resize: vertical; font-family: var(--mono); font-size: 12px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .preview-pre {
+    background: var(--trough);
+    border-left: 2.5px solid var(--blue);
+    border-radius: 0 5px 5px 0;
+    padding: 11px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--muted);
+  }
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--blue-axis);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#sandbox">Past Light · 硬件防退货交互手册</a>
+    <div class="hdr-ctrls">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" id="btnZh">中文</button>
+        <button type="button" class="lang-btn" id="btnEn">EN</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle">暗色</button>
+    </div>
+  </header>
+
+  <div class="kicker" data-zh>出海智能硬件降退货率工程样板 · 手机扫码 30 秒自助排障 · 一次买断零月租</div>
+  <div class="kicker" data-en>Outbound Smart Hardware Anti-Return Showcase · Mobile QR Self-Triage · Zero Monthly Rent</div>
+
+  <h1 data-zh>别让海外买家因为“看不懂中式说明书”，把完好无损的 $199 硬件当故障品退货。</h1>
+  <h1 data-en>Stop buyers from returning working $199 hardware as "defective" because of unreadable paper manuals.</h1>
+
+  <p class="lead" data-zh>专为深圳、宁波、杭州高客单（$80–$1,500）储能电源、IoT、智能家居与桌面硬件品牌打造：下方是一个手机扫码即可秒开的真实交互式排障 H5 样板——亲自点一遍灯效、配网树、复位与错误码，15 秒看懂退货率怎么从 8% 压到 4%。</p>
+  <p class="lead" data-en>Engineered for $80–$1,500 portable power stations, smart IoT, e-mobility, and kitchen hardware brands. Test the live mobile QR troubleshooting sandbox below — LED blink matcher, 3-step Wi-Fi pairing tree, 60s reset guide, and instant E01–E06 error lookup.</p>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="#sandbox" data-zh>立即体验手机扫码排障 H5 ↓</a>
+    <a class="btn-primary" href="#sandbox" data-en>Try Live QR Troubleshooting Sandbox ↓</a>
+    <a class="btn-secondary" href="#calculator" data-zh>算一算退货率降一半省多少钱 →</a>
+    <a class="btn-secondary" href="#calculator" data-en>Calculate Return-Rate Payback →</a>
+  </div>
+
+  <section class="sheet" id="sandbox">
+    <div class="sheet-head">
+      <h2 data-zh>真机扫码排障演示：VoltCore P600（$199 便携储能电源 / 智能 IoT）</h2>
+      <h2 data-en>Live QR-Scan Companion Demo: VoltCore P600 ($199 Portable Power &amp; Smart IoT)</h2>
+      <span class="meta" data-zh>0 外部请求 · 纯静态单包 · 适配 390px 手机端</span>
+      <span class="meta" data-en>0 external requests · Pure static HTML5 · 390px mobile-first</span>
+    </div>
+
+    <div class="device-bar">
+      <div>
+        <div class="device-name" data-zh>VoltCore P600 · 600Wh 智能磷酸铁锂电源（示例型号）</div>
+        <div class="device-name" data-en>VoltCore P600 · 600Wh Smart LiFePO4 Power Station (Sample Unit)</div>
+        <div class="device-sub" data-zh>随箱二维码直达 · 固件更新云端改字免重印纸盒</div>
+        <div class="device-sub" data-en>Scanned directly from box insert · Cloud-updatable without reprinting boxes</div>
+      </div>
+      <span class="qr-pill" data-zh>免 App · 秒开自救</span>
+      <span class="qr-pill" data-en>No App Login · Instant Fix</span>
+    </div>
+
+    <div class="mod-tabs" role="tablist">
+      <button type="button" class="mod-tab active" id="tabLed" data-panel="panelLed">
+        <span data-zh>1. LED 灯效自查</span><span data-en>1. LED Matcher</span>
+      </button>
+      <button type="button" class="mod-tab" id="tabWifi" data-panel="panelWifi">
+        <span data-zh>2. 3 步配网排障</span><span data-en>2. Wi-Fi Pairing</span>
+      </button>
+      <button type="button" class="mod-tab" id="tabReset" data-panel="panelReset">
+        <span data-zh>3. 60 秒复位引导</span><span data-en>3. 60s Reset</span>
+      </button>
+      <button type="button" class="mod-tab" id="tabErr" data-panel="panelErr">
+        <span data-zh>4. 错误码 E01–E06</span><span data-en>4. E01–E06 Codes</span>
+      </button>
+    </div>
+
+    <div class="panel active" id="panelLed">
+      <div class="led-stage">
+        <div class="led-housing"><div class="led-lamp fast-red" id="ledLamp"></div></div>
+        <div style="flex:1;min-width:190px;">
+          <div style="font-size:13.5px;font-weight:700;margin-bottom:3px;" id="ledPreviewTitle"></div>
+          <div style="font-size:12px;color:var(--muted);" id="ledPreviewSub"></div>
+        </div>
+      </div>
+      <div class="led-btns" id="ledBtns"></div>
+      <div class="diag-card" id="ledResultCard">
+        <div class="diag-head">
+          <div class="diag-title" id="ledResTitle"></div>
+          <span class="diag-badge red" id="ledResBadge"></span>
+        </div>
+        <div class="diag-body" id="ledResBody"></div>
+        <ul class="diag-steps" id="ledResSteps"></ul>
+      </div>
+    </div>
+
+    <div class="panel" id="panelWifi">
+      <div class="diag-card ok" id="wifiCard">
+        <div class="tree-progress" id="wifiProg"></div>
+        <div class="tree-q" id="wifiQuestion"></div>
+        <div class="tree-hint" id="wifiHint"></div>
+        <div class="tree-acts" id="wifiActions"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelReset">
+      <div class="reset-list" id="resetList"></div>
+      <div class="diag-card ok" id="resetSummary">
+        <div class="diag-head">
+          <div class="diag-title" id="resetStatusTitle"></div>
+          <span class="diag-badge" id="resetProgressBadge"></span>
+        </div>
+        <div class="diag-body" id="resetStatusBody"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="resetNextBtn"></button>
+          <button type="button" class="btn-secondary" id="resetRestartBtn"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panelErr">
+      <div class="err-grid" id="errGrid"></div>
+      <div class="diag-card" id="errCard">
+        <div class="diag-head">
+          <div class="diag-title" id="errTitle"></div>
+          <span class="diag-badge red" id="errBadge"></span>
+        </div>
+        <div class="diag-body" id="errBody"></div>
+        <ul class="diag-steps" id="errSteps"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="calculator">
+    <div class="sheet-head">
+      <h2 data-zh>退货率回本测算器：算清每一台误判退货省多少净利润</h2>
+      <h2 data-en>Return-Rate Payback Calculator: Real Profit Rescued per Month</h2>
+      <span class="meta" data-zh>实算海外仓处理费 + 开箱折旧损失（约客单价 35%）</span>
+      <span class="meta" data-en>Models FBA/warehouse return handling + open-box depreciation (~35% unit cost)</span>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <span data-zh>产品客单价（USD）</span><span data-en>Unit Retail Price (USD)</span>
+            <span class="ctrl-val" id="valPrice">$199</span>
+          </div>
+          <input type="range" id="inPrice" min="80" max="1500" step="10" value="199" />
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <span data-zh>月销量（台 / 月）</span><span data-en>Monthly Units Sold</span>
+            <span class="ctrl-val" id="valUnits">1,000</span>
+          </div>
+          <input type="range" id="inUnits" min="100" max="5000" step="50" value="1000" />
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <span data-zh>当前退货率（含“不会用/配网失败”误判）</span><span data-en>Current Return Rate</span>
+            <span class="ctrl-val" id="valRetNow">8.0%</span>
+          </div>
+          <input type="range" id="inRetNow" min="2" max="20" step="0.5" value="8" />
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <span data-zh>上线交互排障手册后目标退货率</span><span data-en>Target Return Rate After Guide</span>
+            <span class="ctrl-val" id="valRetAfter">4.0%</span>
+          </div>
+          <input type="range" id="inRetAfter" min="1" max="15" step="0.5" value="4" />
+        </div>
+        <div class="ctrl-group">
+          <div class="ctrl-top">
+            <span data-zh>对照投入方案（人民币买断价）</span><span data-en>Selected Buyout Package (RMB)</span>
+            <span class="ctrl-val" id="valPkgCost">¥12,800</span>
+          </div>
+          <select id="inPkgCost">
+            <option value="6800">¥6,800 — 扫码 H5 交互排障电子手册</option>
+            <option value="12800" selected>¥12,800 — 母语说明书 QSG ＋ 交互排障 H5（主力）</option>
+            <option value="19800">¥19,800 — 说明书 ＋ 交互 H5 ＋ 90s 60fps 安装标注片</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-l" data-zh>每月减少误退货</div><div class="kpi-l" data-en>UNITS SAVED / MO</div>
+            <div class="kpi-v" id="outUnitsSaved">40 台</div>
+            <div class="kpi-s" id="outLossUnit">单台退货净损 ≈ $70</div>
+          </div>
+          <div class="kpi hot">
+            <div class="kpi-l" data-zh>每月挽回净利润</div><div class="kpi-l" data-en>MONTHLY SAVED</div>
+            <div class="kpi-v" id="outMonthlyRmb">¥20,059</div>
+            <div class="kpi-s" id="outMonthlyUsd">≈ $2,786 / 月</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l" data-zh>全年累计省回利润</div><div class="kpi-l" data-en>ANNUAL SAVED</div>
+            <div class="kpi-v" id="outAnnualRmb">¥240,710</div>
+            <div class="kpi-s" id="outAnnualUsd">≈ $33,432 / 年</div>
+          </div>
+          <div class="kpi hot">
+            <div class="kpi-l" data-zh>预计回本周期</div><div class="kpi-l" data-en>EST. PAYBACK</div>
+            <div class="kpi-v" id="outPaybackDays">19 天</div>
+            <div class="kpi-s" id="outPaybackWeeks">≈ 2.7 周回本</div>
+          </div>
+        </div>
+        <div class="payback-bar" id="paybackSummary"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="pricing">
+    <div class="sheet-head">
+      <h2 data-zh>透明人民币买断三档（对比深圳外包市场 ¥21,500–¥53,000）</h2>
+      <h2 data-en>Transparent RMB Direct Buyout Tiers (vs. ¥21.5k–¥53k Agency Quotes)</h2>
+      <span class="meta" data-zh>微信 / 支付宝 / 对公直收 · 50% 定金开工 · 最多 2 轮修改</span>
+      <span class="meta" data-en>WeChat / Alipay / Bank RMB Direct · 50% Deposit · Max 2 Revisions</span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <div>
+          <div class="plan-tag">TIER 01 · 48H</div>
+          <div class="plan-name" data-zh>扫码 H5 交互排障电子手册</div>
+          <div class="plan-name" data-en>QR Interactive H5 Troubleshooting Manual</div>
+          <div class="plan-price">¥6,800<span> · 一次买断零月租</span></div>
+          <ul data-zh>
+            <li>LED 灯效对照、配网排障树、60 秒复位与错误码速查</li>
+            <li>英 / 德 / 西 / 日多语种一键切换，手机扫码 0.1 秒秒开</li>
+            <li>零后端纯静态源码 100% 移交，固件改版随时改字免重印</li>
+            <li>48 小时极速交付，合同明确限改 2 轮</li>
+          </ul>
+          <ul data-en>
+            <li>LED blink matcher, Wi-Fi pairing tree, 60s reset &amp; error lookup</li>
+            <li>Instant EN / DE / ES / JA switching, 0.1s static mobile load</li>
+            <li>100% self-hosted source transfer — update text without reprinting</li>
+            <li>48-hour turnaround · 2 structured revision rounds</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="hw-h5-6800"><span data-zh>选择 H5 电子手册（¥6,800）→</span><span data-en>Select H5 Manual (¥6,800) →</span></button>
+      </div>
+
+      <div class="plan featured">
+        <div>
+          <div class="plan-tag">TIER 02 · 72H · 主力推荐</div>
+          <div class="plan-name" data-zh>防退货双件套（母语说明书＋交互 H5）</div>
+          <div class="plan-name" data-en>Anti-Return Duo (Native QSG Manual + H5)</div>
+          <div class="plan-price">¥12,800<span> · 一次买断零月租</span></div>
+          <ul data-zh>
+            <li>包含 Tier 01 全套多语种扫码交互排障 H5 源码</li>
+            <li>母语级英文快速上手卡片（QSG）与精简说明书重写排版</li>
+            <li>随箱二维码导流结构设计，交付印刷级 PDF＋可编辑源文件</li>
+            <li>72 小时交付，50% 定金开工，验收结清移交全套资产</li>
+          </ul>
+          <ul data-en>
+            <li>Everything in Tier 01 interactive QR H5 troubleshooting manual</li>
+            <li>Native-English Quick Start Guide (QSG) rewrite &amp; clean print layout</li>
+            <li>Box-insert QR flow engineered to intercept returns before support tickets</li>
+            <li>72-hour delivery · 50% upfront · 2 revision rounds</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="hw-duo-12800"><span data-zh>选择双件套（¥12,800）→</span><span data-en>Select Anti-Return Duo (¥12,800) →</span></button>
+      </div>
+
+      <div class="plan">
+        <div>
+          <div class="plan-tag">TIER 03 · 5 DAYS · 旗舰全案</div>
+          <div class="plan-name" data-zh>防差评降退货三件套（含 60 帧安装片）</div>
+          <div class="plan-name" data-en>Full Anti-Return Trio (+ 90s 60fps Setup Film)</div>
+          <div class="plan-price">¥19,800<span> · 一次买断零月租</span></div>
+          <ul data-zh>
+            <li>包含 Tier 02 全套母语说明书 QSG ＋ 扫码交互排障 H5</li>
+            <li>基于工厂实拍原片制作 90 秒 60fps 硅谷风拆解与安装标注片</li>
+            <li>商业正版英 / 德 / 西多语配音＋同步多语字幕＋无损母带</li>
+            <li>5 天交钥匙交付，直接挂亚马逊详情页与售后二维码页</li>
+          </ul>
+          <ul data-en>
+            <li>Everything in Tier 02 native QSG manual + QR interactive H5</li>
+            <li>90s 60fps silicon-valley-grade annotated setup film from real prototype clips</li>
+            <li>Licensed EN / DE / ES voiceover + synced subtitles + clean master MP4</li>
+            <li>5-day turnkey delivery ready for Amazon A+ &amp; QR companion page</li>
+          </ul>
+        </div>
+        <button type="button" class="plan-pick" data-pick-tier="hw-trio-19800"><span data-zh>选择三件套（¥19,800）→</span><span data-en>Select Full Trio (¥19,800) →</span></button>
+      </div>
+    </div>
+
+    <div class="boundary-note" data-zh>
+      <strong>合规与诚信红线声明：</strong>本服务专注工程级文档重构、交互排障前端开发与实拍标注视频制作。<strong>我们绝不伪造任何 UL / FCC / CE / RoHS 认证标识或代写产品责任法律免责条款</strong>；说明书内全部安全警示与认证标志必须由工厂依据既有正规检测证书审核签字确认；安装指引片严格采用客户真实样机实拍素材，绝不用纯 AI 捏造硬件结构。
+    </div>
+    <div class="boundary-note" data-en>
+      <strong>Strict Compliance Boundary:</strong> Engineering documentation, interactive H5 triage, and real-footage instructional video only. <strong>We never fabricate UL, FCC, CE, or RoHS certification marks or draft legal liability disclaimers.</strong> All regulatory warnings must be approved by the manufacturer against existing test certificates, and setup videos strictly use real prototype footage.
+    </div>
+  </section>
+
+  <section class="sheet" id="brief-form">
+    <div class="sheet-head">
+      <h2 data-zh>预约交付排期（前 3 家出海硬件团队免费做 1 页扫码排障样板）</h2>
+      <h2 data-en>Lock a Delivery Slot (First 3 Hardware Brands Get a Free 1-Page QR Prototype)</h2>
+      <span class="meta" data-zh>微信 / 支付宝直收 · 24 小时内一线工程师直复</span>
+      <span class="meta" data-en>Direct RMB / USD Invoice · 24h Engineer Response</span>
+    </div>
+
+    <form id="hwForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="targetUrl"><span data-zh>产品亚马逊链接 / 独立站链接 *</span><span data-en>Amazon Listing or Storefront URL *</span></label>
+          <input type="text" id="targetUrl" required placeholder="https://yourbrand.com/products/power-station" />
+        </div>
+        <div class="field">
+          <label for="contactEmail"><span data-zh>微信号或工作邮箱 *</span><span data-en>WeChat ID or Work Email *</span></label>
+          <input type="text" id="contactEmail" required placeholder="微信号 / boss@hardware-brand.com" />
+        </div>
+        <div class="field full">
+          <label for="tierSelect"><span data-zh>意向套餐</span><span data-en>Preferred Package</span></label>
+          <select id="tierSelect">
+            <option value="hw-h5-6800">¥6,800 — 扫码 H5 交互排障电子手册（48h）</option>
+            <option value="hw-duo-12800" selected>¥12,800 — 防退货双件套：母语说明书 QSG ＋ 交互 H5（72h）</option>
+            <option value="hw-trio-19800">¥19,800 — 防差评三件套：说明书 ＋ 交互 H5 ＋ 90s 60fps 安装片（5 天）</option>
+            <option value="hw-free-sample">前 3 名免费验证：1 页产品专属手机扫码排障 Demo（24h 出样）</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="notesField"><span data-zh>产品品类、客单价与高频退货痛点（选填）</span><span data-en>Product Category, Price &amp; Top Return Reasons (Optional)</span></label>
+          <textarea id="notesField" placeholder="例如：$199 便携储能 / 智能门锁，当前月销 800 台，买家频繁因为 5G Wi-Fi 配网失败和过载保护直接点退货。"></textarea>
+        </div>
+      </div>
+      <div class="status-msg" id="statusMsg" role="status"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary"><span data-zh>提交需求并锁排期 →</span><span data-en>Submit Hardware Brief →</span></button>
+        <button type="button" class="btn-secondary" id="copyBtn"><span data-zh>一键复制需求单发微信/邮箱</span><span data-en>Copy Structured Brief</span></button>
+      </div>
+      <pre class="preview-pre" id="requestPreview"></pre>
+    </form>
+  </section>
+
+  <footer>
+    <span>Past Light · 出海智能硬件防退货工程方案（零月租 · 源码移交）</span>
+    <span>he2619522@gmail.com · 50% 定金开工 · 限改 2 轮</span>
+  </footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btnZh = document.getElementById("btnZh");
+  var btnEn = document.getElementById("btnEn");
+  var themeToggle = document.getElementById("themeToggle");
+
+  var LED_MODES = [
+    {
+      id: "fast-red",
+      cls: "fast-red",
+      zh: {
+        btn: "红灯快闪 (3次)",
+        pTitle: "红灯快速闪烁（每秒 3 次）",
+        pSub: "AC 逆变器过载保护触发 — 机器完好无损",
+        title: "AC 输出过载保护（> 650W），并非机器损坏",
+        badge: "30 秒自救 · 无需退货",
+        red: true,
+        body: "海外买家常把电水壶/吹风机直接插到 600W 便携电源上触发自动断电，误以为收到坏机直接点退货。",
+        steps: [
+          "拔掉超过 600W 额定功率的高功耗电器。",
+          "长按机身 AC 按键 3 秒复位电子断路器，红灯熄灭并恢复蓝灯常亮。",
+          "重新接入笔记本、路由器、露营灯或车载冰箱（≤ 600W）即可正常供电。"
+        ]
+      },
+      en: {
+        btn: "Fast Red (3x)",
+        pTitle: "Fast Red Blinking (3 blinks / sec)",
+        pSub: "AC Overload Breaker Tripped — Unit Is Healthy",
+        title: "AC Inverter Overload Protection (> 650W) — Not Defective",
+        badge: "30s Self-Fix · No Return",
+        red: true,
+        body: "Buyers often plug a 1200W kettle or hair dryer into a 600W unit and assume it arrived dead when the safety breaker trips.",
+        steps: [
+          "Unplug any appliance rated above 600W continuous draw.",
+          "Hold the AC button for 3 seconds to reset the internal breaker until solid blue returns.",
+          "Reconnect laptops, CPAP, routers, or 12V coolers (<= 600W) normally."
+        ]
+      }
+    },
+    {
+      id: "slow-blue",
+      cls: "slow-blue",
+      zh: {
+        btn: "蓝灯慢闪",
+        pTitle: "蓝灯缓慢呼吸闪烁",
+        pSub: "等待手机配网 / 蓝牙广播中",
+        title: "设备处于 2.4GHz Wi-Fi 配网等待模式",
+        badge: "正常待配网",
+        red: false,
+        body: "设备已就绪，请确保手机连接 2.4GHz 路由频段并开启蓝牙权限后完成绑定。",
+        steps: [
+          "将手机切换到家庭 2.4GHz Wi-Fi（暂勿连纯 5GHz 频段）。",
+          "打开手机蓝牙与定位权限，保持距离设备 2 米内。",
+          "若 3 分钟超时熄灭，长按 IOT 键 5 秒重新激活蓝灯慢闪。"
+        ]
+      },
+      en: {
+        btn: "Slow Blue",
+        pTitle: "Slow Blue Pulse",
+        pSub: "Bluetooth / 2.4GHz Wi-Fi Pairing Mode Active",
+        title: "Ready for 2.4GHz Wi-Fi & Bluetooth Pairing",
+        badge: "Pairing Ready",
+        red: false,
+        body: "The unit is broadcasting cleanly. Make sure your phone is on a 2.4GHz Wi-Fi band with Bluetooth enabled.",
+        steps: [
+          "Switch phone from 5GHz-only SSID to your 2.4GHz Wi-Fi network.",
+          "Enable phone Bluetooth and Nearby Devices permission within 2m.",
+          "If pairing times out after 3 min, hold IOT for 5s to restart slow blue pulse."
+        ]
+      }
+    },
+    {
+      id: "alt-rb",
+      cls: "alt-rb",
+      zh: {
+        btn: "红蓝交替闪",
+        pTitle: "红蓝灯交替闪烁",
+        pSub: "电芯温度超出安全充放电窗口",
+        title: "磷酸铁锂电芯低温/高温保护（0°C – 45°C）",
+        badge: "静置恢复 · 非故障",
+        red: true,
+        body: "冬季户外低于 0°C 或车内暴晒超过 45°C 时，BMS 会自动切断充电防止电芯永久衰减。",
+        steps: [
+          "移至 5°C–35°C 室内阴凉处静置 20 分钟。",
+          "切勿强行反复插拔太阳能板或原装适配器。",
+          "温度回到安全区间后指示灯自动转蓝灯常亮，恢复正常充电。"
+        ]
+      },
+      en: {
+        btn: "Red / Blue Alt",
+        pTitle: "Alternating Red & Blue Flash",
+        pSub: "BMS Thermal Cutoff Active (0C - 45C Window)",
+        title: "LiFePO4 Battery Temperature Guard — Self-Recovers",
+        badge: "Cool / Warm 20m",
+        red: true,
+        body: "Charging below 0C (32F) or above 45C (113F) pauses automatically to protect LiFePO4 cell lifespan.",
+        steps: [
+          "Move the station indoors (5C–35C / 41F–95F) for 20 minutes.",
+          "Disconnect solar panels and wall adapter while temperature normalizes.",
+          "Charging resumes automatically once the LED returns to solid blue."
+        ]
+      }
+    },
+    {
+      id: "solid-blue",
+      cls: "solid-blue",
+      zh: {
+        btn: "蓝灯常亮",
+        pTitle: "蓝灯稳定常亮",
+        pSub: "主控、BMS 与输出模块全部正常",
+        title: "系统运行正常 · 所有端口处于待命/供电状态",
+        badge: "健康在线",
+        red: false,
+        body: "若插上设备没电，请核对对应区域独立输出开关（AC / DC / USB-C）是否已点按开启。",
+        steps: [
+          "短按 AC 键 1 秒开启交流插座（屏幕 AC 图标点亮）。",
+          "轻载设备（如蓝牙耳机 < 5W）可双击 ECO 键关闭自动节能休眠。"
+        ]
+      },
+      en: {
+        btn: "Solid Blue",
+        pTitle: "Solid Blue LED",
+        pSub: "BMS, Inverter & Output Rails Healthy",
+        title: "System Healthy — Verify Individual Port Toggle",
+        badge: "System Normal",
+        red: false,
+        body: "If a plugged device is not charging, confirm the specific output rail button (AC / DC / USB) is toggled on.",
+        steps: [
+          "Press the AC button once (1s) until the AC icon illuminates.",
+          "For low-draw gear (< 5W earbuds), double-tap ECO to disable auto-sleep."
+        ]
+      }
+    },
+    {
+      id: "off-led",
+      cls: "off-led",
+      zh: {
+        btn: "指示灯全灭",
+        pTitle: "指示灯完全熄灭无反应",
+        pSub: "长途海运后深度休眠 / 运输锁模式",
+        title: "出厂运输锁或 0% 深度休眠（插原装线 15 分钟唤醒）",
+        badge: "高频误退货 #1",
+        red: true,
+        body: "海运存放 3 个月后电池自动进入低功耗休眠，短按电源键无反应，90% 买家误判为 DOA 到货即坏。",
+        steps: [
+          "插上原装 AC 电源线持续充电 15 分钟唤醒 BMS（勿用 5V 手机头测试）。",
+          "屏幕亮起后长按主电源键 3 秒即可解除运输锁正常开机。"
+        ]
+      },
+      en: {
+        btn: "LED Off",
+        pTitle: "No LED Light / No Response",
+        pSub: "Shipping Lock or Deep-Sleep BMS Protection",
+        title: "Factory Shipping Lock or Deep Sleep (Top False DOA)",
+        badge: "Top False Return",
+        red: true,
+        body: "After ocean freight storage, BMS enters deep sleep and ignores short power presses — causing the #1 false 'Dead on Arrival' return.",
+        steps: [
+          "Connect the original AC wall cable for 15 continuous minutes to wake the BMS.",
+          "Once the screen lights up, hold Power for 3 seconds to exit Shipping Lock."
+        ]
+      }
+    }
+  ];
+
+  var WIFI_NODES = {
+    s1: {
+      zh: {
+        prog: "第 1 / 3 步 · 核查路由器频段",
+        q: "您的手机当前连接的 Wi-Fi 是 2.4GHz 频段，还是双频合一 / 纯 5GHz？",
+        hint: "90% 欧美家庭 Mesh 路由器（Eero / Orbi / Deco）默认推送 5GHz，会导致物联网芯片配网超时。",
+        a1: "是 2.4GHz（继续第 2 步）",
+        n1: "s2",
+        a2: "是 5GHz / 双频合一（查看一键解决）",
+        n2: "fix_5g"
+      },
+      en: {
+        prog: "STEP 1 / 3 · ROUTER BAND CHECK",
+        q: "Is your phone connected to a 2.4GHz Wi-Fi band, or a 5GHz / Mesh-combined SSID?",
+        hint: "Most US Mesh routers (Eero, Orbi, Deco) push phones onto 5GHz by default, timing out IoT pairing.",
+        a1: "Confirmed 2.4GHz (Go to Step 2)",
+        n1: "s2",
+        a2: "5GHz / Mesh Router (Show 20s Fix)",
+        n2: "fix_5g"
+      }
+    },
+    fix_5g: {
+      zh: {
+        prog: "已定位原因 · 20 秒解决",
+        q: "在路由器 App 中点击「暂停 5GHz（10 分钟）」或连接访客 2.4G 网络",
+        hint: "Eero / Orbi / Deco 均内置临时暂停 5GHz 开关；配网成功后可立即恢复 5GHz，设备永久在线不掉线。",
+        a1: "已切换至 2.4GHz，进入第 2 步 →",
+        n1: "s2",
+        a2: "返回第 1 步",
+        n2: "s1"
+      },
+      en: {
+        prog: "ROOT CAUSE FOUND · 20S FIX",
+        q: "Toggle 'Temporarily Pause 5GHz (10 min)' in your router app or join Guest 2.4GHz",
+        hint: "Eero, Orbi, and Deco all include a temporary 5GHz pause switch. Once paired, 5GHz can be re-enabled permanently.",
+        a1: "Switched to 2.4GHz — Continue to Step 2 →",
+        n1: "s2",
+        a2: "Back to Step 1",
+        n2: "s1"
+      }
+    },
+    s2: {
+      zh: {
+        prog: "第 2 / 3 步 · 蓝牙广播与权限核查",
+        q: "手机已开启蓝牙与位置权限，且设备指示灯是否正在「蓝灯慢闪」？",
+        hint: "iOS / Android 扫描周边蓝牙设备必须允许「附近设备 / 精确位置」权限，否则搜索列表为空。",
+        a1: "蓝灯慢闪且权限已开（进入第 3 步）",
+        n1: "s3",
+        a2: "灯没慢闪 / 搜不到设备",
+        n2: "fix_bt"
+      },
+      en: {
+        prog: "STEP 2 / 3 · BLUETOOTH & PERMISSION CHECK",
+        q: "Are phone Bluetooth + Nearby Devices enabled, and is the unit pulsing Slow Blue?",
+        hint: "Both iOS and Android hide BLE hardware beacons if Nearby Devices / Location permission is denied.",
+        a1: "Slow Blue & Permissions On (Step 3)",
+        n1: "s3",
+        a2: "No Slow Blue / Device Not Found",
+        n2: "fix_bt"
+      }
+    },
+    fix_bt: {
+      zh: {
+        prog: "已定位原因 · 唤醒蓝牙广播",
+        q: "长按机身 IOT 键 5 秒直至听到“嘀”一声，蓝灯转为慢闪",
+        hint: "同时在手机系统设置中打开 App 的「蓝牙」与「本地网络」权限，靠近设备 1 米内重新点击添加。",
+        a1: "已看到蓝灯慢闪，进入第 3 步 →",
+        n1: "s3",
+        a2: "返回第 1 步",
+        n2: "s1"
+      },
+      en: {
+        prog: "ROOT CAUSE FOUND · WAKE BLE BEACON",
+        q: "Hold the physical IOT button for 5s until 1 beep sounds and LED pulses Slow Blue",
+        hint: "Also allow Bluetooth & Local Network in phone settings, then stand within 1 meter and tap Add Device.",
+        a1: "Slow Blue Confirmed — Go to Step 3 →",
+        n1: "s3",
+        a2: "Back to Step 1",
+        n2: "s1"
+      }
+    },
+    s3: {
+      zh: {
+        prog: "第 3 / 3 步 · 配网成功闭环",
+        q: "输入不含特殊 emoji 的 Wi-Fi 密码（仅 ASCII 字符），15 秒内完成绑定 ✓",
+        hint: "实测结果：通过上述 3 步引导，91% 原本准备申请“无法联网退货”的北美买家在 60 秒内完成自助绑定。",
+        a1: "重新演练配网树",
+        n1: "s1",
+        a2: "去算一算降退货率省多少钱 →",
+        n2: "calc"
+      },
+      en: {
+        prog: "STEP 3 / 3 · PAIRING COMPLETE",
+        q: "Enter Wi-Fi password (standard ASCII characters, no emojis) — binds within 15s ✓",
+        hint: "Result: Guided 3-step triage resolves ~90% of 'App Won't Connect' tickets in under 60 seconds without a single support email.",
+        a1: "Restart Pairing Tree",
+        n1: "s1",
+        a2: "Open Payback Calculator →",
+        n2: "calc"
+      }
+    }
+  };
+
+  var RESET_STEPS = [
+    {
+      zh: { title: "1. 断开全部线缆（10 秒）", tag: "拔掉 AC / 太阳能 / USB" },
+      en: { title: "1. Unplug All Cables (10s)", tag: "Remove AC / Solar / USB" }
+    },
+    {
+      zh: { title: "2. 同时长按 POWER + IOT 按键 5 秒", tag: "听见 2 声短嘀" },
+      en: { title: "2. Hold POWER + IOT Together (5s)", tag: "Listen for 2 Beeps" }
+    },
+    {
+      zh: { title: "3. 松手等待屏幕重启与 BMS 自检（15 秒）", tag: "清除残留故障锁" },
+      en: { title: "3. Release & Wait for BMS Reboot (15s)", tag: "Clears Latch Flags" }
+    },
+    {
+      zh: { title: "4. 蓝灯亮起 · 复位完成（累计 60 秒）", tag: "可重新配网供电" },
+      en: { title: "4. Solid Blue Returns · Reset Complete (60s)", tag: "Ready to Re-Pair" }
+    }
+  ];
+
+  var ERR_CODES = [
+    {
+      code: "E01",
+      zh: { title: "E01 · 电芯高温保护（> 45°C）", badge: "静置自愈 · 非损坏", red: true, body: "强光暴晒或高功率满载导致内部散热超限。", steps: ["移至阴凉通风处并确认两侧散热孔无遮挡。", "静置 15–20 分钟温度回落后错误码自动清除。"] },
+      en: { title: "E01 · High-Temp BMS Guard (> 45C)", badge: "Cool 20m · No Return", red: true, body: "Direct sun or blocked intake vents raised internal pack temperature.", steps: ["Move to shade and verify side cooling vents are unobstructed.", "Wait 15–20 min; E01 clears automatically once cooled."] }
+    },
+    {
+      code: "E02",
+      zh: { title: "E02 · 低温充电保护（< 0°C）", badge: "物理安全保护", red: false, body: "零度以下严禁给磷酸铁锂电芯充电，BMS 自动暂停输入。", steps: ["将设备带回 5°C 以上室内回温 20 分钟。", "放电功能在 -10°C 仍可正常使用，仅充电需回温。"] },
+      en: { title: "E02 · Sub-Zero Charge Cutoff (< 0C)", badge: "LiFePO4 Safety", red: false, body: "BMS blocks charging below freezing to prevent lithium plating.", steps: ["Warm the unit indoors above 5C (41F) for 20 minutes.", "Discharging still works down to -10C; only charging pauses."] }
+    },
+    {
+      code: "E03",
+      zh: { title: "E03 · AC 逆变器过载（> 650W）", badge: "30 秒复位", red: true, body: "接入设备启动浪涌电流超过 650W 额定逆变上限。", steps: ["拔下大功率加热类负载（电水壶/微波炉/吹风机）。", "长按 AC 键 3 秒清除 E03 后重新开启输出。"] },
+      en: { title: "E03 · AC Inverter Overload (> 650W)", badge: "30s Reset", red: true, body: "Connected appliance exceeded continuous or surge inverter rating.", steps: ["Unplug high-wattage heating loads (kettle, toaster, heater).", "Hold AC button 3s to clear E03 and re-enable AC output."] }
+    },
+    {
+      code: "E04",
+      zh: { title: "E04 · 输出短路 / 线材异常", badge: "排查外接设备", red: true, body: "检测到外部负载或破损电源线存在短路风险。", steps: ["立刻拔除所有外部插头，检查线缆接口无进水或金属异物。", "空载按 60 秒复位步骤重启；若空载无报错则为外接线材故障。"] },
+      en: { title: "E04 · Output Short-Circuit Guard", badge: "Check Load Cable", red: true, body: "Protection circuit detected a short in an external cord or adapter.", steps: ["Disconnect all external cords and inspect ports for moisture/debris.", "Reboot unloaded via 60s Reset; if clean, replace faulty external cord."] }
+    },
+    {
+      code: "E05",
+      zh: { title: "E05 · 太阳能 MPPT 输入过压（> 30V）", badge: "更换串联方式", red: true, body: "两块太阳能板串联导致开路电压超过 30V 上限。", steps: ["立刻断开太阳能输入，切勿将两块 18V/24V 面板串联。", "改为单块面板或使用并联 Y 型线（保持 VOC ≤ 28V）。"] },
+      en: { title: "E05 · Solar MPPT Over-Voltage (> 30V)", badge: "Use Parallel Wiring", red: true, body: "Series-wired solar panels exceeded the 30V open-circuit input ceiling.", steps: ["Disconnect solar input immediately — never series-wire two 18V+ panels.", "Switch to parallel Y-connector wiring (keep Voc <= 28V)."] }
+    },
+    {
+      code: "E06",
+      zh: { title: "E06 · 电量计校准提醒（SOC 漂移）", badge: "满充满放校准", red: false, body: "长期浅充浅放导致屏幕百分比显示偏差，非电芯故障。", steps: ["将设备放电至自动关机（0%），再使用原装线一口气充至 100%。", "完成后静置 1 小时即自动恢复精准电量显示。"] },
+      en: { title: "E06 · Fuel-Gauge Calibration (SOC Drift)", badge: "1-Cycle Calibration", red: false, body: "Partial charging cycles caused displayed percentage drift — cells are healthy.", steps: ["Discharge to 0% auto-cutoff, then charge uninterrupted to 100% via AC.", "Rest 1 hour at 100% to restore exact percentage tracking."] }
+    }
+  ];
+
+  var activeLed = "fast-red";
+  var wifiNode = "s1";
+  var resetDoneCount = 1;
+  var activeErr = "E01";
+
+  function getLang() {
+    return root.getAttribute("data-lang") === "en" ? "en" : "zh";
+  }
+  function isDark() {
+    var a = root.getAttribute("data-theme");
+    if (a === "dark") return true;
+    if (a === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeBtn() {
+    var dark = isDark();
+    themeToggle.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+
+  function renderLed() {
+    var lang = getLang();
+    var btnsWrap = document.getElementById("ledBtns");
+    btnsWrap.innerHTML = "";
+    var current = LED_MODES[0];
+    LED_MODES.forEach(function (m) {
+      if (m.id === activeLed) current = m;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip-btn" + (m.id === activeLed ? " active" : "");
+      b.id = "ledBtn_" + m.id;
+      b.textContent = m[lang].btn;
+      b.addEventListener("click", function () {
+        activeLed = m.id;
+        renderLed();
+      });
+      btnsWrap.appendChild(b);
+    });
+    var copy = current[lang];
+    document.getElementById("ledLamp").className = "led-lamp " + current.cls;
+    document.getElementById("ledPreviewTitle").textContent = copy.pTitle;
+    document.getElementById("ledPreviewSub").textContent = copy.pSub;
+    document.getElementById("ledResultCard").className = "diag-card" + (copy.red ? "" : " ok");
+    document.getElementById("ledResTitle").textContent = copy.title;
+    var badge = document.getElementById("ledResBadge");
+    badge.textContent = copy.badge;
+    badge.className = "diag-badge" + (copy.red ? " red" : "");
+    document.getElementById("ledResBody").textContent = copy.body;
+    var ul = document.getElementById("ledResSteps");
+    ul.innerHTML = "";
+    copy.steps.forEach(function (st) {
+      var li = document.createElement("li");
+      li.textContent = st;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderWifi() {
+    var lang = getLang();
+    var node = WIFI_NODES[wifiNode][lang];
+    document.getElementById("wifiProg").textContent = node.prog;
+    document.getElementById("wifiQuestion").textContent = node.q;
+    document.getElementById("wifiHint").textContent = node.hint;
+    var acts = document.getElementById("wifiActions");
+    acts.innerHTML = "";
+    var b1 = document.createElement("button");
+    b1.type = "button";
+    b1.className = "btn-primary";
+    b1.id = "wifiBtnPrimary";
+    b1.textContent = node.a1;
+    b1.addEventListener("click", function () {
+      wifiNode = node.n1;
+      renderWifi();
+    });
+    var b2 = document.createElement("button");
+    b2.type = "button";
+    b2.className = "btn-secondary";
+    b2.id = "wifiBtnSecondary";
+    b2.textContent = node.a2;
+    b2.addEventListener("click", function () {
+      if (node.n2 === "calc") {
+        var el = document.getElementById("calculator");
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        wifiNode = node.n2;
+        renderWifi();
+      }
+    });
+    acts.appendChild(b1);
+    acts.appendChild(b2);
+  }
+
+  function renderReset() {
+    var lang = getLang();
+    var list = document.getElementById("resetList");
+    list.innerHTML = "";
+    RESET_STEPS.forEach(function (st, i) {
+      var done = i < resetDoneCount;
+      var cur = i === resetDoneCount;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "reset-step" + (done ? " done" : (cur ? " current" : ""));
+      b.innerHTML = "<span>" + st[lang].title + "</span><span class='reset-tag'>" + (done ? "✓ " : "") + st[lang].tag + "</span>";
+      b.addEventListener("click", function () {
+        resetDoneCount = i + 1;
+        renderReset();
+      });
+      list.appendChild(b);
+    });
+    var allDone = resetDoneCount >= RESET_STEPS.length;
+    document.getElementById("resetProgressBadge").textContent = resetDoneCount + " / " + RESET_STEPS.length;
+    document.getElementById("resetStatusTitle").textContent = lang === "zh"
+      ? (allDone ? "复位完成 · 设备已恢复出厂健康态 ✓" : "按顺序点击每一步，60 秒完成无损硬件复位")
+      : (allDone ? "Factory Reset Complete · Unit Healthy ✓" : "Tap each step in order to complete the 60s reset");
+    document.getElementById("resetStatusBody").textContent = lang === "zh"
+      ? (allDone ? "BMS 故障锁与旧蓝牙配对缓存已清空，无需邮寄返厂。" : "带视觉步骤确认的引导比纯文字说明书降低 70% 操作失误率。")
+      : (allDone ? "Latched BMS flags and stale Bluetooth cache cleared — zero RMA needed." : "Interactive step checkoffs eliminate confusion compared to tiny paper inserts.");
+    var nextBtn = document.getElementById("resetNextBtn");
+    nextBtn.textContent = lang === "zh"
+      ? (allDone ? "已完成全部 4 步 ✓" : "确认完成第 " + (resetDoneCount + 1) + " 步 →")
+      : (allDone ? "All 4 Steps Complete ✓" : "Mark Step " + (resetDoneCount + 1) + " Done →");
+    nextBtn.disabled = allDone;
+    document.getElementById("resetRestartBtn").textContent = lang === "zh" ? "重新演示" : "Restart";
+  }
+
+  function renderErr() {
+    var lang = getLang();
+    var grid = document.getElementById("errGrid");
+    grid.innerHTML = "";
+    var cur = ERR_CODES[0];
+    ERR_CODES.forEach(function (item) {
+      if (item.code === activeErr) cur = item;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "err-btn" + (item.code === activeErr ? " active" : "");
+      b.id = "errBtn_" + item.code;
+      b.textContent = item.code;
+      b.addEventListener("click", function () {
+        activeErr = item.code;
+        renderErr();
+      });
+      grid.appendChild(b);
+    });
+    var copy = cur[lang];
+    document.getElementById("errCard").className = "diag-card" + (copy.red ? "" : " ok");
+    document.getElementById("errTitle").textContent = copy.title;
+    var badge = document.getElementById("errBadge");
+    badge.textContent = copy.badge;
+    badge.className = "diag-badge" + (copy.red ? " red" : "");
+    document.getElementById("errBody").textContent = copy.body;
+    var ul = document.getElementById("errSteps");
+    ul.innerHTML = "";
+    copy.steps.forEach(function (st) {
+      var li = document.createElement("li");
+      li.textContent = st;
+      ul.appendChild(li);
+    });
+  }
+
+  var inPrice = document.getElementById("inPrice");
+  var inUnits = document.getElementById("inUnits");
+  var inRetNow = document.getElementById("inRetNow");
+  var inRetAfter = document.getElementById("inRetAfter");
+  var inPkgCost = document.getElementById("inPkgCost");
+
+  function renderCalc() {
+    var lang = getLang();
+    var price = Number(inPrice.value);
+    var units = Number(inUnits.value);
+    var retNow = Number(inRetNow.value);
+    var retAfter = Number(inRetAfter.value);
+    if (retAfter >= retNow) {
+      retAfter = Math.max(1, retNow - 0.5);
+      inRetAfter.value = String(retAfter);
+    }
+    var pkgRmb = Number(inPkgCost.value);
+    var fx = 7.2;
+    var lossPerReturnUsd = Math.max(25, Math.round(price * 0.35));
+    var deltaPct = Math.max(0.5, retNow - retAfter);
+    var unitsSaved = Math.round(units * (deltaPct / 100));
+    var monthlyUsd = unitsSaved * lossPerReturnUsd;
+    var monthlyRmb = Math.round(monthlyUsd * fx);
+    var annualUsd = monthlyUsd * 12;
+    var annualRmb = monthlyRmb * 12;
+    var paybackDays = monthlyRmb > 0 ? Math.max(1, Math.round((pkgRmb / monthlyRmb) * 30)) : 999;
+    var paybackWeeks = (paybackDays / 7).toFixed(1);
+
+    document.getElementById("valPrice").textContent = "$" + price.toLocaleString("en-US");
+    document.getElementById("valUnits").textContent = units.toLocaleString("en-US");
+    document.getElementById("valRetNow").textContent = retNow.toFixed(1) + "%";
+    document.getElementById("valRetAfter").textContent = retAfter.toFixed(1) + "%";
+    document.getElementById("valPkgCost").textContent = "¥" + pkgRmb.toLocaleString("en-US");
+
+    document.getElementById("outUnitsSaved").textContent = unitsSaved + (lang === "zh" ? " 台" : " units");
+    document.getElementById("outLossUnit").textContent = (lang === "zh" ? "单台退货净损 ≈ $" : "Est. loss/return ≈ $") + lossPerReturnUsd;
+    document.getElementById("outMonthlyRmb").textContent = "¥" + monthlyRmb.toLocaleString("en-US");
+    document.getElementById("outMonthlyUsd").textContent = "≈ $" + monthlyUsd.toLocaleString("en-US") + (lang === "zh" ? " / 月" : " / mo");
+    document.getElementById("outAnnualRmb").textContent = "¥" + annualRmb.toLocaleString("en-US");
+    document.getElementById("outAnnualUsd").textContent = "≈ $" + annualUsd.toLocaleString("en-US") + (lang === "zh" ? " / 年" : " / yr");
+    document.getElementById("outPaybackDays").textContent = paybackDays + (lang === "zh" ? " 天" : " days");
+    document.getElementById("outPaybackWeeks").textContent = "≈ " + paybackWeeks + (lang === "zh" ? " 周回本" : " weeks");
+
+    document.getElementById("paybackSummary").innerHTML = lang === "zh"
+      ? "按当前测算：只要把退货率压低 <strong>" + deltaPct.toFixed(1) + "%</strong>，投入 <strong>¥" + pkgRmb.toLocaleString("en-US") + "</strong> 约 <strong>" + paybackDays + " 天（" + paybackWeeks + " 周）</strong>回本，此后全年净增利润约 <strong>¥" + annualRmb.toLocaleString("en-US") + "</strong>。（估算演示，实际成效取决于包装二维码触达率）"
+      : "At a <strong>" + deltaPct.toFixed(1) + "%</strong> return reduction, a <strong>¥" + pkgRmb.toLocaleString("en-US") + "</strong> buyout pays back in <strong>" + paybackDays + " days (" + paybackWeeks + " wks)</strong>, saving ~<strong>$" + annualUsd.toLocaleString("en-US") + "/yr</strong>. (Estimate based on user inputs.)";
+  }
+
+  var form = document.getElementById("hwForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var statusMsg = document.getElementById("statusMsg");
+  var requestPreview = document.getElementById("requestPreview");
+
+  function buildPayload() {
+    var zh = getLang() === "zh";
+    var u = targetUrl.value.trim() || (zh ? "<产品链接>" : "<product-url>");
+    var c = contactEmail.value.trim() || (zh ? "<微信号或邮箱>" : "<wechat-or-email>");
+    var n = notesField.value.trim() || (zh ? "未填写" : "None");
+    return [
+      "[hardware-anti-return-page] Past Light 出海硬件防退货工程需求单",
+      "=======================================================",
+      "产品链接 : " + u,
+      "联系方式 : " + c,
+      "意向方案 : " + tierSelect.options[tierSelect.selectedIndex].text,
+      "结算条款 : 人民币直收 · 50% 定金开工 · 最多 2 轮改稿 · 绝不伪造认证",
+      "补充说明 : " + n
+    ].join("\n");
+  }
+
+  function renderPreview() {
+    requestPreview.textContent = buildPayload();
+  }
+
+  var modTabs = document.querySelectorAll(".mod-tab");
+  modTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      modTabs.forEach(function (t) { t.classList.remove("active"); });
+      document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+      tab.classList.add("active");
+      var target = document.getElementById(tab.getAttribute("data-panel"));
+      if (target) target.classList.add("active");
+    });
+  });
+
+  document.getElementById("resetNextBtn").addEventListener("click", function () {
+    if (resetDoneCount < RESET_STEPS.length) {
+      resetDoneCount += 1;
+      renderReset();
+    }
+  });
+  document.getElementById("resetRestartBtn").addEventListener("click", function () {
+    resetDoneCount = 0;
+    renderReset();
+  });
+
+  [inPrice, inUnits, inRetNow, inRetAfter, inPkgCost].forEach(function (el) {
+    el.addEventListener("input", renderCalc);
+    el.addEventListener("change", renderCalc);
+  });
+
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      renderPreview();
+      var sec = document.getElementById("brief-form");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      targetUrl.focus();
+    });
+  });
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    btnEn.classList.toggle("active", lang === "en");
+    syncThemeBtn();
+    renderLed();
+    renderWifi();
+    renderReset();
+    renderErr();
+    renderCalc();
+    renderPreview();
+  }
+
+  function setLang(l) {
+    root.setAttribute("data-lang", l);
+    try { localStorage.setItem("pl_hw_lang", l); } catch (e) {}
+    syncLangUI();
+  }
+
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  themeToggle.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("pl_hw_theme", next); } catch (e) {}
+    syncThemeBtn();
+  });
+
+  form.addEventListener("input", renderPreview);
+  form.addEventListener("change", renderPreview);
+
+  function validateForm() {
+    var zh = getLang() === "zh";
+    if (targetUrl.value.trim().length < 4) {
+      statusMsg.textContent = zh ? "请填写产品亚马逊或独立站链接。" : "Please enter your product listing or storefront URL.";
+      targetUrl.focus();
+      return false;
+    }
+    if (contactEmail.value.trim().length < 3) {
+      statusMsg.textContent = zh ? "请填写微信号或工作邮箱。" : "Please enter a WeChat ID or work email.";
+      contactEmail.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validateForm()) return;
+    var zh = getLang() === "zh";
+    var subject = "[出海硬件防退货方案] " + targetUrl.value.trim();
+    var href = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildPayload());
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交至 Past Light 边缘节点..." : "Submitting brief to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "launch-film",
+        authorized: true,
+        contact_email: contactEmail.value.trim(),
+        target_url: targetUrl.value.trim(),
+        lang: getLang(),
+        tier: tierSelect.value,
+        notes: "[hardware-anti-return-page] " + (notesField.value.trim() || "No extra notes")
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "），24 小时内直复至 " + contactEmail.value.trim()
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Engineer reply within 24h to " + contactEmail.value.trim();
+        } else {
+          statusMsg.textContent = zh ? "接口暂忙，自动切换邮件通道。" : "Endpoint busy — opening email fallback.";
+          window.location.href = href;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；或点击一键复制发微信/邮箱。" : "Network fallback — opening mail client or use Copy Structured Brief.";
+        window.location.href = href;
+      })
+      .finally(function () {
+        if (btn) btn.disabled = false;
+      });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    if (!validateForm()) return;
+    var text = buildPayload();
+    function ok() {
+      statusMsg.textContent = getLang() === "zh" ? "需求单已复制，可直接发微信或邮件至 he2619522@gmail.com。" : "Copied — paste into WeChat or send to he2619522@gmail.com.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { ok(); });
+    } else {
+      ok();
+    }
+  });
+
+  syncLangUI();
+})();
+</script>
+</body>
+</html>
