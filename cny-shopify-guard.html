@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<title>2027 CNY Shopify Chargeback &amp; Reserve Risk Calculator — Past Light</title>
+<meta name="description" content="2027 Chinese New Year hits 11 days earlier (Feb 5). Calculate your Shopify INR chargeback rate and payout-reserve freeze risk, copy a free zero-app Liquid ETA banner, or deploy 48h automation." />
+<link rel="canonical" href="https://pastlight.dev/cny-shopify-guard.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23141414'/%3E%3Cpath d='M5 24 H11 L15 20 H27' fill='none' stroke='%234A80C4' stroke-width='2.2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cline x1='5' y1='21.5' x2='5' y2='26.5' stroke='%234A80C4' stroke-width='2'/%3E%3Cline x1='27' y1='17.5' x2='27' y2='22.5' stroke='%234A80C4' stroke-width='2'/%3E%3Crect x='10' y='8' width='3.2' height='9.5' rx='0.6' fill='%23C72043'/%3E%3Crect x='16' y='11.5' width='8' height='2.2' rx='0.5' fill='%23F3F1ED'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="2027 CNY Shopify Chargeback &amp; Reserve Risk Calculator — Past Light" />
+<meta property="og:description" content="Calculate your 2027 Chinese New Year Shopify INR dispute ratio and rolling-reserve exposure in 30 seconds. Includes a free native Shopify Liquid ETA banner generator." />
+<meta property="og:url" content="https://pastlight.dev/cny-shopify-guard.html" />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var l = localStorage.getItem("pl_cny_guard_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #6E6E6E;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --accent-soft: rgba(199, 32, 67, 0.08);
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #888888;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --accent-soft: rgba(240, 65, 94, 0.14);
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #888888;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --accent-soft: rgba(240, 65, 94, 0.14);
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 38px 20px 68px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before { content: ""; width: 3px; height: 14px; background: var(--accent); border-radius: 1px; }
+  nav { display: flex; align-items: center; gap: 10px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch { width: 1px; height: 10px; background: var(--blue-notch); transform: skewX(-16deg); pointer-events: none; }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink-line); transition: color 120ms var(--ease), border-color 120ms var(--ease); }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch { display: inline-flex; background: var(--trough); border-radius: 4px; padding: 2px; gap: 2px; user-select: none; }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active { background: var(--surface); color: var(--ink); border-bottom-color: var(--accent); border-radius: 3px 3px 0 0; font-weight: 600; }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--blue-axis); pointer-events: none; }
+  .caliper-horizon::before, .caliper-horizon::after { content: ""; position: absolute; top: -2px; width: 1px; height: 5px; background: var(--blue-tick); }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin { position: absolute; left: 0; top: -0.5px; width: 22px; height: 2px; background: var(--blue-tick); }
+  .kicker { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; user-select: none; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; margin-bottom: 12px; max-width: 860px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 790px; margin-bottom: 22px; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 17px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 5px;
+    padding: 10px 17px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-accent:hover { opacity: 0.92; color: #FFFFFF; border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 15px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-bottom: 24px; }
+  .fact { padding: 13px 15px 14px; background: var(--surface); border-radius: 6px; box-shadow: var(--shadow-lift); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .fact::before { content: ""; display: block; width: 16px; height: 2px; background: var(--blue-tick); margin-bottom: 8px; }
+  .fact.focus::before { background: var(--accent); }
+  .fact strong { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 24px 26px 26px;
+    margin-bottom: 22px;
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider { display: flex; align-items: flex-end; height: 8px; margin: 0 0 18px; user-select: none; pointer-events: none; }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%); }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sheet p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .tl-node {
+    background: var(--trough);
+    border-top: 2px solid var(--blue-tick);
+    border-radius: 0 0 6px 6px;
+    padding: 14px 14px 15px;
+    min-width: 0;
+  }
+  .tl-node.peak { border-top: 2.5px solid var(--accent); background: var(--bg); }
+  .tl-date { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  .tl-node.peak .tl-date { color: var(--accent); }
+  .tl-node h3 { font-size: 14px; margin-bottom: 5px; }
+  .tl-node p { font-size: 12.8px; color: var(--muted); margin-bottom: 0; line-height: 1.5; }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .ctrl-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: grid;
+    gap: 14px;
+  }
+  .slider-row { display: grid; gap: 6px; }
+  .slider-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .slider-top label { font-family: var(--mono); font-size: 12px; color: var(--ink); font-weight: 600; }
+  .num-wrap { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .num-input {
+    width: 84px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 4px 7px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+  }
+  .num-input:focus { border-bottom-color: var(--accent); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 6px;
+  }
+  .risk-panel {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 18px 18px 20px;
+    display: grid;
+    gap: 14px;
+  }
+  .risk-panel.safe { border-left-color: var(--blue-tick); }
+  .risk-badge {
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .risk-panel.safe .risk-badge { background: var(--trough); color: var(--ink); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface); border-radius: 5px; padding: 12px 13px; }
+  .kpi-label { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; word-break: break-word; }
+  .kpi-val.danger { color: var(--accent); }
+  .gauge-wrap { background: var(--surface); border-radius: 5px; padding: 12px 14px; }
+  .gauge-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+  .gauge-track { position: relative; height: 12px; background: var(--trough); border-radius: 3px; overflow: visible; margin: 14px 0 18px; }
+  .gauge-fill { height: 100%; border-radius: 3px; background: var(--ink); transition: width 165ms var(--ease), background-color 165ms var(--ease); max-width: 100%; }
+  .gauge-fill.danger { background: var(--accent); }
+  .gauge-mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--blue-tick); }
+  .gauge-mark.red { background: var(--accent); }
+  .gauge-mark-lbl { position: absolute; top: 18px; transform: translateX(-50%); font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
+  .gauge-mark.red .gauge-mark-lbl { color: var(--accent); font-weight: 700; }
+  .calc-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 0 !important; }
+  .snippet-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .banner-demo {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .banner-demo strong { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 3px; }
+  pre {
+    background: var(--trough);
+    border-left: 2.5px solid var(--blue-tick);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 15px;
+    font-family: var(--mono);
+    font-size: 11.8px;
+    line-height: 1.52;
+    overflow-x: auto;
+    color: var(--ink);
+    user-select: text;
+    margin-bottom: 12px;
+  }
+  .dual-pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .plan {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plan.featured { background: var(--bg); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; }
+  .plan.rmb { background: var(--bg); border-left: 3px solid var(--blue-tick); border-radius: 0 6px 6px 0; }
+  .plan-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.03em; text-transform: uppercase; }
+  .plan.featured .plan-tag { color: var(--accent); font-weight: 700; }
+  .plan-price { font-family: var(--mono); font-size: 25px; font-weight: 700; color: var(--ink); margin: 4px 0 4px; }
+  .plan-price span { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .plan ul { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+  .plan li { padding-left: 14px; position: relative; line-height: 1.48; }
+  .plan li::before { content: "—"; position: absolute; left: 0; color: var(--ink); font-family: var(--mono); }
+  .plan.featured li::before { color: var(--accent); }
+  .escrow-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--blue-tick);
+    border-radius: 0 6px 6px 0;
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .escrow-band strong { color: var(--ink); }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  input[type="text"], input[type="url"], input[type="email"], select, textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 9px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--accent); }
+  textarea { resize: vertical; min-height: 80px; font-family: var(--mono); font-size: 12.5px; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    margin: 12px 0 14px;
+  }
+  .check-item { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; flex-shrink: 0; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .preview-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+  .preview-pre { background: var(--trough); border-left: 2px solid var(--ink-line); border-radius: 0 6px 6px 0; padding: 12px 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; color: var(--muted); margin-bottom: 0; }
+  footer {
+    position: relative;
+    margin-top: 32px;
+    padding-top: 18px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 820px) {
+    .timeline-grid, .calc-grid, .snippet-controls, .dual-pricing, .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    .wrap { padding: 22px 14px 52px; }
+    .sheet { padding: 18px 16px 20px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">Past Light</a>
+      <nav aria-label="Main navigation">
+        <a href="./checkout-guard.html"><span data-en>Checkout Guard</span><span data-zh>结账与像素守卫</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./shopify-functions.html"><span data-en>Shopify Functions</span><span data-zh>Shopify 函数迁移</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a class="nav-active" href="./cny-shopify-guard.html"><span data-en>2027 CNY Guard</span><span data-zh>2027 春节防拒付</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./brand-launch-cn.html"><span data-en>CN Export Growth</span><span data-zh>中文出海增长</span></a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="btnEn">EN</button>
+          <button type="button" class="lang-btn" id="btnZh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Dark</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <div class="kicker" data-en>2027 DING-WEI LUNAR NEW YEAR · SHOPIFY CHARGEBACK &amp; RESERVE FREEZE GUARD</div>
+    <div class="kicker" data-zh>2027 丁未年春节 · SHOPIFY 独立站防拒付风险计算器与 48 小时自动化防损</div>
+
+    <h1 data-en>2027 Chinese New Year hits 11 days earlier — calculate your Shopify chargeback &amp; reserve freeze risk before factories close.</h1>
+    <h1 data-zh>2027 丁未年春节提前 11 天——在工厂截单前，30 秒算清你的 Shopify 独立站拒付率与保证金冻结风险。</h1>
+
+    <p class="lead" data-en>CNY Eve lands on Feb 5, 2027 — 11 days earlier than 2026. China factory output ramps down Jan 9 and line-haul cut-offs hit Jan 25–30. Stores that leave standard 2–4 day shipping promises live quietly cross the 0.75% processor warning line and 1.0% payout-reserve freeze threshold via "Item Not Received" (INR) disputes.</p>
+    <p class="lead" data-zh>2027 年除夕落在 2 月 5 日，比 2026 年整整提前 11 天。1 月 9 日起工厂陆续减产，1 月 25–30 日全面截单，3 月中旬才恢复满产。如果独立站商品页仍挂着「2–4 天发货」，春节积压引发的未收到货（INR）争议会迅速冲破 0.75% 通道预警线与 1.0% 保证金冻结红线。</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#calculator"><span data-en>Calculate Store Freeze Risk →</span><span data-zh>立即测算冻结风险 →</span></a>
+      <a class="btn-secondary" href="#snippet-preview"><span data-en>Copy Free Native Liquid ETA Bar</span><span data-zh>免费复制原生 Liquid 交期条</span></a>
+      <a class="btn-secondary" href="https://afdian.com/item/16986d74faf411f1813c525400c8052f" target="_blank" rel="noopener noreferrer"><span data-en>China Seller Kit (¥199 RMB) ↗</span><span data-zh>国内卖家 ¥199 爱发电自助包 ↗</span></a>
+    </div>
+
+    <div class="facts">
+      <div class="fact focus"><strong>2027-02-05 (11d Earlier)</strong><span data-en>CNY Eve arrives 11 days earlier than 2026</span><span data-zh>2027 春节比 2026 提前 11 天</span></div>
+      <div class="fact"><strong>0.75% / 1.00% Redlines</strong><span data-en>Processor warning &amp; rolling-reserve freeze</span><span data-zh>支付通道预警线与冻结红线</span></div>
+      <div class="fact"><strong>$0 Monthly App Fees</strong><span data-en>Pure native Shopify Liquid + Flow rules</span><span data-zh>纯原生 Liquid 代码，零月租插件</span></div>
+      <div class="fact"><strong>48h Setup · Zero Prepay Risk</strong><span data-en>Upwork Escrow or Payoneer B2B Invoice</span><span data-zh>支持 48h 落地或 ¥199 全额抵扣</span></div>
+    </div>
+
+    <section class="sheet" id="timeline">
+      <div class="sheet-head">
+        <h2 data-en>1. 2027 Ding-Wei CNY Supply-Chain Disruption Timeline</h2>
+        <h2 data-zh>1. 2027 丁未年春节供应链断产与拒付滞后时间轴</h2>
+        <span class="meta" data-en>Verified 2027 State Council holiday window: Feb 5 – Feb 13</span>
+        <span class="meta" data-zh>国务院法定假期窗口：2027-02-05 至 02-13</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+      <div class="timeline-grid">
+        <div class="tl-node">
+          <div class="tl-date">2027-01-09</div>
+          <h3 data-en>Factory Ramp-Down</h3>
+          <h3 data-zh>工厂提前减产</h3>
+          <p data-en>Migrant labor departures begin; custom SKUs, kitting, and QC turnaround stretch from 3 days to 7–10 days.</p>
+          <p data-zh>一线工人陆续返乡，定制 SKU、贴标换箱与质检排期拉长一倍，隐性延迟开始累积。</p>
+        </div>
+        <div class="tl-node peak">
+          <div class="tl-date">2027-01-25 — 01-30</div>
+          <h3 data-en>Final Dispatch Cut-Off</h3>
+          <h3 data-zh>物流与工厂全面截单</h3>
+          <p data-en>Air express and cross-border line-haul hubs close intakes. Unshipped storefront orders sit silent until mid-February.</p>
+          <p data-zh>专线头程与跨境仓相继截单停发；未及时拦截或改交期提示的订单将静默积压 2–4 周。</p>
+        </div>
+        <div class="tl-node peak">
+          <div class="tl-date">2027-02-05 — 02-13</div>
+          <h3 data-en>Official Holiday (11d Earlier)</h3>
+          <h3 data-zh>国务院放假（提前 11 天）</h3>
+          <p data-en>CNY Eve starts Feb 5 (11 days ahead of 2026). Zero factory dispatch while overseas buyers expect normal delivery.</p>
+          <p data-zh>2027 春节比 2026 提前 11 天，国内全线停工，欧美买家却按常规时效等待收货。</p>
+        </div>
+        <div class="tl-node">
+          <div class="tl-date">2027-03 Mid-Month</div>
+          <h3 data-en>Full Capacity &amp; INR Peak</h3>
+          <h3 data-zh>3 月中旬满产与拒付高峰</h3>
+          <p data-en>Factories clear backlogs by mid-March — right when delayed Jan/Feb buyers file peak INR chargebacks (21–35d lag).</p>
+          <p data-zh>3 月中旬产能才完全恢复，但 1–2 月积压订单恰在此时迎来 21–35 天滞后未收到货拒付潮。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="calculator">
+      <div class="sheet-head">
+        <h2 data-en>2. Live Shopify Chargeback &amp; Reserve Freeze Risk Calculator</h2>
+        <h2 data-zh>2. 实时互动「拒付率与保证金冻结风险计算器」</h2>
+        <span class="meta" data-en>100% browser-local math · zero data uploaded</span>
+        <span class="meta" data-zh>纯浏览器本地实时演算 · 绝不上传店铺数据</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="ctrl-card">
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="inOrders"><span data-en>Monthly Order Volume</span><span data-zh>月订单量</span></label>
+              <span class="num-wrap"><input type="number" class="num-input" id="inOrders" value="1200" min="50" max="50000" step="50" /><span data-en>orders/mo</span><span data-zh>单/月</span></span>
+            </div>
+            <input type="range" id="rngOrders" value="1200" min="50" max="10000" step="50" aria-label="Monthly orders slider" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="inAov"><span data-en>Average Order Value (AOV)</span><span data-zh>客单价（美元）</span></label>
+              <span class="num-wrap">$<input type="number" class="num-input" id="inAov" value="85" min="10" max="5000" step="5" /></span>
+            </div>
+            <input type="range" id="rngAov" value="85" min="15" max="1000" step="5" aria-label="Average order value slider" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="inPromiseDays"><span data-en>Current Page Promised Dispatch</span><span data-zh>当前页面承诺发货天数</span></label>
+              <span class="num-wrap"><input type="number" class="num-input" id="inPromiseDays" value="3" min="1" max="30" step="1" /><span data-en>days</span><span data-zh>天</span></span>
+            </div>
+            <input type="range" id="rngPromiseDays" value="3" min="1" max="25" step="1" aria-label="Promised dispatch days slider" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="inCnShare"><span data-en>China Supply-Chain Share</span><span data-zh>中国供应链占比</span></label>
+              <span class="num-wrap"><input type="number" class="num-input" id="inCnShare" value="80" min="5" max="100" step="5" />%</span>
+            </div>
+            <input type="range" id="rngCnShare" value="80" min="5" max="100" step="5" aria-label="China supply chain share slider" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="inShutdownDays"><span data-en>Expected Supplier Shutdown Window</span><span data-zh>预计停工断发天数</span></label>
+              <span class="num-wrap"><input type="number" class="num-input" id="inShutdownDays" value="22" min="7" max="45" step="1" /><span data-en>days</span><span data-zh>天</span></span>
+            </div>
+            <input type="range" id="rngShutdownDays" value="22" min="7" max="45" step="1" aria-label="Expected shutdown days slider" />
+          </div>
+        </div>
+
+        <div class="risk-panel" id="riskPanel" aria-live="polite">
+          <div class="risk-badge" id="riskBadge">WARNING ZONE · ABOVE 0.75%</div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label"><span data-en>CNY-Window Affected Orders</span><span data-zh>春节窗口受影响订单数</span></div>
+              <div class="kpi-val" id="outAffectedOrders">928</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label"><span data-en>Projected INR Dispute Rate</span><span data-zh>预计 INR 未收到货争议率</span></div>
+              <div class="kpi-val danger" id="outInrRate">0.97%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label"><span data-en>Potential Frozen Cash &amp; Exposure</span><span data-zh>潜在被冻结现金流总额</span></div>
+              <div class="kpi-val danger" id="outFrozenCash">$16,200</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label"><span data-en>Est. Disputes + $15 Fee Drag</span><span data-zh>预计拒付笔数与通道罚金</span></div>
+              <div class="kpi-val" id="outDisputeCount">9 · $900</div>
+            </div>
+          </div>
+
+          <div class="gauge-wrap">
+            <div class="gauge-head">
+              <span data-en>INR Dispute Ratio vs. Payment Processor Thresholds (0% – 2.0%)</span>
+              <span data-zh>预计争议率 vs. 支付通道风控阈值（0% – 2.0%）</span>
+              <strong id="outGapLabel">Gap: +19d unwarned</strong>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill danger" id="gaugeFill" style="width:48.5%"></div>
+              <div class="gauge-mark" style="left:37.5%"><span class="gauge-mark-lbl">0.75%</span></div>
+              <div class="gauge-mark red" style="left:50%"><span class="gauge-mark-lbl">1.00% FREEZE</span></div>
+            </div>
+          </div>
+
+          <p class="calc-note" data-en>Scenario model compares unwarned delay gap (shutdown days minus storefront promise) against standard payment-processor 0.75% early-warning and 1.00% rolling-reserve (10%–20% hold) thresholds. Raise promised dispatch days or add transparent ETA banners to watch dispute exposure drop immediately.</p>
+          <p class="calc-note" data-zh>风险模型基于「未提示延迟差（停工天数 − 页面承诺发货天数）」对比主流支付通道 0.75% 预警线与 1.00% 滚动保证金冻结红线（按 10%–20% 扣留估算）。试着调高承诺交期或部署动态提示条，即可直观看到争议率显著回落。</p>
+
+          <button type="button" class="btn-primary" id="syncDiagBtn"><span data-en>Attach Snapshot to Free 1-Page Diagnostic ↓</span><span data-zh>带入测算数据领取免费 1 页诊断卡 ↓</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="snippet-preview">
+      <div class="sheet-head">
+        <h2 data-en>3. Free Loss-Prevention Preview: Zero-App Shopify Native Dynamic ETA Banner</h2>
+        <h2 data-zh>3. 免费防损预览：一键生成 Shopify 原生动态交期提示条（0 插件月费）</h2>
+        <span class="meta" data-en>Pure Shopify Liquid + HTML · Auto-activates &amp; auto-retires by date</span>
+        <span class="meta" data-zh>纯 Liquid/HTML 原生片段 · 到点自动显隐、不拖慢结账速度</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="snippet-controls">
+        <div class="field">
+          <label for="snStart"><span data-en>Banner Start Date</span><span data-zh>提示条自动生效日</span></label>
+          <input type="text" id="snStart" value="2027-01-20" />
+        </div>
+        <div class="field">
+          <label for="snResume"><span data-en>Resume Dispatch Date</span><span data-zh>预计恢复发货日期</span></label>
+          <input type="text" id="snResume" value="2027-02-16" />
+        </div>
+        <div class="field">
+          <label for="snNote"><span data-en>Storefront Dispatch Notice</span><span data-zh>英文前台透明交期文案</span></label>
+          <input type="text" id="snNote" value="Lunar New Year Dispatch Window: Orders placed now ship in priority queue starting Feb 16, 2027 with live tracking." />
+        </div>
+      </div>
+
+      <div class="banner-demo">
+        <strong>LIVE STOREFRONT PREVIEW · PDP &amp; CART</strong>
+        <span id="bannerDemoText">Lunar New Year Dispatch Window: Orders placed now ship in priority queue starting Feb 16, 2027 with live tracking.</span>
+      </div>
+
+      <pre id="liquidSnippet"></pre>
+
+      <div class="form-actions" style="margin-bottom:0;">
+        <button type="button" class="btn-primary" id="copySnippetBtn"><span data-en>Copy Native Liquid Snippet</span><span data-zh>一键复制 Liquid 交期提示代码</span></button>
+        <span class="meta" id="snippetStatus"></span>
+      </div>
+    </section>
+
+    <section class="sheet" id="pricing">
+      <div class="sheet-head">
+        <h2 data-en>4. Dual-Track Protection Plans (USD Global &amp; RMB Cross-Border)</h2>
+        <h2 data-zh>4. 双轨变现与 48 小时极速落地套餐（美元定制 / 人民币自助包）</h2>
+        <span class="meta" data-en>Zero recurring app subscriptions · Own every file outright</span>
+        <span class="meta" data-zh>一次交付永久自有 · 告别月费插件与隐性抽成</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <div class="dual-pricing">
+        <div class="plan">
+          <div>
+            <div class="plan-tag" data-en>USD · STANDARD AUTOMATION KIT</div>
+            <div class="plan-tag" data-zh>海外美元 · 标品自动化防损包</div>
+            <h3 data-en>CNY Chargeback Shield Kit</h3>
+            <h3 data-zh>独立站春节防拒付标品包</h3>
+            <div class="plan-price">$249 <span>/ one-time</span></div>
+            <ul>
+              <li data-en>Auto-dated Liquid ETA banners for Product, Cart &amp; Order Status pages</li>
+              <li data-zh>商品页、购物车与订单状态页全套自动日期 Liquid 交期提示模块</li>
+              <li data-en>3-stage Shopify Flow / Klaviyo proactive dispatch-update email templates</li>
+              <li data-zh>3 阶段 Shopify Flow / Klaviyo 主动延迟安抚邮件模板，拦截客服与拒付</li>
+              <li data-en>Shopify Payments &amp; PayPal INR evidence PDF binder &amp; rebuttal scripts</li>
+              <li data-zh>Shopify Payments 与 PayPal 未收到货抗辩留证清单与英文举证模板</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-secondary" data-pick-plan="Standard Automation Kit ($249)"><span data-en>Start with Free 1-Page Diagnostic →</span><span data-zh>先领免费 1 页诊断卡 →</span></button>
+        </div>
+
+        <div class="plan featured">
+          <div>
+            <div class="plan-tag" data-en>USD · 48H DONE-FOR-YOU SETUP</div>
+            <div class="plan-tag" data-zh>海外美元 · 48 小时全包定制落地</div>
+            <h3 data-en>48h Full Storefront Implementation</h3>
+            <h3 data-zh>48 小时工程师代部署与全链路验收</h3>
+            <div class="plan-price">$499 <span>/ one-time</span></div>
+            <ul>
+              <li data-en>Everything in the $249 Kit installed cleanly on a duplicate theme branch</li>
+              <li data-zh>含 $249 全部资产，直接在您的 Shopify 主题副本分支完成零破坏安装</li>
+              <li data-en>High-risk CNY SKU tagging + automated Flow / Klaviyo delay-notice wiring</li>
+              <li data-zh>高危断货 SKU 自动打标 + 停工期邮件提醒自动化流程端到端联调</li>
+              <li data-en>Real mobile &amp; desktop checkout regression proof before you publish live</li>
+              <li data-zh>上线前提供手机端 + 桌面端实机结账回放验收证明，绝不误伤转化率</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-primary" data-pick-plan="48h Done-For-You Setup ($499)"><span data-en>Request Free 1-Page Diagnostic ($499) →</span><span data-zh>预约 48h 落地（先看免费诊断）→</span></button>
+        </div>
+
+        <div class="plan rmb">
+          <div>
+            <div class="plan-tag" data-en>CHINA DTC · 24/7 SELF-SERVE RMB</div>
+            <div class="plan-tag" data-zh>国内出海独立站 · 爱发电 24/7 自助直购</div>
+            <h3 data-en>CNY 2027 Self-Serve RMB Toolkit</h3>
+            <h3 data-zh>2027 春节独立站防拒付实战工具包</h3>
+            <div class="plan-price">¥199 <span data-en>/ Alipay &amp; WeChat</span><span data-zh>/ 支付宝·微信买断</span></div>
+            <ul>
+              <li data-en>Instant 24/7 download via Afdian — tailored for China cross-border Shopify teams</li>
+              <li data-zh>爱发电下单即刻发货：含原生动态交期代码、高危订单拦截规则与中英文客服话术</li>
+              <li data-en>Complete INR chargeback rebuttal checklist &amp; tracking-sync audit playbook</li>
+              <li data-zh>完整未收到货拒付举证留痕 SOP，降低 0.75% 预警与资金冻结风险</li>
+              <li data-en>100% credited toward $499 / custom engineering upgrade within 30 days</li>
+              <li data-zh>30 天内升级 $499 定制落地或全案服务可 100% 全额抵扣尾款</li>
+            </ul>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a class="btn-accent" data-rmb-direct href="https://afdian.com/item/16986d74faf411f1813c525400c8052f" target="_blank" rel="noopener noreferrer"><span data-en>Buy ¥199 RMB Toolkit on Afdian ↗</span><span data-zh>¥199 爱发电直购（可全额抵扣）↗</span></a>
+            <a class="meta" data-rmb-store href="https://afdian.com/a/pastlight" target="_blank" rel="noopener noreferrer" style="text-align:center;"><span data-en>Browse Past Light Afdian Storefront ↗</span><span data-zh>查看 Past Light 爱发电店铺主页 ↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="escrow-band">
+        <strong data-en>Zero-Prepayment-Risk Guarantee for Global Clients:</strong>
+        <strong data-zh>海外美元客户零预付风险保障：</strong>
+        <span data-en>We deliver a free 1-page tailored store diagnostic card before you commit $1. Paid projects ($249 / $499) settle strictly via Upwork Escrow milestone protection or Payoneer B2B Invoice upon agreed delivery — zero blind prepayment risk. Note: technical engineering &amp; chargeback-evidence workflow automation only; payment-processor reserve policies remain governed by each processor's merchant terms.</span>
+        <span data-zh>先免费交付 1 页针对您店铺的实测防损诊断卡，确认方案后再走 Upwork Escrow 托管里程碑或 Payoneer 对公账单结算，绝无盲目预付风险。声明：本方案为独立站工程与举证流程防损工具，各支付通道最终风控决策以通道商户条款为准。</span>
+      </div>
+    </section>
+
+    <section class="sheet" id="free-diagnostic">
+      <div class="sheet-head">
+        <h2 data-en>5. Claim Your Free 1-Page Custom CNY Store Diagnostic Card</h2>
+        <h2 data-zh>5. 免费领取 1 页定制《2027 春节独立站防拒付诊断卡》</h2>
+        <span class="meta" data-en>Delivered within 24h · Read-only storefront review · Zero obligation</span>
+        <span class="meta" data-zh>24 小时内回传 · 只读公开页核验 · 零强销</span>
+      </div>
+      <div class="pl-step-divider" aria-hidden="true">
+        <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+        <span class="pl-step-line"></span>
+        <span class="pl-step-end"></span>
+      </div>
+
+      <form id="diagForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="storeUrl"><span data-en>Authorized Shopify Storefront URL *</span><span data-zh>已授权核验的 Shopify 店铺网址 *</span></label>
+            <input type="url" id="storeUrl" required placeholder="https://yourstore.com" />
+          </div>
+          <div class="field">
+            <label for="workEmail"><span data-en>Work Email (or WeChat for CN Teams) *</span><span data-zh>工作邮箱（用于接收 1 页诊断 PDF）*</span></label>
+            <input type="email" id="workEmail" required placeholder="ops@yourbrand.com" />
+          </div>
+          <div class="field">
+            <label for="planSelect"><span data-en>Preferred Path</span><span data-zh>意向合作方式</span></label>
+            <select id="planSelect">
+              <option value="Free 1-Page CNY Diagnostic Card First">Free 1-Page CNY Diagnostic Card First</option>
+              <option value="Standard Automation Kit ($249)">Standard Automation Kit ($249 · Escrow/Invoice)</option>
+              <option value="48h Done-For-You Setup ($499)">48h Done-For-You Setup ($499 · Escrow/Invoice)</option>
+              <option value="RMB Toolkit Upgrade Inquiry (¥199 -> Custom)">RMB Toolkit Upgrade Inquiry (¥199 → Custom)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="settlementPref"><span data-en>Preferred Settlement Rail (If Proceeding)</span><span data-zh>如推进实施，偏好结算方式</span></label>
+            <select id="settlementPref">
+              <option value="Upwork Escrow Milestone">Upwork Escrow Milestone (Zero Prepay Risk)</option>
+              <option value="Payoneer B2B Invoice">Payoneer B2B Invoice</option>
+              <option value="Afdian RMB / China Wire">Afdian RMB / China Corporate Wire</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="diagNotes"><span data-en>Risk Snapshot &amp; Supplier Notes (Auto-Synced from Calculator)</span><span data-zh>风险测算快照与供应链补充说明（自动同步上方计算器）</span></label>
+            <textarea id="diagNotes"></textarea>
+          </div>
+        </div>
+
+        <div class="auth-box">
+          <label class="check-item">
+            <input type="checkbox" id="authConfirm" required />
+            <span data-en>I confirm I own or am authorized to operate the storefront above and authorize Past Light to perform a read-only public shipping-policy, PDP, and cart ETA inspection.</span>
+            <span data-zh>本人确认拥有或获合法授权管理上述独立站，同意 Past Light 对该站点公开商品页、购物车交期提示与运费政策进行只读非侵入式核验。</span>
+          </label>
+        </div>
+
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary"><span data-en>Submit for Free 1-Page Diagnostic →</span><span data-zh>提交并领取免费 1 页诊断卡 →</span></button>
+          <button type="button" class="btn-secondary" id="copyBriefBtn"><span data-en>Copy Structured Brief</span><span data-zh>一键复制诊断申请单</span></button>
+        </div>
+
+        <div class="preview-label" data-en>Live Structured Brief Preview (submitted via api.pastlight.dev or hello@pastlight.dev):</div>
+        <div class="preview-label" data-zh>结构化诊断单实时预览（直连 api.pastlight.dev 或 hello@pastlight.dev）：</div>
+        <pre class="preview-pre" id="briefPreview"></pre>
+      </form>
+    </section>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · 2027 CNY Shopify Chargeback Guard</span>
+      <span class="footer-links">
+        <a href="./">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./checkout-guard.html">Checkout Guard</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./shopify-functions.html">Shopify Functions</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="./brand-launch-cn.html">中文出海增长</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://afdian.com/a/pastlight" target="_blank" rel="noopener noreferrer">Afdian Store</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
+      </span>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function syncThemeLabel() {
+    var zh = getLang() === "zh";
+    themeBtn.textContent = isDark() ? (zh ? "浅色" : "Light") : (zh ? "深色" : "Dark");
+  }
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    recalc();
+  }
+
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_cny_guard_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) { apply(); return; }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  var inOrders = document.getElementById("inOrders");
+  var rngOrders = document.getElementById("rngOrders");
+  var inAov = document.getElementById("inAov");
+  var rngAov = document.getElementById("rngAov");
+  var inPromise = document.getElementById("inPromiseDays");
+  var rngPromise = document.getElementById("rngPromiseDays");
+  var inShare = document.getElementById("inCnShare");
+  var rngShare = document.getElementById("rngCnShare");
+  var inShutdown = document.getElementById("inShutdownDays");
+  var rngShutdown = document.getElementById("rngShutdownDays");
+
+  var riskPanel = document.getElementById("riskPanel");
+  var riskBadge = document.getElementById("riskBadge");
+  var outAffected = document.getElementById("outAffectedOrders");
+  var outInr = document.getElementById("outInrRate");
+  var outFrozen = document.getElementById("outFrozenCash");
+  var outDisputes = document.getElementById("outDisputeCount");
+  var outGap = document.getElementById("outGapLabel");
+  var gaugeFill = document.getElementById("gaugeFill");
+
+  var lastSnapshot = {};
+
+  function clamp(val, minVal, maxVal) {
+    var num = Number(val);
+    if (!isFinite(num)) return minVal;
+    return Math.min(maxVal, Math.max(minVal, num));
+  }
+
+  function fmtUsd(num) {
+    return "$" + Math.round(num).toLocaleString("en-US");
+  }
+
+  function recalc() {
+    var orders = clamp(inOrders.value, 50, 50000);
+    var aov = clamp(inAov.value, 10, 5000);
+    var promise = clamp(inPromise.value, 1, 30);
+    var share = clamp(inShare.value, 5, 100);
+    var shutdown = clamp(inShutdown.value, 7, 45);
+
+    var windowDays = shutdown + 7;
+    var affected = Math.max(1, Math.round((orders / 30) * windowDays * (share / 100)));
+    var gap = Math.max(0, shutdown - promise);
+    var inrPct = Math.min(6.5, 0.18 + gap * 0.052 * (share / 100));
+    var inrRounded = Math.round(inrPct * 100) / 100;
+    var disputes = Math.max(1, Math.round(affected * (inrRounded / 100)));
+    var disputeDirect = disputes * (aov + 15);
+    var monthlyGmv = orders * aov;
+    var frozenCash = disputeDirect;
+    var band = "safe";
+
+    if (inrRounded >= 1.0) {
+      band = "critical";
+      frozenCash = monthlyGmv * 3 * 0.2 + disputeDirect;
+    } else if (inrRounded >= 0.75) {
+      band = "warning";
+      frozenCash = monthlyGmv * 1.5 * 0.1 + disputeDirect;
+    }
+
+    var zh = getLang() === "zh";
+    outAffected.textContent = affected.toLocaleString("en-US");
+    outInr.textContent = inrRounded.toFixed(2) + "%";
+    outFrozen.textContent = fmtUsd(frozenCash);
+    outDisputes.textContent = disputes + (zh ? " 笔 · " : " · ") + fmtUsd(disputeDirect);
+    outGap.textContent = zh ? ("未提示延迟差：+" + gap + " 天") : ("Unwarned gap: +" + gap + "d");
+
+    var pctWidth = Math.min(100, (inrRounded / 2.0) * 100);
+    gaugeFill.style.width = pctWidth.toFixed(1) + "%";
+    var isDanger = band !== "safe";
+    riskPanel.classList.toggle("safe", !isDanger);
+    outInr.classList.toggle("danger", isDanger);
+    outFrozen.classList.toggle("danger", isDanger);
+    gaugeFill.classList.toggle("danger", isDanger);
+
+    if (band === "critical") {
+      riskBadge.textContent = zh ? "冻结红线 · 已超 1.00% 保证金风控阈值" : "RESERVE FREEZE REDLINE · >= 1.00% INR";
+    } else if (band === "warning") {
+      riskBadge.textContent = zh ? "通道预警区 · 已超 0.75% 预警线" : "PROCESSOR WARNING ZONE · >= 0.75% INR";
+    } else {
+      riskBadge.textContent = zh ? "安全基线 · 低于 0.75% 预警线" : "WITHIN SAFE BASELINE · < 0.75% INR";
+    }
+
+    lastSnapshot = {
+      orders: orders,
+      aov: aov,
+      promise: promise,
+      share: share,
+      shutdown: shutdown,
+      affected: affected,
+      inrPct: inrRounded.toFixed(2) + "%",
+      frozenUsd: fmtUsd(frozenCash),
+      disputes: disputes,
+      band: band
+    };
+    renderBrief();
+  }
+
+  function bindPair(numEl, rngEl) {
+    rngEl.addEventListener("input", function () {
+      numEl.value = rngEl.value;
+      recalc();
+    });
+    numEl.addEventListener("input", function () {
+      var v = Number(numEl.value);
+      if (isFinite(v)) {
+        rngEl.value = String(Math.min(Number(rngEl.max), Math.max(Number(rngEl.min), v)));
+      }
+      recalc();
+    });
+  }
+
+  bindPair(inOrders, rngOrders);
+  bindPair(inAov, rngAov);
+  bindPair(inPromise, rngPromise);
+  bindPair(inShare, rngShare);
+  bindPair(inShutdown, rngShutdown);
+
+  var snStart = document.getElementById("snStart");
+  var snResume = document.getElementById("snResume");
+  var snNote = document.getElementById("snNote");
+  var bannerDemoText = document.getElementById("bannerDemoText");
+  var liquidSnippet = document.getElementById("liquidSnippet");
+  var copySnippetBtn = document.getElementById("copySnippetBtn");
+  var snippetStatus = document.getElementById("snippetStatus");
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderSnippet() {
+    var start = (snStart.value || "2027-01-20").trim();
+    var resume = (snResume.value || "2027-02-16").trim();
+    var note = (snNote.value || "Lunar New Year Dispatch Window: Orders ship in priority queue starting Feb 16, 2027.").trim();
+    bannerDemoText.textContent = note;
+    var code = [
+      "{% assign pl_today = 'now' | date: '%Y-%m-%d' %}",
+      "{% assign pl_cny_start = '" + start.replace(/'/g, "") + "' %}",
+      "{% assign pl_cny_end = '" + resume.replace(/'/g, "") + "' %}",
+      "{% if pl_today >= pl_cny_start and pl_today <= pl_cny_end %}",
+      "<div class=\"pl-cny-eta-bar\" role=\"status\" style=\"background:#F3F1ED;color:#141414;border-left:3px solid #C72043;padding:10px 14px;font-size:13px;line-height:1.5;margin:12px 0;\">",
+      "  <strong style=\"color:#C72043;margin-right:6px;\">DISPATCH NOTICE:</strong>",
+      "  <span>" + escapeHtml(note) + "</span>",
+      "</div>",
+      "{% endif %}"
+    ].join("\n");
+    liquidSnippet.textContent = code;
+  }
+
+  [snStart, snResume, snNote].forEach(function (el) {
+    el.addEventListener("input", renderSnippet);
+  });
+
+  function copyText(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        onDone();
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      onDone();
+    }
+  }
+
+  copySnippetBtn.addEventListener("click", function () {
+    copyText(liquidSnippet.textContent, function () {
+      snippetStatus.textContent = getLang() === "zh" ? "已复制原生 Liquid 片段，可直接粘贴至主题模板。" : "Copied native Liquid snippet — paste into product/cart template.";
+      setTimeout(function () { snippetStatus.textContent = ""; }, 2800);
+    });
+  });
+
+  var diagForm = document.getElementById("diagForm");
+  var storeUrl = document.getElementById("storeUrl");
+  var workEmail = document.getElementById("workEmail");
+  var planSelect = document.getElementById("planSelect");
+  var settlementPref = document.getElementById("settlementPref");
+  var diagNotes = document.getElementById("diagNotes");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+  var briefPreview = document.getElementById("briefPreview");
+  var copyBriefBtn = document.getElementById("copyBriefBtn");
+
+  function snapshotSummaryLine() {
+    return "CNY-2027 Risk Snapshot: " + lastSnapshot.orders + " orders/mo | AOV $" + lastSnapshot.aov +
+      " | Promised " + lastSnapshot.promise + "d | CN Share " + lastSnapshot.share + "% | Shutdown " + lastSnapshot.shutdown +
+      "d => Affected " + lastSnapshot.affected + " orders | Est. INR " + lastSnapshot.inrPct +
+      " | Freeze Exposure " + lastSnapshot.frozenUsd + " (" + lastSnapshot.band + ")";
+  }
+
+  function syncSnapshotToNotes(scrollToForm) {
+    diagNotes.value = snapshotSummaryLine();
+    renderBrief();
+    if (scrollToForm) {
+      document.getElementById("free-diagnostic").scrollIntoView({ behavior: "smooth" });
+      storeUrl.focus();
+    }
+  }
+
+  document.getElementById("syncDiagBtn").addEventListener("click", function () {
+    syncSnapshotToNotes(true);
+  });
+
+  document.querySelectorAll("[data-pick-plan]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      planSelect.value = btn.getAttribute("data-pick-plan");
+      syncSnapshotToNotes(true);
+    });
+  });
+
+  function buildBrief() {
+    var u = storeUrl.value.trim() || "<https://yourstore.com>";
+    var e = workEmail.value.trim() || "<ops@yourbrand.com>";
+    var n = diagNotes.value.trim() || snapshotSummaryLine();
+    return [
+      "Past Light — 2027 CNY Shopify Chargeback Guard Diagnostic",
+      "=========================================================",
+      "Storefront URL  : " + u,
+      "Contact Email   : " + e,
+      "Selected Path   : " + planSelect.value,
+      "Settlement Rail : " + settlementPref.value,
+      "Authorization   : " + (authConfirm.checked ? "CONFIRMED (Owner / Authorized Operator)" : "PENDING"),
+      "Risk Snapshot   : " + n
+    ].join("\n");
+  }
+
+  function renderBrief() {
+    briefPreview.textContent = buildBrief();
+  }
+
+  function validateForm() {
+    var zh = getLang() === "zh";
+    var u = storeUrl.value.trim();
+    var e = workEmail.value.trim();
+    if (!u || !/^https?:\/\/.+/i.test(u)) {
+      statusMsg.textContent = zh ? "请填写以 https:// 或 http:// 开头的 Shopify 店铺网址。" : "Please enter a valid Shopify storefront URL starting with https:// or http://.";
+      storeUrl.focus();
+      return false;
+    }
+    if (!e || e.indexOf("@") < 1) {
+      statusMsg.textContent = zh ? "请填写有效的工作邮箱，以便 24 小时内回传 1 页诊断卡。" : "Please enter a valid work email for 24h diagnostic delivery.";
+      workEmail.focus();
+      return false;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认店铺授权与只读核验范围。" : "Owner or operator read-only authorization is required before review.";
+      authConfirm.focus();
+      return false;
+    }
+    statusMsg.textContent = "";
+    return true;
+  }
+
+  diagForm.addEventListener("input", renderBrief);
+  diagForm.addEventListener("change", renderBrief);
+
+  diagForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!validateForm()) return;
+    var zh = getLang() === "zh";
+    var bodyText = buildBrief();
+    var subject = "[2027 CNY Shopify Guard] Free 1-Page Diagnostic — " + storeUrl.value.trim();
+    var mailHref = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    var submitBtn = diagForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交至 Past Light 诊断队列..." : "Submitting authorized diagnostic to Past Light Edge...";
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "checkout-guard",
+        contact_email: workEmail.value.trim(),
+        target_url: storeUrl.value.trim(),
+        lang: getLang(),
+        authorized: true,
+        plan_interest: "CNY 2027 Guard — " + planSelect.value + " (" + settlementPref.value + ")",
+        focus: "2027 CNY Supply-Chain ETA & INR Chargeback Guard",
+        notes: diagNotes.value.trim() || snapshotSummaryLine()
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已受理（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将 1 页定制诊断卡发送至 " + workEmail.value.trim() + "。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). Your free 1-page CNY diagnostic card will arrive within 24h at " + workEmail.value.trim() + ".";
+        } else {
+          statusMsg.textContent = zh ? "直连通道繁忙，正在切换邮件发送（或点右侧复制申请单）。" : "Direct intake busy — opening email fallback (or click Copy Structured Brief).";
+          window.location.href = mailHref;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端；也可直接复制发至 hello@pastlight.dev。" : "Opening email fallback — or click Copy Structured Brief and send to hello@pastlight.dev.";
+        window.location.href = mailHref;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  copyBriefBtn.addEventListener("click", function () {
+    if (!validateForm()) return;
+    var text = "To: hello@pastlight.dev\nSubject: [2027 CNY Shopify Guard] Free 1-Page Diagnostic — " + storeUrl.value.trim() + "\n\n" + buildBrief();
+    copyText(text, function () {
+      statusMsg.textContent = getLang() === "zh" ? "诊断申请单已复制，可直接发送至 hello@pastlight.dev。" : "Structured brief copied — send directly to hello@pastlight.dev.";
+    });
+  });
+
+  syncLangUI();
+  renderSnippet();
+  syncSnapshotToNotes(false);
+})();
+</script>
+</body>
+</html>
